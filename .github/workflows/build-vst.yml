@@ -17,7 +17,7 @@ permissions:
 jobs:
   build-macos:
     name: macOS Universal (VST3 + AU + Standalone)
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -117,7 +117,7 @@ jobs:
 
   build-linux:
     name: Linux x64 (VST3 + Standalone)
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
