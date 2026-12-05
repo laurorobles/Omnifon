@@ -2,6 +2,26 @@
 
 Todos los cambios notables de este proyecto se documentan en este archivo.
 
+## [2.1.0] — 2026-12-05
+
+### Lanzamiento Multiplataforma Verificado (macOS, Windows y Linux) + Banco Completo de 25 Parches en Web y VST
+- **Compilaciones nativas verificadas para PC, Mac y Linux (`vst/`, GitHub Actions CI/CD):**
+  - **macOS Universal (`arm64` + `x86_64`, macOS 11+):** `Omnifon.vst3`, `Omnifon.component` (Audio Unit) y `Omnifon.app` (Standalone).
+  - **Windows (`x64`):** `Omnifon.vst3` y `Omnifon.exe` (Standalone) 100% nativos sin dependencia de WebView2.
+  - **Linux (`x64`):** `Omnifon.vst3` y ejecutable `Omnifon` (Standalone con ALSA / JACK) 100% nativos en X11/Freetype.
+- **Paridad total de 25 parches entre Web y Plugin C++20:** Se portaron los parches `10 · Estudio CNM 70` a `25 · Caos FM` (incluyendo afinación fina `aj. fino` y acoplamiento FM rectificado `rec.`) a `vst/Source/DSP/PatchMatrix.h`, igualando el catálogo completo de 25 parches categorizados de `src/patches.ts`.
+- **Actualización integral del sitio web, capturas de pantalla y documentación:**
+  - Nuevas capturas en alta resolución de la versión Web actual y del Plugin Nativo v2.1 (`docs/images/omnifon-screenshot.png`, `docs/images/omnifon-vst-screenshot.png` y `public/og-preview.png`).
+  - Anexo de investigación documental completa integrado en el sitio ([`public/investigacion.html`](./public/investigacion.html) y [`docs/INVESTIGACION_COMPLETA.md`](./docs/INVESTIGACION_COMPLETA.md)).
+  - Manual interactivo bilingüe (`ES / EN`), `README.md`, `docs/MANUAL.md`, `docs/ROADMAP_VST.md` y `CITATION.cff` actualizados a `v2.1.0`.
+
+## [2.0.0] — 2026-11-26
+
+### Interfaz Gráfica 100% Nativa Fotorrealista en JUCE 8 (`JUCE_WEB_BROWSER=0`)
+- **Reescritura completa de la GUI del plugin en C++20 nativo (`OmnifonLookAndFeel` + `BinaryData`):** Eliminación total de `WebView2` / `WKWebView` para máxima estabilidad e inicio instantáneo en Ableton Live, Logic Pro, Reaper y FL Studio.
+- **Acabado fotorrealista fiel al hardware:** Gabinete de nogal e iluminación de estudio (`faceplate_clean.jpg`), perillas sólidas opacas de 24 estrías y aluminio cepillado, líneas negras serigrafiadas detrás de los controles, diferenciación visual clara de entradas vs. salidas de 3.5 mm, osciloscopio CRT de fósforo verde y teclado vintage ocultable de 5 octavas de borde a borde con fieltro rojo.
+- **Soporte MIDI ampliado y fabricante oficial:** Notas MIDI, Pitch Bend (`±2 st`), mapeo MIDI CC (`CC 1, 5, 7, 71, 72, 73, 74, 91, 92`) y registro bajo fabricante **`Extasis Records`**.
+
 ## [1.4.0] — 2026-11-24
 
 ### Lanzamiento oficial del Plugin Nativo VST3 / AU / Standalone + DAW Sync

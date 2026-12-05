@@ -1,6 +1,8 @@
-# Plan de Trabajo y Arquitectura: Omnifón VST / AU / CLAP
+# Arquitectura y Estado de Implementación: Omnifón Nativo VST3 / AU / Standalone (`v2.1.0`)
 
-Este documento establece la hoja de ruta técnica, la arquitectura de software y el plan de ejecución por fases para portar el sintetizador modular mexicano **Omnifón** desde su implementación web (TypeScript / Web Audio API) a formatos de plugin nativo multiplataforma de 64 bits (**VST3, Audio Unit, CLAP y ejecutable Standalone**) para estaciones de trabajo de audio digital (DAWs como Ableton Live, Logic Pro, Pro Tools, FL Studio, Reaper, Bitwig y Cubase en macOS y Windows).
+> **Estado actual (`v2.1.0` — Completado y publicado):** Todas las fases de este plan han sido implementadas y verificadas en `vst/` mediante **C++20 puro y JUCE 8.0.4 (`JUCE_WEB_BROWSER=0`)**, con distribución automatizada en GitHub Actions para **macOS Universal (`VST3`, `AU`, `Standalone`)**, **Windows x64 (`VST3`, `Standalone`)** y **Linux x64 (`VST3`, `Standalone`)** bajo el fabricante **`Extasis Records`**. Descargas oficiales en **[GitHub Releases](https://github.com/laurorobles/Omnifon/releases/latest)**.
+
+Este documento describe la arquitectura técnica del sintetizador modular mexicano **Omnifón** en sus formatos nativos de 64 bits (**VST3, Audio Unit y ejecutable Standalone**) para estaciones de trabajo de audio digital (Ableton Live, Logic Pro, Reaper, Bitwig, FL Studio y Cubase en macOS, Windows y Linux).
 
 ---
 

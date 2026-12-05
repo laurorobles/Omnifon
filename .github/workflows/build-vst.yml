@@ -1,18 +1,74 @@
-name: Build Windows VST3 & Standalone
+name: Build Multi-Platform VST3, AU & Standalone
 
 on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'GitHub Release tag to attach the Windows zip to'
+        description: 'GitHub Release tag to attach the macOS, Windows & Linux zips to'
         required: true
-        default: 'v2.0.0'
+        default: 'v2.1.0'
+  push:
+    tags:
+      - 'v*'
 
 permissions:
   contents: write
 
 jobs:
+  build-macos:
+    name: macOS Universal (VST3 + AU + Standalone)
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (macOS Universal arm64 + x86_64)
+        run: |
+          cmake -S vst -B vst/build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="11.0" \
+            -DOMNIFON_COPY_PLUGIN=OFF
+
+      - name: Build VST3, AU and Standalone
+        run: |
+          cmake --build vst/build --config Release --target Omnifon_VST3 Omnifon_AU Omnifon_Standalone -j4
+
+      - name: Ad-hoc sign bundles & verify universal binaries
+        run: |
+          ART="vst/build/Omnifon_artefacts/Release"
+          codesign --force --deep --sign - "$ART/VST3/Omnifon.vst3"
+          codesign --force --deep --sign - "$ART/AU/Omnifon.component"
+          codesign --force --deep --sign - "$ART/Standalone/Omnifon.app"
+          lipo -info "$ART/VST3/Omnifon.vst3/Contents/MacOS/Omnifon"
+          lipo -info "$ART/AU/Omnifon.component/Contents/MacOS/Omnifon"
+          lipo -info "$ART/Standalone/Omnifon.app/Contents/MacOS/Omnifon"
+
+      - name: Package macOS Universal zip
+        run: |
+          TAG="${{ github.event.inputs.release_tag || github.ref_name }}"
+          OUT="dist-macos"
+          mkdir -p "$OUT/VST3" "$OUT/AU" "$OUT/Standalone"
+          cp -R "vst/build/Omnifon_artefacts/Release/VST3/Omnifon.vst3" "$OUT/VST3/"
+          cp -R "vst/build/Omnifon_artefacts/Release/AU/Omnifon.component" "$OUT/AU/"
+          cp -R "vst/build/Omnifon_artefacts/Release/Standalone/Omnifon.app" "$OUT/Standalone/"
+          (cd "$OUT" && ditto -c -k --keepParent . "../Omnifon-${TAG}-macOS-Universal-VST3-AU-Standalone.zip")
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Omnifon-macOS-Universal
+          path: Omnifon-*-macOS-Universal-VST3-AU-Standalone.zip
+
+      - name: Upload macOS zip to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag || github.ref_name }}"
+          gh release upload "$TAG" "Omnifon-${TAG}-macOS-Universal-VST3-AU-Standalone.zip" --clobber
+
   build-windows:
+    name: Windows x64 (VST3 + Standalone)
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -21,27 +77,105 @@ jobs:
       - name: Configure CMake (Windows x64 Native)
         shell: pwsh
         run: |
-          cmake -S vst -B vst/build -A x64 -DCMAKE_BUILD_TYPE=Release
+          cmake -S vst -B vst/build -A x64 -DCMAKE_BUILD_TYPE=Release -DOMNIFON_COPY_PLUGIN=OFF
 
       - name: Build VST3 and Standalone
         shell: pwsh
         run: |
           cmake --build vst/build --config Release --target Omnifon_VST3 Omnifon_Standalone --parallel 4
 
+      - name: Verify Windows binaries
+        shell: pwsh
+        run: |
+          if (!(Test-Path "vst/build/Omnifon_artefacts/Release/VST3/Omnifon.vst3")) { throw "Missing Omnifon.vst3" }
+          if (!(Test-Path "vst/build/Omnifon_artefacts/Release/Standalone/Omnifon.exe")) { throw "Missing Omnifon.exe" }
+          Get-Item "vst/build/Omnifon_artefacts/Release/Standalone/Omnifon.exe" | Select-Object Name, Length
+
       - name: Package Windows VST3 + Standalone zip
         shell: pwsh
         run: |
-          $tag = "${{ github.event.inputs.release_tag }}"
+          $tag = if ("${{ github.event.inputs.release_tag }}") { "${{ github.event.inputs.release_tag }}" } else { "${{ github.ref_name }}" }
           $outDir = "dist-win"
           New-Item -ItemType Directory -Force -Path "$outDir/VST3", "$outDir/Standalone" | Out-Null
           Copy-Item -Recurse "vst/build/Omnifon_artefacts/Release/VST3/Omnifon.vst3" "$outDir/VST3/"
           Copy-Item "vst/build/Omnifon_artefacts/Release/Standalone/Omnifon.exe" "$outDir/Standalone/"
           Compress-Archive -Path "$outDir/*" -DestinationPath "Omnifon-$tag-Windows-x64-VST3-Standalone.zip" -Force
 
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Omnifon-Windows-x64
+          path: Omnifon-*-Windows-x64-VST3-Standalone.zip
+
       - name: Upload Windows zip to GitHub Release
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $tag = "${{ github.event.inputs.release_tag }}"
+          $tag = if ("${{ github.event.inputs.release_tag }}") { "${{ github.event.inputs.release_tag }}" } else { "${{ github.ref_name }}" }
           gh release upload "$tag" "Omnifon-$tag-Windows-x64-VST3-Standalone.zip" --clobber
+
+  build-linux:
+    name: Linux x64 (VST3 + Standalone)
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux audio & X11 build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            libasound2-dev \
+            libjack-jackd2-dev \
+            ladspa-sdk \
+            libfreetype6-dev \
+            libfontconfig1-dev \
+            libx11-dev \
+            libxcomposite-dev \
+            libxcursor-dev \
+            libxext-dev \
+            libxinerama-dev \
+            libxrandr-dev \
+            libxrender-dev \
+            libgl1-mesa-dev \
+            zip
+
+      - name: Configure CMake (Linux x64 Native)
+        run: |
+          cmake -S vst -B vst/build -DCMAKE_BUILD_TYPE=Release -DOMNIFON_COPY_PLUGIN=OFF
+
+      - name: Build VST3 and Standalone
+        run: |
+          cmake --build vst/build --config Release --target Omnifon_VST3 Omnifon_Standalone -j4
+
+      - name: Verify Linux binaries
+        run: |
+          ART="vst/build/Omnifon_artefacts/Release"
+          file "$ART/Standalone/Omnifon"
+          file "$ART/VST3/Omnifon.vst3/Contents/x86_64-linux/Omnifon.so"
+          ldd "$ART/VST3/Omnifon.vst3/Contents/x86_64-linux/Omnifon.so"
+
+      - name: Package Linux VST3 + Standalone zip
+        run: |
+          TAG="${{ github.event.inputs.release_tag || github.ref_name }}"
+          OUT="dist-linux"
+          mkdir -p "$OUT/VST3" "$OUT/Standalone"
+          cp -R "vst/build/Omnifon_artefacts/Release/VST3/Omnifon.vst3" "$OUT/VST3/"
+          cp "vst/build/Omnifon_artefacts/Release/Standalone/Omnifon" "$OUT/Standalone/"
+          chmod +x "$OUT/Standalone/Omnifon"
+          (cd "$OUT" && zip -r "../Omnifon-${TAG}-Linux-x64-VST3-Standalone.zip" VST3 Standalone)
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Omnifon-Linux-x64
+          path: Omnifon-*-Linux-x64-VST3-Standalone.zip
+
+      - name: Upload Linux zip to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag || github.ref_name }}"
+          gh release upload "$TAG" "Omnifon-${TAG}-Linux-x64-VST3-Standalone.zip" --clobber

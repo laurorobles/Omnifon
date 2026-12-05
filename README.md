@@ -1,113 +1,181 @@
-# OMNIFÓN · Sintetizador Modular Virtual
+# Omnifón · Recreación Virtual & Plugin Nativo (macOS, Windows, Linux)
 
-[![Probar en línea](https://img.shields.io/badge/Probar_en_l%C3%ADnea-GitHub_Pages-2ea44f?style=for-the-badge)](https://laurorobles.github.io/Omnifon/)
-[![Release](https://img.shields.io/badge/Versi%C3%B3n-v1.2.0-1f6feb?style=for-the-badge)](https://github.com/laurorobles/Omnifon/releases)
-[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-d29922?style=for-the-badge)](./LICENSE)
+[![Live Demo](https://img.shields.io/badge/Demo_en_vivo-Jugar_en_navegador-2f5d3a?style=for-the-badge)](https://laurorobles.github.io/Omnifon/)
+[![Download VST3 / AU / Standalone](https://img.shields.io/badge/Descargar_VST3_/_AU_/_Standalone-Mac_·_Win_·_Linux-7a3e1d?style=for-the-badge)](https://github.com/laurorobles/Omnifon/releases/latest)
+[![License: MIT](https://img.shields.io/badge/Licencia-MIT-4a4740?style=for-the-badge)](./LICENSE)
+[![Version](https://img.shields.io/badge/Versión-2.1.0-6a5842?style=for-the-badge)](./CHANGELOG.md)
+[![Idiomas](https://img.shields.io/badge/Idiomas-ES_%7C_EN-3b2a1d?style=for-the-badge)](https://laurorobles.github.io/Omnifon/)
 
-**Reconstrucción web modular e interactiva del Omnifón**, reconocido como el **primer sintetizador analógico controlado por voltaje diseñado y construido en México**, obra del ingeniero electricista, pionero del cómputo y compositor **Raúl Pavón Sarrelangue** (c. 1960–1964 / sistematizado en 1981).
+> **Reconstrucción modular interactiva en Web Audio y Plugin Nativo C++20 / JUCE 8 (`VST3`, `AU`, `Standalone`) del primer sintetizador analógico diseñado y construido en México por Raúl Pavón Sarrelangue (c. 1960–1964 / 1981).**  
+> Desarrollado por **Lauro Robles** ([@laurorobles](https://www.instagram.com/laurorobles/)) · **Extasis Records** ([@extasisrecords](https://extasisrecords.bandcamp.com)).
 
-Creado por **[@laurorobles](https://www.instagram.com/laurorobles/)** · **[Abrir el instrumento en vivo →](https://laurorobles.github.io/Omnifon/)**
+<p align="center">
+  <a href="https://laurorobles.github.io/Omnifon/">
+    <img src="./docs/images/omnifon-screenshot.png" alt="Gabinete modular del Omnifón Virtual en navegador con cables de parcheo, 25 parches y teclado de 5 octavas" width="100%" />
+  </a>
+</p>
 
-*([Read in English below ↓](#english-overview))*
+<p align="center">
+  <a href="https://github.com/laurorobles/Omnifon/releases/latest">
+    <img src="./docs/images/omnifon-vst-screenshot.png" alt="Plugin Nativo Omnifón v2.1 (JUCE 8 C++20) para macOS, Windows y Linux" width="100%" />
+  </a>
+</p>
 
-![Gabinete modular del Omnifón Virtual](./docs/images/omnifon-screenshot.png)
+<p align="center">
+  <strong>👉 <a href="https://laurorobles.github.io/Omnifon/">Tocar en el navegador</a> · ⬇️ <a href="https://github.com/laurorobles/Omnifon/releases/latest">Descargar Plugin Nativo (Mac / Windows / Linux)</a> · 📖 <a href="https://laurorobles.github.io/Omnifon/investigacion.html">Anexo de Investigación Documental</a> 👈</strong>
+</p>
 
-> [!NOTE]
-> **Transparencia histórica:** Debido a que el Omnifón nunca se fabricó comercialmente, no existen esquemáticos electrónicos de circuito ni grabaciones secas certificadas en fuentes abiertas. Este proyecto es una **reconstrucción históricamente informada en DSP** (`Web Audio API` / `AudioWorklet`) basada en las descripciones técnicas, diagramas de paneles y láminas publicadas por el propio Raúl Pavón en *La electrónica en la música… y en el arte* (SEP / INBA-CENIDIM, 1981). Consulta el detalle completo en **[`docs/INVESTIGACION.md`](./docs/INVESTIGACION.md)**.
+---
+
+## Tabla de contenidos
+
+1. [Sobre el proyecto](#sobre-el-proyecto)
+2. [Descarga e instalación del Plugin Nativo (macOS, Windows y Linux)](#descarga-e-instalación-del-plugin-nativo-macos-windows-y-linux)
+3. [Características principales](#características-principales)
+4. [Los 14 módulos del gabinete](#los-14-módulos-del-gabinete)
+5. [Catálogo de 25 parches incluidos](#catálogo-de-25-parches-incluidos)
+6. [Contexto histórico y rigor documental](#contexto-histórico-y-rigor-documental)
+7. [Compilación local (Web y C++ JUCE 8)](#compilación-local-web-y-c-juce-8)
+8. [Documentación del repositorio](#documentación-del-repositorio)
+9. [Cómo citar este proyecto](#cómo-citar-este-proyecto)
+10. [Créditos y licencia](#créditos-y-licencia)
+
+---
+
+## Sobre el proyecto
+
+El **Omnifón** (*«todos los sonidos»*) es reconocido como el **primer sintetizador electrónico analógico controlado por voltaje diseñado y construido en México**. Fue concebido entre **1960 y 1964** por el ingeniero electricista, pionero del cómputo y compositor **Raúl Pavón Sarrelangue** (1927–2008), cofundador en **1970** del primer Laboratorio de Música Electrónica de México en el Conservatorio Nacional de Música (CNM) junto con Héctor Quintanar, y posteriormente documentado como sistema modular completo en el capítulo IV de su libro fundamental *La electrónica en la música… y en el arte* (CENIDIM, 1981).
+
+Este proyecto ofrece dos ediciones sincronizadas de código abierto que preservan y ponen en manos de músicos, investigadores, docentes y estudiantes este instrumento clave de la luthería electrónica latinoamericana:
+
+1. **Edición Web Interactiva (`Web Audio API` + `AudioWorklet` + `Web MIDI`):** Funciona al instante en cualquier navegador moderno en español e inglés (`ES / EN`), sin instalar nada.
+2. **Edición Nativa de Estudio (`C++20` + `JUCE 8`, 100% libre de WebView):** Plugin de 64 bits de alto rendimiento y cero asignaciones en el hilo de audio (`VST3`, `AU` y aplicación `Standalone`) verificado para **macOS Universal (`arm64` + `x86_64`)**, **Windows (`x64`)** y **Linux (`x64`)**, registrado bajo el fabricante **`Extasis Records`**.
+
+---
+
+## Descarga e instalación del Plugin Nativo (macOS, Windows y Linux)
+
+Descarga los paquetes compilados y verificados directamente desde **[GitHub Releases (`v2.1.0`)](https://github.com/laurorobles/Omnifon/releases/latest)**:
+
+| Sistema Operativo | Paquete oficial | Formatos incluidos | Rutas de instalación del sistema |
+|---|---|---|---|
+| **macOS** *(Universal: Apple Silicon & Intel, macOS 11+)* | `Omnifon-v2.1.0-macOS-Universal-VST3-AU-Standalone.zip` | `Omnifon.vst3`, `Omnifon.component` (AU), `Omnifon.app` | • **VST3:** `/Library/Audio/Plug-Ins/VST3/` *(o `~/Library/Audio/Plug-Ins/VST3/`)*<br>• **AU:** `/Library/Audio/Plug-Ins/Components/`<br>• **App:** `/Applications/` |
+| **Windows** *(Windows 10 / 11 x64)* | `Omnifon-v2.1.0-Windows-x64-VST3-Standalone.zip` | `Omnifon.vst3`, `Omnifon.exe` | • **VST3:** `C:\Program Files\Common Files\VST3\`<br>• **Standalone:** Ejecuta `Omnifon.exe` en cualquier carpeta |
+| **Linux** *(Ubuntu / Debian / Fedora / Arch x64)* | `Omnifon-v2.1.0-Linux-x64-VST3-Standalone.zip` | `Omnifon.vst3`, `Omnifon` (ALSA / JACK) | • **VST3:** `~/.vst3/` *(o `/usr/lib/vst3/`)*<br>• **Standalone:** `~/.local/bin/Omnifon` (`chmod +x Omnifon`) |
+
+> **Nota para DAWs (Ableton Live, Logic Pro, Reaper, Bitwig, Cubase, FL Studio):** El plugin aparece agrupado dentro de la carpeta del fabricante **`Extasis Records → Omnifon`**. En macOS, si Gatekeeper solicita confirmación la primera vez al abrir un binario comunitario ad-hoc, ejecuta `xattr -cr /Library/Audio/Plug-Ins/VST3/Omnifon.vst3` (o clic derecho → *Abrir*).
 
 ---
 
 ## Características principales
 
-- **14 módulos DSP independientes a frecuencia de audio:** Cada panel del gabinete corre en su propio `AudioWorkletProcessor`, permitiendo modulación real muestra por muestra (FM, modulación anular, filtrado controlado por voltaje y secuencias analógicas).
-- **Parcheo con cables virtuales en tiempo real:** Conecta y desconecta cualquier salida con cualquier entrada arrastrando con el ratón o pantalla táctil, con modo **Atenuar cables** para operar cómodamente los controles.
-- **Banco de 8 parches musicales y experimentales (con *Figura IV.38* siempre al inicio):** Explora desde el alambrado original publicado por Raúl Pavón en su libro de 1981 hasta solistas de teclado, bajos secuenciados, metalofonía anular, máquinas aleatorias autocicladas, coros formánticos, percusión polimétrica y drones cósmicos (más botón **Sin cables** para parchar desde cero).
-- **Interfaz bilingüe (`ES` / `EN`):** Español por defecto con traducción instantánea al inglés de todos los paneles, controles, presets y documentación histórica integrada.
-- **Teclado de 5 octavas + soporte Web MIDI:** Toca con el ratón (con glissando), el teclado de tu computadora (`A`–`Ñ`, `Z`/`X` para octavas) o cualquier controlador MIDI USB.
+- **Gabinete modular fiel 1:1 a las placas físicas originales:** Disposición exacta de controles, serigrafías, líneas de conexión negras, tornillos, perillas estriadas mate de 24 estrías y selectores deslizantes de los módulos del Omnifón original.
+- **14 módulos DSP en tiempo real a frecuencia de muestreo nativa (`44.1 – 192 kHz`):** En navegador corren en `AudioWorkletProcessor` independientes; en el plugin corren en C++20 puro con osciladores anti-aliasing **PolyBLEP** y matriz de cables sin bloqueos ni asignaciones dinámicas.
+- **Parcheo libre con cables virtuales:** Conecta cualquier salida a múltiples entradas, desenchufa o reubica desde entradas ocupadas, usa **Atenuar cables** para ajustar perillas debajo del cableado o **Sin cables** para parchar desde cero.
+- **Sincronización con el DAW (`DAW SYNC` en VST3 / AU):** Enganche exacto a BPM y posición de compás (`PPQ`) del host con subdivisiones `1/1`, `1/2`, `1/4`, `1/8`, `1/8T`, `1/16`, `1/16T` y `1/32`, más seguimiento de `TRANSPORT` (reinicio automático al Paso 1 al dar Play en el DAW).
+- **25 parches categorizados en Web y VST:** Encabezados siempre por **`1 · Fig. IV.38`** (el alambrado original del libro de Raúl Pavón de 1981), organizados en *Históricos*, *Teclado y Solistas*, *Bajos y Secuencias*, *Metalofonía y Percusión* y *Drones, Formantes y Generativos*.
+- **Teclado musical ocultable de 5 octavas (`C1–C6`) + MIDI completo:** Ratón/táctil con glissando, teclado QWERTY (`A–Ñ` / `;`, `Z/X` octava), Web MIDI en navegador y soporte MIDI completo en el plugin (Notas, Pitch Bend `±2 st` y MIDI CC `1, 5, 7, 71, 72, 73, 74, 91, 92`).
+- **Documentación histórica integrada y bilingüe (`ES` / `EN`):** Ventana **Información** con la lámina original *Figura IV.38*, **Manual Ilustrado** interactivo y el **Anexo de Investigación Documental Completa** ([`investigacion.html`](https://laurorobles.github.io/Omnifon/investigacion.html) / [`docs/INVESTIGACION_COMPLETA.md`](./docs/INVESTIGACION_COMPLETA.md)).
 
 ---
 
-## Módulos del gabinete
+## Los 14 módulos del gabinete
 
-| Ubicación | Módulo | Descripción |
+| Fila | Módulo | Función en síntesis |
 |---|---|---|
-| **Fila 1** | **Envolvedor** | Amplificador controlado por voltaje (VCA) con 2 entradas atenuables (`mín.–máx.`) y doble salida en paralelo |
-| **Fila 1** | **Aleator** | Generador aleatorio calibrado (sin perillas, fiel al original) con entrada de pulso y doble salida (`Escalón` / `Suave`) |
-| **Fila 1** | **Mod. Anular** | Modulador en anillo con 3 entradas, control central `mín.–máx.` y doble salida en paralelo |
-| **Fila 1** | **Ruidor** | Fuentes calibradas de ruido `blanco` y `rosa` (`−3 dB/oct`) |
-| **Fila 1** | **Reverberal** | Reverberador de estudio con 2 entradas, controles `Intensid.` y `tiempo` y doble salida |
-| **Fila 2** | **Integrador Envolv.** | Envolvente trapezoidal de 3 etapas (`ataque`, `duración`, `decaimiento`), selector `ext./int.`, disparo manual y salidas `env.`/`pulso` |
-| **Fila 2** | **Oscilador 1 y 2** | Dos VCOs continuos (`5hz – 20khz.`) con ondas `∿`, `∧`, `⩘`, `⊓`, ajuste fino, `ancho` y `modular en frec.` |
-| **Fila 2** | **Filtro-V** | Filtro controlado por voltaje con perillas `ancho` y `Centro` (`5Hz–15kHz`), deslizadores `Corte` y `modulación`, y salidas `baj.`, `alt.`, `banda` |
-| **Fila 2** | **Filtro-O** | Banco gráfico de 10 bandas (`25 Hz – 13 kHz`) con deslizador vertical `Corte`, deslizador `Suma` y 11 salidas individuales |
-| **Fila 3** | **Pulsador** | Reloj maestro con disparadores `inicio` y `fin`, controles `Pulsos` (`0–100`) y `reloj`, y bus de 3 salidas |
-| **Fila 3** | **Secuenciador** | Matriz `3 × 10` con salidas por fila a la izquierda, 10 conectores superiores de paso (puenteables a `reinicio`) y 10 interruptores inferiores |
-| **Consola** | **Teclado + Salida** | Teclado de 61 teclas (`Voltaje` + `Pulso`, portamento, MIDI) y etapa estéreo con osciloscopio de fósforo verde |
+| **Superior** | **`Envolvedor`** | Amplificador controlado por voltaje (VCA) con 2 entradas acopladas a perillas `mín.–máx.` y par de salidas en paralelo. |
+| **Superior** | **`Aleator`** | Generador aleatorio sin perillas (fiel al original) con salidas **Escalón** (*sample & hold*) y **Suave** (continua filtrada). |
+| **Superior** | **`Mod. Anular`** | Modulador en anillo de cuatro cuadrantes con 3 entradas (portadora interna de `220 Hz` cuando la entrada B está libre), perilla central y 2 salidas. |
+| **Superior** | **`Ruidor`** | Generador calibrado de ruido **blanco** y **rosa** (`−3 dB/oct`). |
+| **Superior** | **`Reverberal`** | Reverberador estilo resorte/sala con 2 entradas sumadas, controles `intensidad` y `tiempo`, y 2 salidas. |
+| **Media** | **`Integrador Envolv.`** | Generador de envolvente trapezoidal de 3 etapas (`ataque`, `duración`, `decaimiento` `5ms.–5seg.`), conmutador `ext. / int.` (autociclado LFO), disparo manual y salidas `env.` + `pulso`. |
+| **Media** | **`Oscilador` (×2)** | Dos VCOs continuos (`5 Hz – 20 kHz`, `1 V/oct`) con `aj. fino`, salidas simultáneas `∿` `∧` `⩘` `⊓`, `ancho` de pulso y FM con selector `dir. / rec.`. |
+| **Media** | **`Filtro-V`** | Filtro multimodo resonante por voltaje con salidas simultáneas `baj.`, `alt.` y `banda`, `ancho`, `Corte`, `Centro` (`5 Hz – 15 kHz`) y `modulación`. |
+| **Media** | **`Filtro-O`** | Banco espectral fijo de 10 bandas de octava (`25 Hz – 13 kHz`) con `Corte` maestro, 10 deslizadores, 10 salidas individuales y mezcla `Suma`. |
+| **Inferior** | **`Pulsador`** | Reloj maestro de pulsos (`0.1 – 40 Hz` o sincronizado a `DAW SYNC`) con entradas y botones `inicio` / `fin`, ancho `Pulsos`, `reloj` y 3 salidas (directas + invertida). |
+| **Inferior** | **`Secuenciador`** | Matriz analógica `3 × 10` pasos con 10 LEDs, 10 salidas individuales de pulso por paso (puenteables a `reinicio` para ciclos de `1–10` pasos), 10 interruptores y salidas por fila. |
+| **Consola** | **`Teclado`** | Conversor `Voltaje` (`1 V/oct`) + `Pulso` (compuerta) con `Portamento` continuo y teclado plegable de 5 octavas. |
+| **Consola** | **`Salida`** | Etapa maestra estéreo con `Volumen`, limitador suave y osciloscopio CRT de fósforo verde en tiempo real. |
 
 ---
 
-## Banco de 8 parches incluidos
+## Catálogo de 25 parches incluidos
 
-| # | Parche | Enfoque musical / experimental |
-|---|---|---|
-| **1** | **`1 · Fig. IV.38`** *(Por defecto)* | Recreación documental del alambrado del libro de Raúl Pavón (1981): ciclo de 5 pasos con modulación anular por el banco de octavas + ruido rosa con filtrado programado. |
-| **2** | **`2 · Teclado`** | Voz solista sustractiva expresiva (1960–64) con vibrato sutil y filtro resonante para tocar en el teclado de 5 octavas o vía MIDI. |
-| **3** | **`3 · Bajo 8p`** | Secuencia rítmica de bajo analógico en 8 pasos (puente al paso 9) con pulso variable y resonancia modulada por paso. |
-| **4** | **`4 · Campanas`** | Metalofonía electroacústica estilo estudio de Colonia: modulación anular inarmónica en compás asimétrico de 7 pasos esculpida por el `Filtro-O`. |
-| **5** | **`5 · Aleatorio`** | Estudio generativo autónomo: el `Integrador` autocicla en modo interno (`int.`) disparando al `Aleator` para generar gestos melódicos y FM impredecibles. |
-| **6** | **`6 · Formantes`** | Coro espectral: rampa armónica y aliento de ruido rosa esculpidos como formantes vocales en el `Filtro-O` (también responde al teclado). |
-| **7** | **`7 · Percusión`** | Laboratorio polirrítmico de 10 pasos con bombos de barrido exponencial y ráfagas metálicas de ruido blanco gobernadas por los switches inferiores. |
-| **8** | **`8 · Cosmos`** | Paisaje contemplativo de oleadas lentas autocicladas, modulación anular subaudible y viento estelar sobre el banco de octavas. |
+Tanto la aplicación web como el plugin nativo incluyen los mismos **25 parches de fábrica**:
 
----
-
-## Documentación del proyecto
-
-| Documento | Contenido |
+| Categoría | Parches incluidos |
 |---|---|
-| **[Manual de Usuario Ilustrado (`docs/MANUAL.md`)](./docs/MANUAL.md)** | Guía paso a paso ilustrada con fotografías del aparato original, referencia de los 14 módulos, gestos, atajos de teclado, Web MIDI y tutorial de los 8 presets. |
-| **[Plan de Trabajo y Hoja de Ruta VST (`docs/ROADMAP_VST.md`)](./docs/ROADMAP_VST.md)** | Plan de desarrollo para portar el motor DSP a formatos nativos de plugin VST3 / AU / CLAP con JUCE y C++20 para DAWs. |
-| **[Investigación Documental Completa (`docs/INVESTIGACION_COMPLETA.md`)](./docs/INVESTIGACION_COMPLETA.md)** | Investigación exhaustiva completa con tablas, gráficos y anexo web interactivo (`public/investigacion.html`). |
-| **[Investigación Histórica (`docs/INVESTIGACION.md`)](./docs/INVESTIGACION.md)** | Biografía técnica de Raúl Pavón Sarrelangue, debate de fechamiento (1960 vs. 1964), deslinde del *Icofón*, análisis de la *Figura IV.38*, vacíos documentales y bibliografía académica. |
-| **[Arquitectura y DSP (`docs/ARCHITECTURE.md`)](./docs/ARCHITECTURE.md)** | Diagrama del sistema, grafo de `AudioWorkletNodes`, algoritmos DSP módulo por módulo y guía de portabilidad a C++ / JUCE. |
-| **[Historial de versiones (`CHANGELOG.md`)](./CHANGELOG.md)** | Registro de cambios por versión. |
+| **Históricos** | `1 · Fig. IV.38` *(alambrado original del libro de Pavón, 1981)* · `9 · Prototipo 60s` *(voz seca c. 1960–64)* · `10 · Estudio CNM 70` |
+| **Teclado y Solistas** | `2 · Teclado` · `11 · Solista Bronce` · `12 · Theremin` · `13 · Órgano Octavas` · `14 · Flauta Concreta` |
+| **Bajos y Secuencias** | `3 · Bajo 8p` · `15 · Secuencia 10p` · `16 · Polirritmia 6p` · `17 · Bajo Subarmónico` · `18 · Arpegio Cristal` |
+| **Metalofonía y Percusión** | `4 · Campanas` · `7 · Percusión` · `19 · Gamelán Anular` · `20 · Marimba Madera` · `21 · Pulso Industrial` |
+| **Drones, Formantes y Generativos** | `5 · Aleatorio` · `6 · Formantes` · `8 · Cosmos` · `22 · Coro Abierto` · `23 · Viento Estelar` · `24 · Lluvia Electrónica` · `25 · Caos FM` |
 
 ---
 
-## Instalación y desarrollo local
+## Contexto histórico y rigor documental
 
-Requiere **Node.js 20+**:
+Debido a que el Omnifón fue un desarrollo artesanal e institucional no industrializado, **no existen en fuentes públicas esquemáticos electrónicos de circuito, lista de componentes ni grabaciones secas certificadas del aparato aislado**. Por rigor musicológico e ingenieril, tanto la versión Web como el Plugin Nativo se presentan explícitamente como una **reconstrucción históricamente informada en DSP** (*historically informed DSP reconstruction*), fiel a la arquitectura modular, paneles, rangos de frecuencia y flujo de señal documentados por Raúl Pavón Sarrelangue.
+
+Consulta el estudio documental completo con cronología comparada, tablas técnicas y deslinde histórico frente al *Icofón* (1976) en **[`docs/INVESTIGACION_COMPLETA.md`](./docs/INVESTIGACION_COMPLETA.md)** o en su versión ilustrada web **[`investigacion.html`](https://laurorobles.github.io/Omnifon/investigacion.html)**.
+
+---
+
+## Compilación local (Web y C++ JUCE 8)
+
+### 1. Aplicación Web (`TypeScript` + `Vite 8`)
 
 ```bash
 git clone https://github.com/laurorobles/Omnifon.git
 cd Omnifon
 npm install
-npm run dev      # Inicia servidor de desarrollo en http://localhost:5173
-npm run build    # Compila TypeScript y genera el paquete estático en dist/
+npm run dev      # Servidor de desarrollo con recarga en vivo
+npm run build    # Compila en dist/
 ```
 
+### 2. Plugin Nativo `VST3` / `AU` / `Standalone` (`C++20` + `CMake 3.22+` + `JUCE 8.0.4`)
+
+`CMake` descarga automáticamente `JUCE 8.0.4` vía `FetchContent` (sin dependencias de WebView):
+
+```bash
+# macOS (Xcode / Clang — genera VST3, AU y Standalone)
+cmake -S vst -B vst/build -DCMAKE_BUILD_TYPE=Release
+cmake --build vst/build --config Release -j8
+
+# Windows x64 (Visual Studio 2022 — genera VST3 y Standalone)
+cmake -S vst -B vst/build -A x64 -DCMAKE_BUILD_TYPE=Release -DOMNIFON_COPY_PLUGIN=OFF
+cmake --build vst/build --config Release --parallel 4
+
+# Linux x64 (Ubuntu/Debian — requiere libasound2-dev, libfreetype6-dev, libfontconfig1-dev y libx11-dev)
+cmake -S vst -B vst/build -DCMAKE_BUILD_TYPE=Release -DOMNIFON_COPY_PLUGIN=OFF
+cmake --build vst/build --config Release -j4
+```
+
+Los artefactos compilados quedan en `vst/build/Omnifon_artefacts/Release/`.
+
 ---
 
-## English Overview
+## Documentación del repositorio
 
-**Omnifón Virtual** is an interactive, browser-based modular reconstruction of the **Omnifón**—recognized as the **first analog voltage-controlled synthesizer designed and built in Mexico**, created by electrical/computing pioneer and composer **Raúl Pavón Sarrelangue** (c. 1960–1964, expanded and documented in his 1981 CENIDIM book *La electrónica en la música… y en el arte*).
-
-- **Play it live in your browser:** https://laurorobles.github.io/Omnifon/ (click **`EN`** in the top-right bar to switch the entire interface and historical guide to English).
-- **Real-time modular audio engine:** 14 independent `AudioWorkletProcessor` modules patched at audio rate with virtual catenary cables, zero runtime dependencies, 5-octave keyboard, and **Web MIDI** support.
-- **Default historical patch (`Fig. IV.38`):** Recreates the original wiring example published in Pavón’s 1981 book, pairing a 5-step ring-modulated melodic sequence routed through the 10-band octave filter bank with a second voice of sequencer-modulated bandpass pink noise.
+- **[`docs/INVESTIGACION_COMPLETA.md`](./docs/INVESTIGACION_COMPLETA.md):** Investigación documental exhaustiva con cronología comparada, tablas de módulos y fuentes primarias.
+- **[`docs/INVESTIGACION.md`](./docs/INVESTIGACION.md):** Síntesis histórica, dos etapas del Omnifón (`1960–64` vs. `1981`), distinción con el *Icofón* y bibliografía.
+- **[`docs/MANUAL.md`](./docs/MANUAL.md):** Manual de usuario ilustrado (Web y VST/AU/Standalone), gestos de parcheo, guía de los 14 módulos, los 25 parches, MIDI CC y `DAW SYNC`.
+- **[`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md):** Arquitectura de software y convenciones DSP de los motores Web Audio y C++20.
+- **[`docs/ROADMAP_VST.md`](./docs/ROADMAP_VST.md):** Arquitectura técnica y estado completado del plugin nativo multiplataforma en JUCE 8.
+- **[`CHANGELOG.md`](./CHANGELOG.md):** Historial detallado de versiones (`v0.1.0` → `v2.1.0`).
 
 ---
 
-## Cómo citar / Citation
+## Cómo citar este proyecto
 
-Si utilizas este instrumento virtual o su documentación en investigación académica, docencia o producción artística, puedes usar el botón **"Cite this repository"** en la barra lateral de GitHub (generado desde [`CITATION.cff`](./CITATION.cff)) o la siguiente referencia:
+Si utilizas este instrumento virtual, el plugin nativo o su investigación documental en docencia, creación sonora o publicaciones académicas, puedes citarlo así (ver [`CITATION.cff`](./CITATION.cff)):
 
-> Robles, L. (`@laurorobles`). (2026). *Omnifón Virtual: Reconstrucción modular interactiva del primer sintetizador mexicano de Raúl Pavón Sarrelangue* (v1.0.0) [Software]. https://github.com/laurorobles/Omnifon
+> Robles, Lauro (2026). *Omnifón Virtual & Native VST/AU: Reconstrucción modular interactiva del primer sintetizador mexicano de Raúl Pavón Sarrelangue* (v2.1.0) [Software]. Extasis Records. https://laurorobles.github.io/Omnifon/ · https://github.com/laurorobles/Omnifon
 
 ---
 
 ## Créditos y licencia
 
-- **Investigación, diseño e implementación virtual:** Lauro Robles ([@laurorobles](https://www.instagram.com/laurorobles/))
-- **Instrumento original y documentación primaria:** Ing. Raúl Pavón Sarrelangue (1927–2008), *La electrónica en la música… y en el arte* (SEP / INBA-CENIDIM, México, 1981).
-- **Licencia:** Distribuido bajo la licencia [MIT](./LICENSE).
+- **Diseño original del Omnifón y documentación histórica:** Ing. Raúl Pavón Sarrelangue (1927–2008), *La electrónica en la música… y en el arte* (SEP / INBA-CENIDIM, Ciudad de México, 1981).
+- **Investigación, arquitectura DSP (Web Audio & C++20 JUCE 8) e interfaz modular:** Lauro Robles — [@laurorobles](https://www.instagram.com/laurorobles/) · [Extasis Records (`@extasisrecords`)](https://extasisrecords.bandcamp.com).
+- **Licencia del código fuente:** Distribuido bajo la [Licencia MIT](./LICENSE).

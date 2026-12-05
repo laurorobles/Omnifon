@@ -1,7 +1,7 @@
 {
   "name": "omnifon",
-  "version": "1.4.0",
-  "description": "Omnifón virtual: reconstrucción web modular del primer sintetizador mexicano diseñado por Raúl Pavón Sarrelangue (c. 1960–64 / 1981).",
+  "version": "2.1.0",
+  "description": "Omnifón virtual & VST3/AU/Standalone nativo (macOS, Windows, Linux): reconstrucción modular del primer sintetizador mexicano diseñado por Raúl Pavón Sarrelangue (c. 1960–64 / 1981).",
   "license": "MIT",
   "author": {
     "name": "Lauro Robles",

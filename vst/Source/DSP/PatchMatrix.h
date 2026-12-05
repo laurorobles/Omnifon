@@ -72,10 +72,14 @@ struct FactoryPatch {
     float pulsadorReloj = 4.5f;
     float pulsadorAncho = 0.35f;
     float osc1Freq = 196.0f;
+    float osc1Fino = 0.0f;
     float osc1Mod = 0.12f;
     float osc1Ancho = 0.5f;
+    bool osc1Rec = false;
     float osc2Freq = 293.66f;
+    float osc2Fino = 0.0f;
     float osc2Mod = 0.0f;
+    bool osc2Rec = false;
     float anilloNivel = 0.75f;
     float intAtaque = 0.008f;
     float intDuracion = 0.06f;
@@ -306,7 +310,7 @@ inline std::vector<FactoryPatch> getFactoryPatches() {
         list.push_back(p);
     }
 
-    // 9. Prototipo 60s (c. 1960–64 dry subtractive laboratory voice)
+        // 9. Prototipo 60s (c. 1960–64 dry subtractive laboratory voice)
     {
         FactoryPatch p;
         p.name = "9 · Prototipo 60s";
@@ -325,6 +329,430 @@ inline std::vector<FactoryPatch> getFactoryPatches() {
         p.envNivel = 0.0f; p.envMod = 0.94f;
         p.tecPortamento = 0.015f;
         p.salVolumen = 0.68f;
+        list.push_back(p);
+    }
+
+    // 10. Estudio CNM 70 (1970 CNM Electronic Music Lab)
+    {
+        FactoryPatch p;
+        p.name = "10 · Estudio CNM 70";
+        p.cables = {
+            { OUT_TEC_VOLT, IN_OSC1_FREC },
+            { OUT_TEC_VOLT, IN_OSC2_FREC },
+            { OUT_TEC_PULSO, IN_INT_PULSO },
+            { OUT_OSC1_SEN, IN_ANI_A },
+            { OUT_OSC2_TRI, IN_ANI_B },
+            { OUT_ANI_SAL1, IN_FIV_ENTRADA },
+            { OUT_INT_SAL1, IN_FIV_MOD },
+            { OUT_FIV_BAJOS, IN_ENV_ENTRADA },
+            { OUT_INT_SAL2, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_SAL_IZQ },
+            { OUT_ENV_S2, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_DER },
+        };
+        p.osc1Freq = 220.0f; p.osc1Fino = -0.15f; p.osc1Mod = 0.0f;
+        p.osc2Freq = 330.0f; p.osc2Fino = 0.12f;
+        p.anilloNivel = 0.85f;
+        p.fivCentro = 620.0f; p.fivAncho = 0.25f; p.fivMod = 2.4f;
+        p.intAtaque = 0.04f; p.intDuracion = 0.14f; p.intDecaimiento = 0.65f;
+        p.envNivel = 0.0f; p.envMod = 0.92f;
+        p.revIntensidad = 0.52f; p.revTiempo = 0.78f;
+        p.tecPortamento = 0.04f;
+        p.salVolumen = 0.64f;
+        list.push_back(p);
+    }
+
+    // 11. Solista Bronce (Expressive Brass Lead)
+    {
+        FactoryPatch p;
+        p.name = "11 · Solista Bronce";
+        p.cables = {
+            { OUT_TEC_VOLT, IN_OSC1_FREC },
+            { OUT_TEC_PULSO, IN_INT_PULSO },
+            { OUT_OSC1_RAMPA, IN_FIV_ENTRADA },
+            { OUT_INT_SAL1, IN_FIV_MOD },
+            { OUT_FIV_BAJOS, IN_ENV_ENTRADA },
+            { OUT_INT_SAL2, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_SAL_IZQ },
+            { OUT_ENV_S2, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_DER },
+        };
+        p.osc1Freq = 261.63f; p.osc1Mod = 0.0f;
+        p.fivCentro = 240.0f; p.fivAncho = 0.36f; p.fivMod = 3.8f;
+        p.intAtaque = 0.09f; p.intDuracion = 0.22f; p.intDecaimiento = 0.45f;
+        p.envNivel = 0.0f; p.envMod = 0.95f;
+        p.revIntensidad = 0.34f; p.revTiempo = 0.6f;
+        p.tecPortamento = 0.025f;
+        p.salVolumen = 0.66f;
+        list.push_back(p);
+    }
+
+    // 12. Theremin
+    {
+        FactoryPatch p;
+        p.name = "12 · Theremin";
+        p.cables = {
+            { OUT_TEC_VOLT, IN_OSC1_FREC },
+            { OUT_OSC2_SEN, IN_OSC1_MOD },
+            { OUT_TEC_PULSO, IN_INT_PULSO },
+            { OUT_OSC1_SEN, IN_ENV_ENTRADA },
+            { OUT_INT_SAL1, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_IZQ },
+            { OUT_REV_SAL2, IN_SAL_DER },
+        };
+        p.osc1Freq = 440.0f; p.osc1Mod = 0.035f;
+        p.osc2Freq = 6.2f; p.osc2Mod = 0.0f;
+        p.intAtaque = 0.16f; p.intDuracion = 0.18f; p.intDecaimiento = 0.55f;
+        p.envNivel = 0.0f; p.envMod = 0.9f;
+        p.revIntensidad = 0.48f; p.revTiempo = 0.72f;
+        p.tecPortamento = 0.18f;
+        p.salVolumen = 0.64f;
+        list.push_back(p);
+    }
+
+    // 13. Órgano Octavas
+    {
+        FactoryPatch p;
+        p.name = "13 · Órgano Octavas";
+        p.cables = {
+            { OUT_TEC_VOLT, IN_OSC1_FREC },
+            { OUT_TEC_PULSO, IN_INT_PULSO },
+            { OUT_OSC1_CUAD, IN_FIO_ENTRADA },
+            { OUT_FIO_SUMA, IN_ENV_ENTRADA },
+            { OUT_INT_SAL1, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_SAL_IZQ },
+            { OUT_ENV_S2, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_DER },
+        };
+        p.osc1Freq = 261.63f; p.osc1Mod = 0.0f; p.osc1Ancho = 0.5f;
+        p.fioCorte = 0.9f; p.fioSuma = 0.88f;
+        p.fioGains = { 0.4f, 0.8f, 0.95f, 0.65f, 0.9f, 0.45f, 0.85f, 0.35f, 0.6f, 0.25f };
+        p.intAtaque = 0.008f; p.intDuracion = 0.2f; p.intDecaimiento = 0.12f;
+        p.envNivel = 0.0f; p.envMod = 0.95f;
+        p.revIntensidad = 0.38f; p.revTiempo = 0.64f;
+        p.tecPortamento = 0.0f;
+        p.salVolumen = 0.68f;
+        list.push_back(p);
+    }
+
+    // 14. Flauta Concreta
+    {
+        FactoryPatch p;
+        p.name = "14 · Flauta Concreta";
+        p.cables = {
+            { OUT_TEC_VOLT, IN_OSC1_FREC },
+            { OUT_TEC_VOLT, IN_FIV_CONTROL },
+            { OUT_TEC_PULSO, IN_INT_PULSO },
+            { OUT_OSC1_TRI, IN_ENV_ENTRADA },
+            { OUT_INT_SAL1, IN_ENV_CONTROL },
+            { OUT_RUI_ROSA, IN_FIV_ENTRADA },
+            { OUT_FIV_BANDA, IN_REV_E2 },
+            { OUT_ENV_S1, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_IZQ },
+            { OUT_REV_SAL2, IN_SAL_DER },
+        };
+        p.osc1Freq = 523.25f; p.osc1Mod = 0.0f;
+        p.fivCentro = 920.0f; p.fivAncho = 0.16f; p.fivMod = 0.0f;
+        p.intAtaque = 0.06f; p.intDuracion = 0.15f; p.intDecaimiento = 0.35f;
+        p.envNivel = 0.0f; p.envMod = 0.9f;
+        p.revIntensidad = 0.45f; p.revTiempo = 0.68f;
+        p.tecPortamento = 0.03f;
+        p.salVolumen = 0.66f;
+        list.push_back(p);
+    }
+
+    // 15. Secuencia 10p (Berlin School)
+    {
+        FactoryPatch p;
+        p.name = "15 · Secuencia 10p";
+        p.cables = {
+            { OUT_PUL_1, IN_SEQ_PULSO },
+            { OUT_SEQ_PULSO, IN_INT_PULSO },
+            { OUT_SEQ_A, IN_OSC1_FREC },
+            { OUT_OSC1_RAMPA, IN_FIV_ENTRADA },
+            { OUT_INT_SAL1, IN_FIV_MOD },
+            { OUT_SEQ_B, IN_FIV_CONTROL },
+            { OUT_FIV_BAJOS, IN_ENV_ENTRADA },
+            { OUT_INT_SAL2, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_SAL_IZQ },
+            { OUT_ENV_S2, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_DER },
+        };
+        p.pulsadorReloj = 6.4f; p.pulsadorAncho = 0.4f;
+        p.seqA = { 0, 7, 12, 10, 7, 3, 5, 7, 12, 15 };
+        p.seqB = { 0.2f, 0.4f, 0.7f, 0.5f, 0.3f, 0.6f, 0.8f, 0.4f, 0.9f, 0.3f };
+        p.osc1Freq = 130.81f; p.osc1Mod = 0.0f;
+        p.fivCentro = 300.0f; p.fivAncho = 0.24f; p.fivMod = 3.2f;
+        p.intAtaque = 0.006f; p.intDuracion = 0.04f; p.intDecaimiento = 0.2f;
+        p.envNivel = 0.0f; p.envMod = 0.92f;
+        p.revIntensidad = 0.42f; p.revTiempo = 0.72f;
+        p.salVolumen = 0.64f;
+        list.push_back(p);
+    }
+
+    // 16. Polirritmia 6p
+    {
+        FactoryPatch p;
+        p.name = "16 · Polirritmia 6p";
+        p.cables = {
+            { OUT_PUL_1, IN_SEQ_PULSO },
+            { OUT_SEQ_ST6, IN_SEQ_REINICIO },
+            { OUT_SEQ_PULSO, IN_INT_PULSO },
+            { OUT_SEQ_A, IN_OSC1_FREC },
+            { OUT_OSC1_CUAD, IN_FIV_ENTRADA },
+            { OUT_INT_SAL1, IN_FIV_MOD },
+            { OUT_FIV_BAJOS, IN_ENV_ENTRADA },
+            { OUT_INT_SAL2, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_SAL_IZQ },
+            { OUT_ENV_S2, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_DER },
+        };
+        p.pulsadorReloj = 5.8f; p.pulsadorAncho = 0.35f;
+        p.seqA = { 0, 12, 7, 10, 3, 5, 0, 0, 0, 0 };
+        p.seqSw = { true, true, false, true, true, true, true, true, true, true };
+        p.osc1Freq = 82.41f; p.osc1Mod = 0.0f; p.osc1Ancho = 0.22f;
+        p.fivCentro = 210.0f; p.fivAncho = 0.28f; p.fivMod = 3.5f;
+        p.intAtaque = 0.005f; p.intDuracion = 0.03f; p.intDecaimiento = 0.14f;
+        p.envNivel = 0.0f; p.envMod = 0.95f;
+        p.revIntensidad = 0.26f; p.revTiempo = 0.5f;
+        p.salVolumen = 0.66f;
+        list.push_back(p);
+    }
+
+    // 17. Bajo Subarmónico
+    {
+        FactoryPatch p;
+        p.name = "17 · Bajo Subarmónico";
+        p.cables = {
+            { OUT_TEC_VOLT, IN_OSC1_FREC },
+            { OUT_TEC_VOLT, IN_OSC2_FREC },
+            { OUT_TEC_PULSO, IN_INT_PULSO },
+            { OUT_OSC1_CUAD, IN_FIV_ENTRADA },
+            { OUT_INT_SAL1, IN_FIV_MOD },
+            { OUT_FIV_BAJOS, IN_ENV_ENTRADA },
+            { OUT_INT_SAL2, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_SAL_IZQ },
+            { OUT_OSC2_SEN, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_DER },
+        };
+        p.osc1Freq = 65.41f; p.osc1Mod = 0.0f; p.osc1Ancho = 0.45f;
+        p.osc2Freq = 32.7f; p.osc2Mod = 0.0f;
+        p.fivCentro = 140.0f; p.fivAncho = 0.42f; p.fivMod = 2.6f;
+        p.intAtaque = 0.006f; p.intDuracion = 0.09f; p.intDecaimiento = 0.26f;
+        p.envNivel = 0.0f; p.envMod = 0.96f;
+        p.revIntensidad = 0.08f; p.revTiempo = 0.3f;
+        p.tecPortamento = 0.02f;
+        p.salVolumen = 0.68f;
+        list.push_back(p);
+    }
+
+    // 18. Arpegio Cristal
+    {
+        FactoryPatch p;
+        p.name = "18 · Arpegio Cristal";
+        p.cables = {
+            { OUT_PUL_1, IN_SEQ_PULSO },
+            { OUT_SEQ_ST4, IN_SEQ_REINICIO },
+            { OUT_SEQ_PULSO, IN_INT_PULSO },
+            { OUT_SEQ_A, IN_OSC1_FREC },
+            { OUT_OSC1_TRI, IN_FIO_ENTRADA },
+            { OUT_FIO_SUMA, IN_ENV_ENTRADA },
+            { OUT_INT_SAL1, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_SAL_IZQ },
+            { OUT_ENV_S2, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_DER },
+        };
+        p.pulsadorReloj = 9.0f; p.pulsadorAncho = 0.3f;
+        p.seqA = { 0, 4, 7, 12, 0, 0, 0, 0, 0, 0 };
+        p.osc1Freq = 329.63f; p.osc1Mod = 0.0f;
+        p.fioCorte = 0.95f; p.fioSuma = 0.82f;
+        p.fioGains = { 0.05f, 0.1f, 0.15f, 0.3f, 0.55f, 0.8f, 0.95f, 0.9f, 0.85f, 0.7f };
+        p.intAtaque = 0.005f; p.intDuracion = 0.02f; p.intDecaimiento = 0.14f;
+        p.envNivel = 0.0f; p.envMod = 0.95f;
+        p.revIntensidad = 0.55f; p.revTiempo = 0.8f;
+        p.salVolumen = 0.64f;
+        list.push_back(p);
+    }
+
+    // 19. Gamelán Anular
+    {
+        FactoryPatch p;
+        p.name = "19 · Gamelán Anular";
+        p.cables = {
+            { OUT_PUL_1, IN_SEQ_PULSO },
+            { OUT_SEQ_ST5, IN_SEQ_REINICIO },
+            { OUT_SEQ_PULSO, IN_INT_PULSO },
+            { OUT_SEQ_A, IN_OSC1_FREC },
+            { OUT_OSC1_SEN, IN_ANI_A },
+            { OUT_OSC2_SEN, IN_ANI_B },
+            { OUT_ANI_SAL1, IN_ENV_ENTRADA },
+            { OUT_INT_SAL1, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_SAL_IZQ },
+            { OUT_ENV_S2, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_DER },
+        };
+        p.pulsadorReloj = 3.1f; p.pulsadorAncho = 0.25f;
+        p.seqA = { 0, 2, 7, 9, 12, 0, 0, 0, 0, 0 };
+        p.osc1Freq = 293.66f; p.osc1Mod = 0.0f;
+        p.osc2Freq = 711.0f;
+        p.anilloNivel = 0.9f;
+        p.intAtaque = 0.005f; p.intDuracion = 0.02f; p.intDecaimiento = 0.72f;
+        p.envNivel = 0.0f; p.envMod = 0.92f;
+        p.revIntensidad = 0.62f; p.revTiempo = 0.86f;
+        p.salVolumen = 0.62f;
+        list.push_back(p);
+    }
+
+    // 20. Marimba Madera
+    {
+        FactoryPatch p;
+        p.name = "20 · Marimba Madera";
+        p.cables = {
+            { OUT_PUL_1, IN_SEQ_PULSO },
+            { OUT_SEQ_ST8, IN_SEQ_REINICIO },
+            { OUT_SEQ_PULSO, IN_INT_PULSO },
+            { OUT_SEQ_A, IN_OSC1_FREC },
+            { OUT_SEQ_A, IN_FIV_CONTROL },
+            { OUT_OSC1_TRI, IN_FIV_ENTRADA },
+            { OUT_FIV_BANDA, IN_ENV_ENTRADA },
+            { OUT_INT_SAL1, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_SAL_IZQ },
+            { OUT_ENV_S2, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_DER },
+        };
+        p.pulsadorReloj = 5.5f; p.pulsadorAncho = 0.25f;
+        p.seqA = { 0, 5, 7, 12, 9, 7, 5, 2, 0, 0 };
+        p.osc1Freq = 261.63f; p.osc1Mod = 0.0f;
+        p.fivCentro = 520.0f; p.fivAncho = 0.22f; p.fivMod = 0.0f;
+        p.intAtaque = 0.005f; p.intDuracion = 0.015f; p.intDecaimiento = 0.13f;
+        p.envNivel = 0.0f; p.envMod = 0.96f;
+        p.revIntensidad = 0.3f; p.revTiempo = 0.55f;
+        p.salVolumen = 0.68f;
+        list.push_back(p);
+    }
+
+    // 21. Pulso Industrial
+    {
+        FactoryPatch p;
+        p.name = "21 · Pulso Industrial";
+        p.cables = {
+            { OUT_PUL_1, IN_SEQ_PULSO },
+            { OUT_SEQ_PULSO, IN_INT_PULSO },
+            { OUT_OSC1_CUAD, IN_ANI_A },
+            { OUT_OSC2_RAMPA, IN_ANI_B },
+            { OUT_ANI_SAL1, IN_ENV_ENTRADA },
+            { OUT_INT_SAL1, IN_ENV_CONTROL },
+            { OUT_RUI_BLANCO, IN_FIV_ENTRADA },
+            { OUT_SEQ_B, IN_FIV_MOD },
+            { OUT_FIV_ALTOS, IN_REV_E2 },
+            { OUT_ENV_S1, IN_SAL_IZQ },
+            { OUT_REV_SAL1, IN_SAL_DER },
+        };
+        p.pulsadorReloj = 7.4f; p.pulsadorAncho = 0.3f;
+        p.seqB = { 0.9f, 0.1f, 0.7f, 0.2f, 0.85f, 0.15f, 0.95f, 0.3f, 0.6f, 0.2f };
+        p.seqSw = { true, false, true, true, true, false, true, false, true, true };
+        p.osc1Freq = 73.42f; p.osc1Mod = 0.0f; p.osc1Ancho = 0.35f;
+        p.osc2Freq = 117.0f;
+        p.anilloNivel = 0.92f;
+        p.fivCentro = 1800.0f; p.fivAncho = 0.32f; p.fivMod = 2.5f;
+        p.intAtaque = 0.005f; p.intDuracion = 0.02f; p.intDecaimiento = 0.1f;
+        p.envNivel = 0.0f; p.envMod = 0.95f;
+        p.revIntensidad = 0.35f; p.revTiempo = 0.48f;
+        p.salVolumen = 0.62f;
+        list.push_back(p);
+    }
+
+    // 22. Coro Abierto (A-O Formants)
+    {
+        FactoryPatch p;
+        p.name = "22 · Coro Abierto";
+        p.cables = {
+            { OUT_ALE_SUAVE, IN_FIV_MOD },
+            { OUT_OSC1_RAMPA, IN_FIO_ENTRADA },
+            { OUT_FIO_SUMA, IN_FIV_ENTRADA },
+            { OUT_FIV_BAJOS, IN_REV_E1 },
+            { OUT_RUI_ROSA, IN_REV_E2 },
+            { OUT_REV_SAL1, IN_SAL_IZQ },
+            { OUT_REV_SAL2, IN_SAL_DER },
+        };
+        p.osc1Freq = 110.0f; p.osc1Mod = 0.0f;
+        p.fioCorte = 0.88f; p.fioSuma = 0.85f;
+        p.fioGains = { 0.15f, 0.3f, 0.65f, 0.95f, 0.4f, 0.9f, 0.25f, 0.7f, 0.15f, 0.1f };
+        p.fivCentro = 900.0f; p.fivAncho = 0.35f; p.fivMod = 1.4f;
+        p.revIntensidad = 0.72f; p.revTiempo = 0.9f;
+        p.salVolumen = 0.58f;
+        list.push_back(p);
+    }
+
+    // 23. Viento Estelar
+    {
+        FactoryPatch p;
+        p.name = "23 · Viento Estelar";
+        p.cables = {
+            { OUT_RUI_ROSA, IN_FIV_ENTRADA },
+            { OUT_INT_SAL1, IN_FIV_MOD },
+            { OUT_FIV_BANDA, IN_REV_E1 },
+            { OUT_RUI_BLANCO, IN_FIO_ENTRADA },
+            { OUT_FIO_SUMA, IN_REV_E2 },
+            { OUT_REV_SAL1, IN_SAL_IZQ },
+            { OUT_REV_SAL2, IN_SAL_DER },
+        };
+        p.intAutoCycle = true;
+        p.intAtaque = 2.8f; p.intDuracion = 1.0f; p.intDecaimiento = 3.4f;
+        p.fivCentro = 260.0f; p.fivAncho = 0.14f; p.fivMod = 3.2f;
+        p.fioCorte = 0.7f; p.fioSuma = 0.4f;
+        p.fioGains = { 0.2f, 0.35f, 0.5f, 0.3f, 0.6f, 0.2f, 0.45f, 0.15f, 0.3f, 0.1f };
+        p.revIntensidad = 0.76f; p.revTiempo = 0.92f;
+        p.salVolumen = 0.6f;
+        list.push_back(p);
+    }
+
+    // 24. Lluvia Electrónica
+    {
+        FactoryPatch p;
+        p.name = "24 · Lluvia Electrónica";
+        p.cables = {
+            { OUT_PUL_1, IN_ALE_PULSO },
+            { OUT_PUL_2, IN_INT_PULSO },
+            { OUT_ALE_ESC, IN_FIV_CONTROL },
+            { OUT_RUI_BLANCO, IN_FIV_ENTRADA },
+            { OUT_FIV_BANDA, IN_ENV_ENTRADA },
+            { OUT_INT_SAL1, IN_ENV_CONTROL },
+            { OUT_ENV_S1, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_IZQ },
+            { OUT_REV_SAL2, IN_SAL_DER },
+        };
+        p.pulsadorReloj = 11.5f; p.pulsadorAncho = 0.15f;
+        p.fivCentro = 1400.0f; p.fivAncho = 0.06f; p.fivMod = 0.0f;
+        p.intAtaque = 0.005f; p.intDuracion = 0.01f; p.intDecaimiento = 0.09f;
+        p.envNivel = 0.0f; p.envMod = 0.95f;
+        p.revIntensidad = 0.66f; p.revTiempo = 0.84f;
+        p.salVolumen = 0.64f;
+        list.push_back(p);
+    }
+
+    // 25. Caos FM
+    {
+        FactoryPatch p;
+        p.name = "25 · Caos FM";
+        p.cables = {
+            { OUT_OSC2_RAMPA, IN_OSC1_MOD },
+            { OUT_OSC1_CUAD, IN_OSC2_MOD },
+            { OUT_ALE_SUAVE, IN_OSC2_FREC },
+            { OUT_OSC1_SEN, IN_FIV_ENTRADA },
+            { OUT_INT_SAL1, IN_FIV_MOD },
+            { OUT_FIV_BANDA, IN_REV_E1 },
+            { OUT_REV_SAL1, IN_SAL_IZQ },
+            { OUT_REV_SAL2, IN_SAL_DER },
+        };
+        p.osc1Freq = 185.0f; p.osc1Mod = 0.68f; p.osc1Rec = true;
+        p.osc2Freq = 43.0f; p.osc2Mod = 0.42f; p.osc2Rec = true;
+        p.intAutoCycle = true;
+        p.intAtaque = 0.8f; p.intDuracion = 0.4f; p.intDecaimiento = 1.2f;
+        p.fivCentro = 680.0f; p.fivAncho = 0.2f; p.fivMod = 2.8f;
+        p.revIntensidad = 0.58f; p.revTiempo = 0.82f;
+        p.salVolumen = 0.58f;
         list.push_back(p);
     }
 
@@ -383,10 +811,14 @@ struct OmnifonRack {
         pulsador.reloj = p.pulsadorReloj;
         pulsador.ancho = p.pulsadorAncho;
         osc1.frecuencia = p.osc1Freq;
+        osc1.fino = p.osc1Fino;
         osc1.modulador = p.osc1Mod;
         osc1.ancho = p.osc1Ancho;
+        osc1.rec = p.osc1Rec;
         osc2.frecuencia = p.osc2Freq;
+        osc2.fino = p.osc2Fino;
         osc2.modulador = p.osc2Mod;
+        osc2.rec = p.osc2Rec;
         anillo.nivel = p.anilloNivel;
         integrador.ataque = p.intAtaque;
         integrador.duracion = p.intDuracion;
@@ -439,7 +871,7 @@ struct OmnifonRack {
             readIn(IN_SEQ_PULSO), readIn(IN_SEQ_REINICIO),
             bus[OUT_SEQ_PULSO], bus[OUT_SEQ_A], bus[OUT_SEQ_B], bus[OUT_SEQ_C], bus[OUT_SEQ_VOLT],
             seqSteps);
-        for (int k = 0; k < 10; ++k) bus[OUT_SEQ_ST0 + k] = seqSteps[static_cast<size_t>(k)];
+        for (size_t k = 0; k < 10; ++k) bus[static_cast<size_t>(OUT_SEQ_ST0) + k] = seqSteps[k];
 
         // 4. Aleator & Ruidor
         aleator.process(hasIn(IN_ALE_PULSO), readIn(IN_ALE_PULSO), bus[OUT_ALE_ESC], bus[OUT_ALE_SUAVE]);
@@ -467,7 +899,7 @@ struct OmnifonRack {
         // 9. Filtro-O
         std::array<float, 10> fioBands {};
         filtroo.process(readIn(IN_FIO_ENTRADA), bus[OUT_FIO_SUMA], fioBands);
-        for (int b = 0; b < 10; ++b) bus[OUT_FIO_B0 + b] = fioBands[static_cast<size_t>(b)];
+        for (size_t b = 0; b < 10; ++b) bus[static_cast<size_t>(OUT_FIO_B0) + b] = fioBands[b];
 
         // 10. Envolvedor
         envolvedor.process(readIn(IN_ENV_ENTRADA), readIn(IN_ENV_CONTROL), bus[OUT_ENV_S1], bus[OUT_ENV_S2]);

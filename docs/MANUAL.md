@@ -1,9 +1,9 @@
-# Manual de Usuario y Guía de Parcheo · Omnifón Virtual
+# Manual de Usuario y Guía de Parcheo · Omnifón Virtual & Plugin Nativo (v2.1.0)
 
-Bienvenido al **Omnifón Virtual**, reconstrucción interactiva en navegador del sintetizador modular mexicano diseñado por el maestro e ingeniero **Raúl Pavón Sarrelangue** (c. 1960–1964 / 1981).
+Bienvenido al **Omnifón Virtual y Plugin Nativo**, reconstrucción interactiva en navegador y plugin C++20 / JUCE 8 (`VST3`, `AU`, `Standalone` para **macOS**, **Windows** y **Linux**) del sintetizador modular mexicano diseñado por el maestro e ingeniero **Raúl Pavón Sarrelangue** (c. 1960–1964 / 1981).
 
 ![Gabinete original del sintetizador Omnifón de Raúl Pavón](./images/omnifon-hardware.jpg)
-*Figura 1: Vista frontal del gabinete modular analógico del Omnifón original (CENIDIM, México), cuya disposición exacta de 14 módulos, tipografía y controles reproduce este instrumento virtual.*
+*Figura 1: Vista frontal del gabinete modular analógico del Omnifón original (CENIDIM, México), cuya disposición exacta de 14 módulos, tipografía y controles reproduce este instrumento.*
 
 ---
 
@@ -13,19 +13,19 @@ Bienvenido al **Omnifón Virtual**, reconstrucción interactiva en navegador del
 2. [Gestos de control y alambrado](#2-gestos-de-control-y-alambrado)
 3. [Convenciones de señal analógica](#3-convención-de-señales-en-el-gabinete)
 4. [Referencia visual módulo por módulo](#4-referencia-módulo-por-módulo)
-5. [Banco oficial de 8 parches y recetas](#5-guía-de-los-8-parches-incluidos-y-recetas-propias)
-6. [Soporte MIDI y atajos de teclado](#6-soporte-midi-y-atajos-de-teclado)
-7. [Transición hacia versión VST / AU / CLAP](#7-transición-hacia-versión-vst--au--clap)
+5. [Catálogo oficial de 25 parches categorizados](#5-catálogo-oficial-de-25-parches-categorizados)
+6. [Soporte MIDI, MIDI CC y sincronización DAW SYNC](#6-soporte-midi-midi-cc-y-sincronización-daw-sync)
+7. [Instalación del Plugin Nativo en macOS, Windows y Linux](#7-instalación-del-plugin-nativo-en-macos-windows-y-linux)
 
 ---
 
 ## 1. Inicio rápido
 
-1. **Encender el audio:** Haz clic en el botón **`Encender`** (arriba a la derecha). La lámpara roja se iluminará (`Activo`) y comenzará a sonar el parche cargado.
-2. **Explorar los 8 parches:** En la barra **`Parches`**, recorre las 8 configuraciones musicales y experimentales encabezadas siempre por **`1 · Fig. IV.38`** (`1 · Fig. IV.38`, `2 · Teclado`, `3 · Bajo 8p`, `4 · Campanas`, `5 · Aleatorio`, `6 · Formantes`, `7 · Percusión` y `8 · Cosmos`). Debajo de la barra verás la explicación de cada parche activo.
-3. **Acceder al Manual y GitHub:** En la barra superior cuentas con accesos directos de un clic a este **Manual Ilustrado**, a la ventana de **Información Histórica** y al repositorio abierto en **GitHub**.
-4. **Ver debajo de los cables:** Haz clic en **`Atenuar cables`** para volver translúcidos los cables mientras operas controles, o en **`Sin cables`** para desconectar todo y parchar desde cero.
-5. **Cambiar idioma:** Usa el conmutador **`ES` | `EN`** en la barra superior para alternar toda la interfaz entre Español e Inglés al instante sin interrumpir el audio.
+1. **Encender el audio (en Web):** Haz clic en el botón **`Encender`** (arriba a la derecha). La lámpara roja se iluminará (`Activo`) y comenzará a sonar el parche cargado. *(En el plugin nativo VST3/AU/Standalone el motor C++20 está activo de inmediato).*
+2. **Explorar los 25 parches:** Usa los botones **`◀` / `▶`**, el menú desplegable o el botón **`Catálogo (25)`** (organizado en 5 categorías). El parche #1 es siempre **`1 · Fig. IV.38`** (alambrado original del libro de 1981); para tocar melodías libres elige **`2 · Teclado`** o cualquiera de la categoría *Teclado y Solistas*.
+3. **Acceder al Manual, Investigación y Descargas:** En la barra superior cuentas con accesos directos al **Manual Ilustrado**, **Información Histórica** (con enlace al anexo documental [`investigacion.html`](https://laurorobles.github.io/Omnifon/investigacion.html)), descarga directa **`VST3 / AU · Mac/Win/Linux`** y código fuente en **GitHub**.
+4. **Ver debajo de los cables y plegar teclado:** Haz clic en **`Atenuar cables`** para volver translúcidos los cables mientras operas controles, en **`Sin cables`** para desconectar todo, o en **`Teclado`** para mostrar/ocultar el teclado musical de 5 octavas.
+5. **Cambiar idioma:** Usa el conmutador **`ES` | `EN`** en la barra superior de la web para alternar toda la interfaz entre Español e Inglés al instante sin interrumpir el audio.
 
 ---
 
@@ -159,54 +159,71 @@ El gabinete modular reproduce con exactitud la topología documentada por Raúl 
 
 ---
 
-## 5. Guía de los 8 parches incluidos y recetas propias
+## 5. Catálogo oficial de 25 parches categorizados
 
 ![Lámina Figura IV.38 del libro de Raúl Pavón (1981)](../public/fig-iv-38.jpg)
 *Figura 2: Lámina original IV.38 «Un ejemplo del alambrado en el omnifón» (Raúl Pavón, CENIDIM, 1981).*
 
-### 1 · Fig. IV.38 (Parche histórico de referencia)
-- **Topología:**
-  - El `Pulsador` marca el compás y avanza el `Secuenciador` en un bucle cerrado de 5 pasos (puente del paso 6 a `reinicio`).
-  - La **Voz 1** toma el tono del `Oscilador 1`, lo modula en anillo en el `Mod. Anular` y esculpe sus parciales en el banco de octavas `Filtro-O` antes de enviarlo a la salida izquierda.
-  - La **Voz 2** inyecta ruido rosa del `Ruidor` al `Filtro-V`, cuya frecuencia central de corte es gobernada dinámicamente paso a paso por la Fila 2 del secuenciador.
+Tanto la versión Web como el Plugin Nativo (`VST3 / AU / Standalone`) incluyen los mismos **25 parches**:
 
-### 2 · Teclado (Sintetizador melódico sustractivo)
-- Ideal para interpretación con teclado físico o controlador MIDI.
-- El `Oscilador 1` genera una rampa pura gobernada por el `Voltaje` del teclado con portamento. El `Oscilador 2` oscila lentamente a 5.4 Hz actuando como LFO de vibrato sutil.
-- La compuerta `Pulso` dispara el `Integrador Envolv.`, que abre el `Filtro-V` y el `Envolvedor` con reverberación cálida.
+### I. Históricos
+- **`1 · Fig. IV.38`:** Recreación documental del libro de Raúl Pavón (1981): secuencia de 5 pasos en modulación anular a través del `Filtro-O` + ruido rosa con filtrado programado en el `Filtro-V`.
+- **`9 · Prototipo 60s`:** Voz sustractiva seca de laboratorio (c. 1960–64): un oscilador en onda cuadrada, filtro pasa-bajos por voltaje y envolvente trapezoidal sin reverberación.
+- **`10 · Estudio CNM 70`:** Homenaje al Laboratorio de Música Electrónica del CNM (1970): doble oscilador desafinado en modulación anular con reverberación de estudio.
 
-### 3 · Bajo 8p (Secuencia hipnótica)
-- Bucle de 8 pasos (paso 9 conectado a `reinicio`). Onda de pulso cuadrada incisiva con modulación por pasos de la resonancia del filtro.
+### II. Teclado y Solistas
+- **`2 · Teclado`:** Voz solista sustractiva expresiva con vibrato sutil desde `Oscilador 2` y filtro resonante.
+- **`11 · Solista Bronce`:** Metal analógico con ataque progresivo de filtro pasa-bajos.
+- **`12 · Theremin`:** Onda senoidal pura con portamento largo y vibrato expresivo.
+- **`13 · Órgano Octavas`:** Órgano electrónico esculpido con los 10 deslizadores del `Filtro-O` como registros armónicos.
+- **`14 · Flauta Concreta`:** Onda triangular mezclada con aliento de ruido rosa en pasa-banda.
 
-### 4 · Campanas (Metalofonía electroacústica)
-- Secuencia en métrica impar de 7 pasos. Modulación en anillo a frecuencias inarmónicas y filtrado en bandas altas (1.6k, 3.2k, 6.5k Hz) con decaimiento largo en el `Reverberal`.
+### III. Bajos y Secuencias
+- **`3 · Bajo 8p`:** Secuencia hipnótica de 8 pasos con modulación de resonancia por paso.
+- **`15 · Secuencia 10p`:** Secuencia completa de 10 pasos estilo Escuela de Berlín.
+- **`16 · Polirritmia 6p`:** Bucle de 6 pasos con onda rectangular estrecha y silencios rítmicos en los interruptores.
+- **`17 · Bajo Subarmónico`:** Bajo tocable con teclado/MIDI combinando cuadrada filtrada y subgrave senoidal.
+- **`18 · Arpegio Cristal`:** Arpegio rápido de 4 pasos esculpido en agudos brillantes por el `Filtro-O`.
 
-### 5 · Aleatorio (Generativo autónomo)
-- Música autómata sin intervención humana: el `Integrador Envolv.` en modo interno (`int.`) cicla de forma continua y dispara al `Aleator`, produciendo modulaciones armónicas y tímbricas infinitas.
+### IV. Metalofonía y Percusión
+- **`4 · Campanas`:** Metalofonía electroacústica en 7 pasos mediante modulación en anillo y banco de octavas.
+- **`7 · Percusión`:** Patrón rítmico analógico combinando bombo FM y platillos de ruido blanco.
+- **`19 · Gamelán Anular`:** Metalófono inarmónico de 5 pasos con decaimiento largo.
+- **`20 · Marimba Madera`:** Pulsaciones cálidas de madera en 8 pasos con triangular en pasa-banda.
+- **`21 · Pulso Industrial`:** Patrón incisivo de 10 pasos con anillo grave y ráfagas en pasa-altos.
 
-### 6 · Formantes (Coro vocal sintetizado)
-- Combina armónicos de rampa y soplo de ruido rosa a través de bandas acentuadas en el `Filtro-O` simulando vocales humanas (A, E, I, O, U). Puede afinarse melódicamente desde el teclado.
-
-### 7 · Percusión (Caja de ritmos analógica)
-- Secuencia de 10 pasos que genera golpes secos de bombo mediante caídas exponenciales rápidas y platillos metálicos mediante compuertas sobre ruido blanco.
-
-### 8 · Cosmos (Paisaje drone sci-fi)
-- Barridos lentos de frecuencia modulada cruzada (FM), resonancia al borde de la autooscilación y decaimiento espacial profundo.
+### V. Drones, Formantes y Generativos
+- **`5 · Aleatorio`:** Pieza generativa autómata impulsada por el `Integrador` autociclado y el `Aleator`.
+- **`6 · Formantes`:** Banco vocal sintetizado entonable desde teclado/MIDI.
+- **`8 · Cosmos`:** Paisaje espacial profundo con modulaciones cruzadas y reverberación larga.
+- **`22 · Coro Abierto`:** Drone vocal de formantes A–O modulados suavemente por el `Aleator`.
+- **`23 · Viento Estelar`:** Oleadas atmosféricas de ruido rosa y blanco esculpidas por el `Integrador` en modo interno (`int.`).
+- **`24 · Lluvia Electrónica`:** Gotas generativas de alta resonancia disparadas sobre el `Filtro-V`.
+- **`25 · Caos FM`:** Modulación cruzada extrema entre ambos osciladores con acoplamiento rectificado (`rec.`).
 
 ---
 
-## 6. Soporte MIDI y atajos de teclado
+## 6. Soporte MIDI, MIDI CC y sincronización DAW SYNC
 
-- **Teclado de computadora:**
+- **Teclado de computadora (Web):**
   - Notas blancas: `A` `S` `D` `F` `G` `H` `J` `K` `L` `Ñ` (o `;` en teclado US).
   - Notas negras: `W` `E` · `T` `Y` `U` · `O` `P`.
   - Cambio de octava: `Z` (bajar) y `X` (subir).
-- **Web MIDI:**
-  - Compatible de forma nativa con teclados y controladores USB/Bluetooth en navegadores como Google Chrome, Microsoft Edge, Opera y Brave. Al conectar un teclado se reconocerá automáticamente al encender el instrumento.
+- **Controladores MIDI (Web MIDI y Plugin Nativo):**
+  - Notas MIDI (`C-1` a `G9`) con prioridad de última nota y `Pitch Bend` (`±2 semitonos`).
+  - **Mapa MIDI CC en Plugin Nativo:** `CC 1` (Mod Wheel → FM Osc 1), `CC 5` (Portamento), `CC 7` (Volumen), `CC 71` (Resonancia Filtro-V), `CC 72` (Decaimiento), `CC 73` (Ataque), `CC 74` (Centro Filtro-V), `CC 91` (Intensidad Reverb), `CC 92` (Tiempo Reverb).
+- **Sincronización con el DAW (`DAW SYNC` en VST3 / AU):**
+  - Activa **`DAW SYNC`** en la barra superior del plugin para enganchar el `Pulsador` al BPM y fase `PPQ` del proyecto en divisiones `1/1`, `1/2`, `1/4`, `1/8`, `1/8T`, `1/16`, `1/16T` o `1/32`.
+  - Con **`TRANSPORT`** activo, el reloj arranca y se detiene junto con el DAW, reiniciando automáticamente el `Secuenciador` al Paso 1 al iniciar reproducción.
 
 ---
 
-## 7. Transición hacia versión VST / AU / CLAP
+## 7. Instalación del Plugin Nativo en macOS, Windows y Linux
 
-Para consultar la arquitectura técnica completa del port nativo para estaciones de trabajo de audio digital (DAWs), consulta el documento oficial:
-👉 [**docs/ROADMAP_VST.md**](./ROADMAP_VST.md)
+Descarga el archivo `.zip` correspondiente a tu sistema operativo desde **[GitHub Releases](https://github.com/laurorobles/Omnifon/releases/latest)**:
+
+- **macOS (`Omnifon-v2.1.0-macOS-Universal-VST3-AU-Standalone.zip`):** Copia `Omnifon.vst3` a `/Library/Audio/Plug-Ins/VST3/`, `Omnifon.component` a `/Library/Audio/Plug-Ins/Components/` y `Omnifon.app` a `/Applications/`.
+- **Windows x64 (`Omnifon-v2.1.0-Windows-x64-VST3-Standalone.zip`):** Copia la carpeta `Omnifon.vst3` a `C:\Program Files\Common Files\VST3\` o ejecuta `Omnifon.exe` directamente.
+- **Linux x64 (`Omnifon-v2.1.0-Linux-x64-VST3-Standalone.zip`):** Copia `Omnifon.vst3` a `~/.vst3/` (o `/usr/lib/vst3/`) y ejecuta el binario `Omnifon` con ALSA o JACK.
+
+En tu DAW busca el instrumento bajo el fabricante **`Extasis Records → Omnifon`**. Architecture details: 👉 [**docs/ROADMAP_VST.md**](./ROADMAP_VST.md)

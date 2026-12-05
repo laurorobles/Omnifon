@@ -733,6 +733,24 @@ OmnifonAudioProcessorEditor::OmnifonAudioProcessorEditor(OmnifonAudioProcessor& 
     syncNonApvtsControlsFromProcessor();
     updateWindowHeight();
     startTimerHz(30);
+
+    if (const char* snapPath = std::getenv("OMNIFON_SNAPSHOT_PATH")) {
+        juce::String outPath = juce::String::fromUTF8(snapPath);
+        if (outPath.isNotEmpty()) {
+            juce::Timer::callAfterDelay(500, [safeThis = juce::Component::SafePointer<OmnifonAudioProcessorEditor>(this), outPath] {
+                if (!safeThis) return;
+                auto img = safeThis->createComponentSnapshot(safeThis->getLocalBounds(), true, 2.0f);
+                juce::File f(outPath);
+                f.deleteFile();
+                if (auto stream = f.createOutputStream()) {
+                    juce::PNGImageFormat png;
+                    png.writeImageToStream(img, *stream);
+                }
+                if (std::getenv("OMNIFON_SNAPSHOT_EXIT"))
+                    juce::JUCEApplicationBase::quit();
+            });
+        }
+    }
 }
 
 OmnifonAudioProcessorEditor::~OmnifonAudioProcessorEditor() {
@@ -749,7 +767,7 @@ void OmnifonAudioProcessorEditor::showInfoMenu() {
     m.addItem(4, "Extasis Records (Bandcamp)");
     m.addItem(5, "@laurorobles (Instagram)");
     m.addSeparator();
-    m.addItem(6, "Acerca del Omnifon VST v2.0");
+    m.addItem(6, "Acerca del Omnifon VST v2.1");
 
     m.showMenuAsync(juce::PopupMenu::Options().withTargetComponent(&infoMenuBtn), [](int res) {
         if (res == 1) juce::URL("https://laurorobles.github.io/Omnifon/investigacion.html").launchInDefaultBrowser();
@@ -760,10 +778,10 @@ void OmnifonAudioProcessorEditor::showInfoMenu() {
         else if (res == 6) {
             juce::AlertWindow::showMessageBoxAsync(
                 juce::MessageBoxIconType::InfoIcon,
-                "Omnifon VST v2.0 · Extasis Records",
+                "Omnifon VST v2.1 · Extasis Records",
                 "Recreacion modular del primer sintetizador analogico mexicano disenado por Raul Pavon Sarrelangue (c. 1960-64 / CENIDIM 1981).\n\n"
                 "Desarrollado por @laurorobles · Extasis Records.\n"
-                "Motor DSP nativo C++20 con 14 modulos, DAW Sync y soporte MIDI completo (Notas, Pitch Bend y CC).");
+                "Motor DSP nativo C++20 con 14 modulos, 25 parches categorizados, DAW Sync y soporte MIDI completo (Notas, Pitch Bend y CC).");
         }
     });
 }

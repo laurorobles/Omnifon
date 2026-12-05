@@ -324,8 +324,8 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
           <a href="#man-quickstart">1. Quickstart</a>
           <a href="#man-gestures">2. Controls & Patching</a>
           <a href="#man-modules">3. Module Reference</a>
-          <a href="#man-patches">4. Included Patches</a>
-          <a href="#man-vst">5. VST Roadmap</a>
+          <a href="#man-patches">4. 25 Factory Patches</a>
+          <a href="#man-vst">5. Native VST3 / AU / Standalone</a>
         </nav>
 
         <section id="man-quickstart" class="manual-section">
@@ -338,13 +338,13 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
             </div>
             <div class="step-card">
               <span class="step-num">2</span>
-              <h4>Audition 8 Patches</h4>
-              <p>Click on any button in the <strong>Patches</strong> bar. Patch #1 is the historic <strong>Fig. IV.38</strong> layout. Use patches #2 or #6 to play melodies directly from the keyboard.</p>
+              <h4>Explore 25 Patches</h4>
+              <p>Use the <strong>◀ / ▶</strong> selector or open <strong>Catalog (25)</strong>. Patch #1 is the historic <strong>Fig. IV.38</strong> layout. Choose <strong>2 · Keyboard</strong> or any <em>Keys &amp; Leads</em> patch to play melodies.</p>
             </div>
             <div class="step-card">
               <span class="step-num">3</span>
               <h4>Play Notes</h4>
-              <p>Use your mouse on the 5-octave keybed, computer keys (<kbd>A</kbd>–<kbd>;</kbd>), or connect any USB/Bluetooth MIDI keyboard (Web MIDI auto-detects instantly).</p>
+              <p>Use your mouse on the collapsible 5-octave keybed, computer keys (<kbd>A</kbd>–<kbd>;</kbd>), or connect any USB/Bluetooth MIDI keyboard (Web MIDI auto-detects instantly).</p>
             </div>
           </div>
         </section>
@@ -452,39 +452,30 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
         </section>
 
         <section id="man-patches" class="manual-section">
-          <h3>4. Factory Patches & Patching Recipes</h3>
+          <h3>4. 25 Categorized Factory Patches</h3>
           <div class="patches-overview-grid">
             <div class="patch-guide-item">
-              <strong>1 · Fig. IV.38:</strong> Raúl Pavón’s exact 1981 CENIDIM book diagram. Dual-voice arrangement: ring-modulated sequence through octave filter bank, plus stepped noise bursts on Filtro-V.
+              <strong>Historical (#1, #9, #10):</strong> <code>1 · Fig. IV.38</code> (Raúl Pavón’s 1981 book patch), <code>9 · Prototipo 60s</code> (dry 1960–64 lab voice), and <code>10 · CNM Studio 70</code>.
             </div>
             <div class="patch-guide-item">
-              <strong>2 · Teclado:</strong> Expressive lead voice ready to play from keyboard or MIDI. Features gentle vibrato from OSC 2 and stereo spring reverb.
+              <strong>Keys &amp; Leads (#2, #11–#14):</strong> <code>2 · Keyboard</code>, <code>11 · Brass Lead</code>, <code>12 · Theremin</code>, <code>13 · Octave Organ</code>, and <code>14 · Breath Flute</code>.
             </div>
             <div class="patch-guide-item">
-              <strong>3 · Bajo 8p:</strong> Hypnotic 8-step analog bassline with automated filter resonance modulation per step.
+              <strong>Bass &amp; Sequences (#3, #15–#18):</strong> <code>3 · 8-Step Bass</code>, <code>15 · 10-Step Berlin</code>, <code>16 · 6-Step Groove</code>, <code>17 · Sub Bass</code>, and <code>18 · Crystal Arp</code>.
             </div>
             <div class="patch-guide-item">
-              <strong>4 · Campanas:</strong> Algorithmic bell chimes in 7/8 time using cross-coupled ring modulation and formant peaks.
+              <strong>Bells &amp; Percussion (#4, #7, #19–#21):</strong> <code>4 · Ring Bells</code>, <code>7 · Percussion</code>, <code>19 · Ring Gamelan</code>, <code>20 · Wood Marimba</code>, and <code>21 · Industrial Pulse</code>.
             </div>
             <div class="patch-guide-item">
-              <strong>5 · Aleatorio:</strong> Self-generating ambient soundscape driven by cyclical trapezoid envelopes and pseudo-random voltages.
-            </div>
-            <div class="patch-guide-item">
-              <strong>6 · Formantes:</strong> Vocal choral synthesizer mimicking human vowels (A, E, I, O, U) playable poly-tonally via keyboard CV.
-            </div>
-            <div class="patch-guide-item">
-              <strong>7 · Percusión:</strong> 10-step analog drum groove with punchy kick transients and metallic noise hats.
-            </div>
-            <div class="patch-guide-item">
-              <strong>8 · Cosmos:</strong> Deep space drone combining slow FM sweeps, high-resonance self-oscillation, and expansive stereo reverb.
+              <strong>Drones, Formants &amp; Generative (#5, #6, #8, #22–#25):</strong> <code>5 · Random</code>, <code>6 · Formants</code>, <code>8 · Cosmos</code>, <code>22 · Open Choir</code>, <code>23 · Solar Wind</code>, <code>24 · Electronic Rain</code>, and <code>25 · FM Chaos</code>.
             </div>
           </div>
         </section>
 
         <section id="man-vst" class="manual-section">
-          <h3>5. Native VST / AU / CLAP Roadmap</h3>
+          <h3>5. Native Plugin &amp; Standalone (macOS, Windows &amp; Linux)</h3>
           <p>
-            A dedicated porting initiative is underway to bring the Omnifón into digital audio workstations (DAWs) as a 64-bit VST3, Audio Unit, and CLAP plugin using JUCE and C++20. For technical details, parameter tree architecture, and release milestones, consult the official <a href="https://github.com/laurorobles/Omnifon/blob/main/docs/ROADMAP_VST.md" target="_blank" rel="noopener noreferrer">VST Roadmap in the GitHub repository</a>.
+            Omnifón v2.1 is available as a 100% native C++20 / JUCE 8 plugin and standalone instrument (<strong>VST3, Audio Unit &amp; Standalone</strong> under manufacturer <code>Extasis Records</code>) with photorealistic hardware graphics, all 25 patches, MIDI CC, and host <strong>DAW Sync</strong> (BPM/PPQ + Transport). Download verified builds for <strong>macOS Universal, Windows x64, and Linux x64</strong> from <a href="https://github.com/laurorobles/Omnifon/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
           </p>
         </section>
 
@@ -516,8 +507,8 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
         <a href="#man-quickstart">1. Inicio rápido</a>
         <a href="#man-gestures">2. Cables y controles</a>
         <a href="#man-modules">3. Módulos explicados</a>
-        <a href="#man-patches">4. Los 8 parches</a>
-        <a href="#man-vst">5. Plan VST</a>
+        <a href="#man-patches">4. Los 25 parches</a>
+        <a href="#man-vst">5. Plugin Nativo Mac/Win/Linux</a>
       </nav>
 
       <section id="man-quickstart" class="manual-section">
@@ -530,13 +521,13 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
           </div>
           <div class="step-card">
             <span class="step-num">2</span>
-            <h4>Explorar los 8 parches</h4>
-            <p>Haz clic en cualquiera de los botones de la barra <strong>Parches</strong>. El preset #1 es la recreación exacta de la <strong>Fig. IV.38</strong> del libro de 1981. Para tocar melodías libres, elige <strong>2 · Teclado</strong>.</p>
+            <h4>Explorar los 25 parches</h4>
+            <p>Usa el navegador <strong>◀ / ▶</strong> o abre el <strong>Catálogo (25)</strong> organizado en 5 categorías. El preset #1 es la <strong>Fig. IV.38</strong> original de 1981; para tocar melodías libres elige <strong>2 · Teclado</strong>.</p>
           </div>
           <div class="step-card">
             <span class="step-num">3</span>
             <h4>Tocar notas y experimentar</h4>
-            <p>Toca con el ratón o pantalla táctil en el teclado de 5 octavas, usa tu teclado de computadora (<kbd>A</kbd>–<kbd>Ñ</kbd>) o conecta un controlador MIDI USB (se detecta automáticamente).</p>
+            <p>Toca con el ratón o pantalla táctil en el teclado ocultable de 5 octavas, usa tu teclado (<kbd>A</kbd>–<kbd>Ñ</kbd>) o conecta un controlador MIDI USB (se detecta automáticamente).</p>
           </div>
         </div>
       </section>
@@ -644,39 +635,30 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
       </section>
 
       <section id="man-patches" class="manual-section">
-        <h3>4. Banco de 8 parches de fábrica</h3>
+        <h3>4. Catálogo de 25 parches categorizados</h3>
         <div class="patches-overview-grid">
           <div class="patch-guide-item">
-            <strong>1 · Fig. IV.38:</strong> La configuración histórica exacta documentada en el libro de Raúl Pavón (1981): voz dual que combina modulación anular, filtrado en banco de octavas y ruido rosa modulado por pasos.
+            <strong>Históricos (#1, #9, #10):</strong> <code>1 · Fig. IV.38</code> (alambrado original del libro de Pavón, 1981), <code>9 · Prototipo 60s</code> (voz seca c. 1960–64) y <code>10 · Estudio CNM 70</code>.
           </div>
           <div class="patch-guide-item">
-            <strong>2 · Teclado:</strong> Sintetizador sustractivo melódico listo para tocarse con teclado o MIDI, enriquecido con vibrato sutil y reverberación analógica.
+            <strong>Teclado y Solistas (#2, #11–#14):</strong> <code>2 · Teclado</code>, <code>11 · Solista Bronce</code>, <code>12 · Theremin</code>, <code>13 · Órgano Octavas</code> y <code>14 · Flauta Concreta</code>.
           </div>
           <div class="patch-guide-item">
-            <strong>3 · Bajo 8p:</strong> Secuencia de bajo analógico en 8 pasos con onda de pulso incisiva y resonancia modulada en cada paso.
+            <strong>Bajos y Secuencias (#3, #15–#18):</strong> <code>3 · Bajo 8p</code>, <code>15 · Secuencia 10p</code>, <code>16 · Polirritmia 6p</code>, <code>17 · Bajo Subarmónico</code> y <code>18 · Arpegio Cristal</code>.
           </div>
           <div class="patch-guide-item">
-            <strong>4 · Campanas:</strong> Metalofonía tímbrica electroacústica en métrica de 7 pasos mediante multiplicación anular de ambos osciladores.
+            <strong>Metalofonía y Percusión (#4, #7, #19–#21):</strong> <code>4 · Campanas</code>, <code>7 · Percusión</code>, <code>19 · Gamelán Anular</code>, <code>20 · Marimba Madera</code> y <code>21 · Pulso Industrial</code>.
           </div>
           <div class="patch-guide-item">
-            <strong>5 · Aleatorio:</strong> Pieza generativa autómata donde el generador trapezoidal se autodispara y modula parámetros de aleatoriedad continua.
-          </div>
-          <div class="patch-guide-item">
-            <strong>6 · Formantes:</strong> Banco vocal sintetizado emulando vocales humanas que pueden entonarse melódicamente con el teclado.
-          </div>
-          <div class="patch-guide-item">
-            <strong>7 · Percusión:</strong> Batería analógica secuenciada combinando transitorios contundentes de bombo y ráfagas de ruido blanco para platillos.
-          </div>
-          <div class="patch-guide-item">
-            <strong>8 · Cosmos:</strong> Paisaje sonoro envolvente de ciencia ficción con modulaciones cruzadas de frecuencia, resonancia límite y reverberación profunda.
+            <strong>Drones, Formantes y Generativos (#5, #6, #8, #22–#25):</strong> <code>5 · Aleatorio</code>, <code>6 · Formantes</code>, <code>8 · Cosmos</code>, <code>22 · Coro Abierto</code>, <code>23 · Viento Estelar</code>, <code>24 · Lluvia Electrónica</code> y <code>25 · Caos FM</code>.
           </div>
         </div>
       </section>
 
       <section id="man-vst" class="manual-section">
-        <h3>5. Plan de trabajo y versión VST</h3>
+        <h3>5. Plugin Nativo VST3 / AU / Standalone (macOS, Windows y Linux)</h3>
         <p>
-          Existe un plan de desarrollo detallado para trasladar este motor DSP de precisión a formatos nativos de plugin de audio para estaciones de trabajo (DAWs como Ableton, Logic, Pro Tools, Reaper y FL Studio) en <strong>VST3, AU y CLAP</strong> utilizando C++ y el framework JUCE. Puedes consultar el plan técnico completo en el archivo <a href="https://github.com/laurorobles/Omnifon/blob/main/docs/ROADMAP_VST.md" target="_blank" rel="noopener noreferrer">ROADMAP_VST.md en el repositorio de GitHub</a>.
+          Omnifón v2.1 cuenta con versión nativa en C++20 / JUCE 8 para estaciones de trabajo (Ableton Live, Logic Pro, Reaper, Bitwig, FL Studio) bajo el fabricante <code>Extasis Records</code> en formatos <strong>VST3, Audio Unit (AU) y Standalone</strong>, con panel fotorrealista, los 25 parches, MIDI CC y sincronización <strong>DAW Sync</strong> (BPM/PPQ + Transport). Descarga los instaladores verificados para <strong>macOS Universal, Windows x64 y Linux x64</strong> en <a href="https://github.com/laurorobles/Omnifon/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
         </p>
       </section>
 

@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
-project(Omnifon VERSION 2.0.0)
+project(Omnifon VERSION 2.1.0)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS deployment version")
+option(OMNIFON_COPY_PLUGIN "Copy plugin to system folders after build" ON)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -36,7 +37,7 @@ juce_add_plugin(Omnifon
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
-    COPY_PLUGIN_AFTER_BUILD TRUE
+    COPY_PLUGIN_AFTER_BUILD ${OMNIFON_COPY_PLUGIN}
     PLUGIN_MANUFACTURER_CODE Lrob
     PLUGIN_CODE Omni
     FORMATS ${OMNIFON_FORMATS}
@@ -60,7 +61,6 @@ target_compile_definitions(Omnifon
         JUCE_WEB_BROWSER=0
         JUCE_USE_CURL=0
         JUCE_VST3_CAN_REPLACE_VST2=0
-        JUCE_DISPLAY_SPLASH_SCREEN=0
 )
 
 target_link_libraries(Omnifon

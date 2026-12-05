@@ -349,6 +349,15 @@ function applyLanguage(next: Lang): void {
   document.getElementById('info-label')!.textContent = ui.info;
   const manualLabel = document.getElementById('manual-label');
   if (manualLabel) manualLabel.textContent = lang === 'en' ? 'Manual' : 'Manual';
+  const vstDlLink = document.getElementById('vst-download-link') as HTMLAnchorElement | null;
+  if (vstDlLink) {
+    vstDlLink.title =
+      lang === 'en'
+        ? 'Download Native VST3 / AU / Standalone Plugin for macOS, Windows & Linux'
+        : 'Descargar Plugin Nativo VST3 / AU / Standalone para macOS, Windows y Linux';
+  }
+  const toggleKbLabel = document.getElementById('toggle-keyboard');
+  if (toggleKbLabel) toggleKbLabel.textContent = lang === 'en' ? 'Keyboard' : 'Teclado';
   toggleCablesBtn.textContent = ui.dimCables;
   clearCablesBtn.textContent = ui.clearCables;
   document.getElementById('footer-credits')!.innerHTML = ui.footerHtml;
