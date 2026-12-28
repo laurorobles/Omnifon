@@ -1,0 +1,160 @@
+{
+  "version": "2.5.2",
+  "modules": [
+    {
+      "id": 1,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-Pulsador",
+      "version": "2.1.0",
+      "params": [
+        { "id": 0, "value": 0.0 },
+        { "id": 1, "value": 0.0 },
+        { "id": 2, "value": 0.35 },
+        { "id": 3, "value": 2.169925 }
+      ],
+      "pos": [0, 0]
+    },
+    {
+      "id": 2,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-Secuenciador",
+      "version": "2.1.0",
+      "params": [
+        { "id": 0, "value": 0.0 }, { "id": 1, "value": 7.0 }, { "id": 2, "value": 10.0 }, { "id": 3, "value": 3.0 }, { "id": 4, "value": 12.0 },
+        { "id": 5, "value": 5.0 }, { "id": 6, "value": 15.0 }, { "id": 7, "value": 7.0 }, { "id": 8, "value": 2.0 }, { "id": 9, "value": 10.0 },
+        { "id": 10, "value": 1.5 }, { "id": 11, "value": 7.5 }, { "id": 12, "value": 3.5 }, { "id": 13, "value": 8.5 }, { "id": 14, "value": 2.5 },
+        { "id": 15, "value": 6.5 }, { "id": 16, "value": 9.0 }, { "id": 17, "value": 4.0 }, { "id": 18, "value": 5.5 }, { "id": 19, "value": 3.0 }
+      ],
+      "pos": [8, 0]
+    },
+    {
+      "id": 3,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-Aleator",
+      "version": "2.1.0",
+      "params": [{ "id": 0, "value": 2.5 }],
+      "pos": [36, 0]
+    },
+    {
+      "id": 4,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-Integrador",
+      "version": "2.1.0",
+      "params": [
+        { "id": 0, "value": -2.09691 },
+        { "id": 1, "value": -1.22185 },
+        { "id": 2, "value": -0.74473 },
+        { "id": 3, "value": 0.0 }
+      ],
+      "pos": [42, 0]
+    },
+    {
+      "id": 5,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-Oscilador",
+      "version": "2.1.0",
+      "params": [
+        { "id": 0, "value": 7.61471 },
+        { "id": 1, "value": 0.0 },
+        { "id": 2, "value": 0.5 },
+        { "id": 3, "value": 0.12 },
+        { "id": 4, "value": 0.0 }
+      ],
+      "pos": [52, 0]
+    },
+    {
+      "id": 6,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-Oscilador",
+      "version": "2.1.0",
+      "params": [
+        { "id": 0, "value": 8.198 },
+        { "id": 1, "value": 0.0 },
+        { "id": 2, "value": 0.5 },
+        { "id": 3, "value": 0.0 },
+        { "id": 4, "value": 0.0 }
+      ],
+      "pos": [64, 0]
+    },
+    {
+      "id": 7,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-ModAnular",
+      "version": "2.1.0",
+      "params": [{ "id": 0, "value": 0.75 }],
+      "pos": [76, 0]
+    },
+    {
+      "id": 8,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-FiltroO",
+      "version": "2.1.0",
+      "params": [
+        { "id": 0, "value": 0.85 }, { "id": 1, "value": 0.68 },
+        { "id": 2, "value": 0.72 }, { "id": 3, "value": 0.48 }, { "id": 4, "value": 0.75 }, { "id": 5, "value": 0.42 }, { "id": 6, "value": 0.74 },
+        { "id": 7, "value": 0.64 }, { "id": 8, "value": 0.46 }, { "id": 9, "value": 0.50 }, { "id": 10, "value": 0.35 }, { "id": 11, "value": 0.30 }
+      ],
+      "pos": [84, 0]
+    },
+    {
+      "id": 9,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-Ruidor",
+      "version": "2.1.0",
+      "params": [],
+      "pos": [102, 0]
+    },
+    {
+      "id": 10,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-FiltroV",
+      "version": "2.1.0",
+      "params": [
+        { "id": 0, "value": 0.28 },
+        { "id": 1, "value": 0.0 },
+        { "id": 2, "value": 9.02237 },
+        { "id": 3, "value": 2.2 }
+      ],
+      "pos": [106, 0]
+    },
+    {
+      "id": 11,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-Envolvedor",
+      "version": "2.1.0",
+      "params": [
+        { "id": 0, "value": 0.0 },
+        { "id": 1, "value": 0.9 }
+      ],
+      "pos": [116, 0]
+    },
+    {
+      "id": 12,
+      "plugin": "ExtasisRecords-Omnifon",
+      "model": "Omnifon-Reverberal",
+      "version": "2.1.0",
+      "params": [
+        { "id": 0, "value": 0.42 },
+        { "id": 1, "value": 0.68 }
+      ],
+      "pos": [124, 0]
+    }
+  ],
+  "cables": [
+    { "outputModuleId": 1, "outputId": 0, "inputModuleId": 4, "inputId": 0 },
+    { "outputModuleId": 1, "outputId": 1, "inputModuleId": 2, "inputId": 0 },
+    { "outputModuleId": 1, "outputId": 2, "inputModuleId": 3, "inputId": 0 },
+    { "outputModuleId": 2, "outputId": 10, "inputModuleId": 2, "inputId": 1 },
+    { "outputModuleId": 2, "outputId": 1, "inputModuleId": 5, "inputId": 0 },
+    { "outputModuleId": 3, "outputId": 0, "inputModuleId": 5, "inputId": 2 },
+    { "outputModuleId": 5, "outputId": 1, "inputModuleId": 11, "inputId": 0 },
+    { "outputModuleId": 4, "outputId": 0, "inputModuleId": 11, "inputId": 1 },
+    { "outputModuleId": 5, "outputId": 2, "inputModuleId": 7, "inputId": 1 },
+    { "outputModuleId": 6, "outputId": 0, "inputModuleId": 7, "inputId": 0 },
+    { "outputModuleId": 7, "outputId": 0, "inputModuleId": 8, "inputId": 0 },
+    { "outputModuleId": 8, "outputId": 0, "inputModuleId": 12, "inputId": 1 },
+    { "outputModuleId": 9, "outputId": 1, "inputModuleId": 10, "inputId": 0 },
+    { "outputModuleId": 2, "outputId": 2, "inputModuleId": 10, "inputId": 3 },
+    { "outputModuleId": 10, "outputId": 2, "inputModuleId": 12, "inputId": 0 }
+  ]
+}

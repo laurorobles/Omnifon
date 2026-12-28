@@ -47,10 +47,11 @@
 
 El **Omnifón** (*«todos los sonidos»*) es reconocido como el **primer sintetizador electrónico analógico controlado por voltaje diseñado y construido en México**. Fue concebido entre **1960 y 1964** por el ingeniero electricista, pionero del cómputo y compositor **Raúl Pavón Sarrelangue** (1927–2008), cofundador en **1970** del primer Laboratorio de Música Electrónica de México en el Conservatorio Nacional de Música (CNM) junto con Héctor Quintanar, y posteriormente documentado como sistema modular completo en el capítulo IV de su libro fundamental *La electrónica en la música… y en el arte* (CENIDIM, 1981).
 
-Este proyecto ofrece dos ediciones sincronizadas de código abierto que preservan y ponen en manos de músicos, investigadores, docentes y estudiantes este instrumento clave de la luthería electrónica latinoamericana:
+Este proyecto ofrece tres ediciones sincronizadas de código abierto que preservan y ponen en manos de músicos, investigadores, docentes y estudiantes este instrumento clave de la luthería electrónica latinoamericana:
 
 1. **Edición Web Interactiva (`Web Audio API` + `AudioWorklet` + `Web MIDI`):** Funciona al instante en cualquier navegador moderno en español e inglés (`ES / EN`), sin instalar nada.
 2. **Edición Nativa de Estudio (`C++20` + `JUCE 8`, 100% libre de WebView):** Plugin de 64 bits de alto rendimiento y cero asignaciones en el hilo de audio (`VST3`, `AU` y aplicación `Standalone`) verificado para **macOS Universal (`arm64` + `x86_64`)**, **Windows (`x64`)** y **Linux (`x64`)**, registrado bajo el fabricante **`Extasis Records`**.
+3. **Colección Modular Eurorack para VCV Rack 2 y Cardinal (`vcv/`, 12 módulos):** Paquete oficial **`ExtasisRecords-Omnifon`** (`.vcvplugin` para **macOS ARM64/x64**, **Windows x64** y **Linux x64**) con los 11 módulos del sistema de 1981 (polifonía de 16 voces, temas de panel claro y oscuro, presets de formantes vocales `.vcvm` y selección `.vcvs` de la *Figura IV.38*) más el módulo compacto **`Omnifón 60`** (voz completa semi-modular del prototipo de 1960–64).
 
 ---
 
@@ -65,6 +66,19 @@ Descarga los paquetes compilados y verificados directamente desde **[GitHub Rele
 | **Linux** *(Ubuntu / Debian / Fedora / Arch x64)* | `Omnifon-v2.1.0-Linux-x64-VST3-Standalone.zip` | `Omnifon.vst3`, `Omnifon` (ALSA / JACK) | • **VST3:** `~/.vst3/` *(o `/usr/lib/vst3/`)*<br>• **Standalone:** `~/.local/bin/Omnifon` (`chmod +x Omnifon`) |
 
 > **Nota para DAWs (Ableton Live, Logic Pro, Reaper, Bitwig, Cubase, FL Studio):** El plugin aparece agrupado dentro de la carpeta del fabricante **`Extasis Records → Omnifon`**. En macOS, si Gatekeeper solicita confirmación la primera vez al abrir un binario comunitario ad-hoc, ejecuta `xattr -cr /Library/Audio/Plug-Ins/VST3/Omnifon.vst3` (o clic derecho → *Abrir*).
+
+### Paquete Eurorack para VCV Rack 2 (`ExtasisRecords-Omnifon` · 12 módulos)
+
+También disponible en **[GitHub Releases (`v2.1.0`)](https://github.com/laurorobles/Omnifon/releases/latest)** listo para copiar en tu carpeta de plugins de VCV Rack 2:
+
+| Plataforma | Archivo `.vcvplugin` | Carpeta de instalación de VCV Rack 2 |
+|---|---|---|
+| **macOS Apple Silicon (`arm64`)** | `ExtasisRecords-Omnifon-2.1.0-mac-arm64.vcvplugin` | `~/Library/Application Support/Rack2/plugins-mac-arm64/` *(o `~/Documents/Rack2/plugins-mac-arm64/`)* |
+| **macOS Intel (`x64`)** | `ExtasisRecords-Omnifon-2.1.0-mac-x64.vcvplugin` | `~/Library/Application Support/Rack2/plugins-mac-x64/` |
+| **Windows (`x64`)** | `ExtasisRecords-Omnifon-2.1.0-win-x64.vcvplugin` | `%LOCALAPPDATA%\Rack2\plugins-win-x64\` |
+| **Linux (`x64`)** | `ExtasisRecords-Omnifon-2.1.0-lin-x64.vcvplugin` | `~/.local/share/Rack2/plugins-lin-x64/` |
+
+Al abrir VCV Rack 2 busca la marca **`Extasis Records`**: encontrarás los 12 módulos (`Oscilador`, `Filtro-V`, `Filtro-O`, `Integrador Envolv.`, `Envolvedor`, `Mod. Anular`, `Aleator`, `Ruidor`, `Reverberal`, `Pulsador`, `Secuenciador` y la voz completa `Omnifón 60`), además de la selección completa `01_Fig_IV_38_Raul_Pavon_1981.vcvs` en `vcv/presets/Selections/`.
 
 ---
 

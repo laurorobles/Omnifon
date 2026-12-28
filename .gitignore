@@ -6,3 +6,10 @@ dist
 # VST / JUCE CMake build artifacts
 vst/build/
 vst/WebUI/
+
+# VCV Rack 2 build artifacts
+vcv/build/
+vcv/dist/
+vcv/plugin.dylib
+vcv/plugin.so
+vcv/plugin.dll

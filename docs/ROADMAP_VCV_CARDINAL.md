@@ -1,9 +1,10 @@
 # Plan de Arquitectura y Desarrollo: Omnifón para VCV Rack 2 y Cardinal
 
 > **Proyecto:** Colección modular **Extasis Records · Omnifón** (`slug: ExtasisRecords-Omnifon`)  
+> **Estado actual (`v2.1.0` — Implementado y compilado en `vcv/`):** Los **12 módulos C++**, sus **24 paneles vectoriales SVG** (temas claro y oscuro sin `<text>` ni `<image>`), presets `.vcvm`, selección `.vcvs` de la *Figura IV.38* y flujo CI multiplataforma (`mac-arm64`, `mac-x64`, `win-x64`, `lin-x64`) ya están implementados y publicados en **[GitHub Releases](https://github.com/laurorobles/Omnifon/releases/latest)**.  
 > **Autoría:** Lauro Robles ([@laurorobles](https://www.instagram.com/laurorobles/)) · Extasis Records ([@extasisrecords](https://extasisrecords.bandcamp.com))  
 > **Ingeniería asistida por IA:** Antigravity + Gemini Neon y Carbon  
-> **Licencia objetivo:** `MIT` o `GPL-3.0-or-later` (100% compatible con la librería oficial de **VCV Rack 2** y elegible para inclusión nativa en **DISTRHO Cardinal**).
+> **Licencia:** `MIT` (100% compatible con la librería oficial de **VCV Rack 2** y elegible para inclusión nativa en **DISTRHO Cardinal**).
 
 ---
 

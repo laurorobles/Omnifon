@@ -1,0 +1,19 @@
+{
+  "plugin": "ExtasisRecords-Omnifon",
+  "model": "Omnifon-FiltroO",
+  "version": "2.1.0",
+  "params": [
+    { "id": 0, "value": 0.9 },
+    { "id": 1, "value": 0.88 },
+    { "id": 2, "value": 0.4 },
+    { "id": 3, "value": 0.8 },
+    { "id": 4, "value": 0.95 },
+    { "id": 5, "value": 0.65 },
+    { "id": 6, "value": 0.9 },
+    { "id": 7, "value": 0.45 },
+    { "id": 8, "value": 0.85 },
+    { "id": 9, "value": 0.35 },
+    { "id": 10, "value": 0.6 },
+    { "id": 11, "value": 0.25 }
+  ]
+}

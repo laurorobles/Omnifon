@@ -1,0 +1,89 @@
+{
+  "slug": "ExtasisRecords-Omnifon",
+  "name": "Omnifón",
+  "version": "2.1.0",
+  "license": "MIT",
+  "brand": "Extasis Records",
+  "author": "Lauro Robles (@laurorobles)",
+  "authorEmail": "",
+  "authorUrl": "https://extasisrecords.bandcamp.com",
+  "pluginUrl": "https://laurorobles.github.io/Omnifon/",
+  "manualUrl": "https://github.com/laurorobles/Omnifon/blob/main/docs/MANUAL.md",
+  "sourceUrl": "https://github.com/laurorobles/Omnifon",
+  "donateUrl": "https://extasisrecords.bandcamp.com",
+  "changelogUrl": "https://github.com/laurorobles/Omnifon/blob/main/CHANGELOG.md",
+  "modules": [
+    {
+      "slug": "Omnifon-Oscilador",
+      "name": "Oscilador",
+      "description": "Continuous 5 Hz–20 kHz laboratory VCO/LFO with simultaneous Sine, Triangle, Ramp & PWM Pulse outputs and Direct/Rectified FM (Raúl Pavón, 1960–1981). 16-voice polyphonic.",
+      "tags": ["Oscillator", "Low-frequency oscillator", "Hardware clone", "Polyphonic"]
+    },
+    {
+      "slug": "Omnifon-FiltroV",
+      "name": "Filtro-V",
+      "description": "Voltage-controlled state-variable multimode filter with simultaneous Lowpass (baj.), Highpass (alt.) & Bandpass (banda) outputs, resonance CV and 1V/oct tracking. 16-voice polyphonic.",
+      "tags": ["Filter", "Hardware clone", "Polyphonic"]
+    },
+    {
+      "slug": "Omnifon-FiltroO",
+      "name": "Filtro-O",
+      "description": "10-band fixed octave filter bank (25 Hz–13 kHz) with spectral tilt Corte fader, 10 individual band outputs and master Suma output for formant & spectral synthesis.",
+      "tags": ["Filter", "Equalizer", "Vocoder", "Hardware clone"]
+    },
+    {
+      "slug": "Omnifon-Integrador",
+      "name": "Integrador Envolv.",
+      "description": "3-stage exponential trapezoidal envelope generator (ataque, duración, decaimiento 5 ms–5 s) with external gate trigger, manual push button and internal LFO self-cycling (ext./int.). 16-voice polyphonic.",
+      "tags": ["Envelope generator", "Low-frequency oscillator", "Function generator", "Hardware clone", "Polyphonic"]
+    },
+    {
+      "slug": "Omnifon-Envolvedor",
+      "name": "Envolvedor",
+      "description": "Voltage-controlled amplifier (VCA) with direct level bleed (Entrada 1), dynamic CV modulation depth (Entrada 2) and dual parallel outputs. 16-voice polyphonic.",
+      "tags": ["Voltage-controlled amplifier", "Attenuator", "Hardware clone", "Polyphonic"]
+    },
+    {
+      "slug": "Omnifon-ModAnular",
+      "name": "Mod. Anular",
+      "description": "Four-quadrant analog ring modulator with internal 220 Hz sine carrier normalled to Input B, carrier frequency/depth CV and dual parallel outputs. 16-voice polyphonic.",
+      "tags": ["Ring modulator", "Effect", "Hardware clone", "Polyphonic"]
+    },
+    {
+      "slug": "Omnifon-Aleator",
+      "name": "Aleator",
+      "description": "Laboratory random voltage generator with autonomous 2.5 Hz clock normalled to external pulse trigger, simultaneously providing Stepped S&H (Escalón) and Smooth slew (Suave) CV outputs.",
+      "tags": ["Random", "Sample and hold", "Slew limiter", "Hardware clone"]
+    },
+    {
+      "slug": "Omnifon-Ruidor",
+      "name": "Ruidor",
+      "description": "Calibrated reference noise source delivering simultaneous White (blanco) and -3 dB/oct Pink (rosa) noise outputs.",
+      "tags": ["Noise", "Hardware clone"]
+    },
+    {
+      "slug": "Omnifon-Reverberal",
+      "name": "Reverberal",
+      "description": "Dual-input studio reverberator with summing inputs (E1 + E2), voltage-controlled Intensity & Decay Time, and stereo outputs.",
+      "tags": ["Reverb", "Effect", "Mixer", "Hardware clone"]
+    },
+    {
+      "slug": "Omnifon-Pulsador",
+      "name": "Pulsador",
+      "description": "Master pulse clock generator (0.1–40 Hz) with Start/Stop triggers & buttons, voltage-controlled pulse width (PWM), 1V/oct rate CV, and direct + inverted antiphase outputs.",
+      "tags": ["Clock generator", "Low-frequency oscillator", "Hardware clone"]
+    },
+    {
+      "slug": "Omnifon-Secuenciador",
+      "name": "Secuenciador",
+      "description": "3×10 analog step matrix with 10 per-step trigger outputs (patchable to reinicio for N-step cycles as in Pavón's 1981 Fig. IV.38), quantized 1V/oct Row 1, unquantized voltaje, continuous Rows 2–3 and 10 gate switches.",
+      "tags": ["Sequencer", "Hardware clone"]
+    },
+    {
+      "slug": "Omnifon-Prototipo60",
+      "name": "Omnifón 60",
+      "description": "Complete semi-modular synth voice recreating Raúl Pavón's c. 1960–64 Mexican synthesizer prototype (VCO + White/Pink Noise + Filtro-V + Trapezoidal Integrator + Envolvedor VCA) pre-normalled in a single 24 HP module. 16-voice polyphonic.",
+      "tags": ["Synth voice", "Hardware clone", "Polyphonic"]
+    }
+  ]
+}

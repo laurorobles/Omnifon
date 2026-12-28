@@ -115,7 +115,8 @@ struct DawSyncInfo {
             6.0,        // 1/16T
             8.0         // 1/32
         };
-        return kDivs[std::clamp(divisionIndex, 0, 7)];
+        const int idx = divisionIndex < 0 ? 0 : (divisionIndex > 7 ? 7 : divisionIndex);
+        return kDivs[idx];
     }
 };
 
@@ -461,7 +462,7 @@ struct PulsadorDSP {
 
         double rate = static_cast<double>(reloj);
         if (sync.enabled) {
-            const double bpm = std::clamp(sync.bpm, 20.0, 300.0);
+            const double bpm = sync.bpm < 20.0 ? 20.0 : (sync.bpm > 300.0 ? 300.0 : sync.bpm);
             rate = (bpm / 60.0) * sync.pulsesPerQuarter();
         }
         if (hasRCv) {

@@ -1,0 +1,153 @@
+name: Build VCV Rack 2 Plugin (macOS, Windows & Linux)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag to attach the .vcvplugin packages to'
+        required: true
+        default: 'v2.1.0'
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  RACK_SDK_VERSION: 2.5.2
+
+jobs:
+  build-vcv-macos:
+    name: VCV Rack macOS (arm64 + x64)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install jq and zstd
+        run: |
+          brew list jq >/dev/null 2>&1 || brew install jq
+          brew list zstd >/dev/null 2>&1 || brew install zstd
+
+      - name: Download Rack SDK (mac-x64+arm64)
+        run: |
+          curl -L -o sdk.zip "https://vcvrack.com/downloads/Rack-SDK-${RACK_SDK_VERSION}-mac-x64+arm64.zip"
+          unzip -q sdk.zip
+          rm sdk.zip
+
+      - name: Build mac-arm64 .vcvplugin
+        run: |
+          mkdir -p out-vcv
+          cd vcv
+          RACK_DIR="$GITHUB_WORKSPACE/Rack-SDK" make clean
+          RACK_DIR="$GITHUB_WORKSPACE/Rack-SDK" make -j4 dist
+          cp dist/*.vcvplugin ../out-vcv/
+
+      - name: Build mac-x64 .vcvplugin
+        run: |
+          cd vcv
+          RACK_DIR="$GITHUB_WORKSPACE/Rack-SDK" make clean
+          RACK_DIR="$GITHUB_WORKSPACE/Rack-SDK" CC="clang -arch x86_64" CXX="clang++ -arch x86_64" STRIP="strip -arch x86_64" make -j4 dist
+          cp dist/*.vcvplugin ../out-vcv/
+          ls -lh ../out-vcv/
+
+      - name: Upload macOS VCV artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Omnifon-VCV-macOS
+          path: out-vcv/*.vcvplugin
+
+      - name: Upload macOS .vcvplugin bundles to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag || github.ref_name }}"
+          gh release upload "$TAG" out-vcv/*.vcvplugin --clobber
+
+  build-vcv-linux:
+    name: VCV Rack Linux (x64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential jq zstd curl unzip ca-certificates
+
+      - name: Download Rack SDK (lin-x64)
+        run: |
+          curl -L -o sdk.zip "https://vcvrack.com/downloads/Rack-SDK-${RACK_SDK_VERSION}-lin-x64.zip"
+          unzip -q sdk.zip
+          rm sdk.zip
+
+      - name: Build lin-x64 .vcvplugin
+        run: |
+          cd vcv
+          RACK_DIR="$GITHUB_WORKSPACE/Rack-SDK" make -j4 dist
+          ls -lh dist/*.vcvplugin
+
+      - name: Upload Linux VCV artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Omnifon-VCV-Linux-x64
+          path: vcv/dist/*.vcvplugin
+
+      - name: Upload Linux .vcvplugin to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag || github.ref_name }}"
+          gh release upload "$TAG" vcv/dist/*.vcvplugin --clobber
+
+  build-vcv-windows:
+    name: VCV Rack Windows (x64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSYS2 MinGW64 toolchain
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            make
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-jq
+            mingw-w64-x86_64-zstd
+            unzip
+            tar
+            curl
+
+      - name: Download Rack SDK (win-x64)
+        run: |
+          curl -L -o sdk.zip "https://vcvrack.com/downloads/Rack-SDK-${RACK_SDK_VERSION}-win-x64.zip"
+          unzip -q sdk.zip
+          rm sdk.zip
+
+      - name: Build win-x64 .vcvplugin
+        run: |
+          cd vcv
+          RACK_DIR="$(pwd)/../Rack-SDK" make -j4 dist
+          ls -lh dist/*.vcvplugin
+
+      - name: Upload Windows VCV artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Omnifon-VCV-Windows-x64
+          path: vcv/dist/*.vcvplugin
+
+      - name: Upload Windows .vcvplugin to GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = if ("${{ github.event.inputs.release_tag }}") { "${{ github.event.inputs.release_tag }}" } else { "${{ github.ref_name }}" }
+          gh release upload "$tag" (Get-Item "vcv/dist/*.vcvplugin").FullName --clobber
