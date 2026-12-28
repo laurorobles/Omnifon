@@ -8,6 +8,7 @@ authors:
     alias: "@laurorobles"
     affiliation: "Extasis Records"
     website: "https://www.instagram.com/laurorobles/"
+abstract: "Reconstrucción modular interactiva en Web Audio y plugin nativo C++20 / JUCE 8 (VST3, AU, Standalone) del primer sintetizador analógico diseñado y construido en México por Raúl Pavón Sarrelangue (c. 1960–64 / 1981). Desarrollado por Lauro Robles (@laurorobles / Extasis Records) utilizando Antigravity + Gemini Neon y Carbon."
 version: "2.1.0"
 date-released: "2026-12-05"
 license: MIT

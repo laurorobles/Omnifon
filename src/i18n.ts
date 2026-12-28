@@ -149,7 +149,8 @@ export const UI_STRINGS: Record<Lang, UiStrings> = {
       'Arrastra desde un conector para tender un cable · arrastra desde una entrada ocupada para desconectar · ' +
       'perillas: arrastre vertical (Shift = fino, doble clic = inicial).<br />' +
       'Reconstrucción históricamente informada del Omnifón (c. 1960–64 / 1981). No es una emulación de circuito: no existen esquemáticos publicados.<br />' +
-      '<a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer" class="footer-link">@extasisrecords</a>',
+      '<a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer" class="footer-link">@extasisrecords</a> · ' +
+      'Desarrollado con <strong>Antigravity + Gemini Neon y Carbon</strong>',
     close: 'Cerrar',
     loadFigPreset: 'Cargar preset Fig. IV.38',
     audioError: 'No se pudo iniciar el audio: ',
@@ -171,7 +172,8 @@ export const UI_STRINGS: Record<Lang, UiStrings> = {
       'Drag from any jack to patch a cable · drag from an occupied input to unplug · ' +
       'knobs: vertical drag (Shift = fine, double-click = reset).<br />' +
       'Historically informed reconstruction of the Omnifón (c. 1960–64 / 1981). Not a circuit-level clone: no schematics have been published.<br />' +
-      '<a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer" class="footer-link">@extasisrecords</a>',
+      '<a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer" class="footer-link">@extasisrecords</a> · ' +
+      'Built with <strong>Antigravity + Gemini Neon &amp; Carbon</strong>',
     close: 'Close',
     loadFigPreset: 'Load Fig. IV.38 preset',
     audioError: 'Could not start audio: ',
@@ -234,7 +236,7 @@ export function renderInfoModal(lang: Lang, imgSrc: string): string {
         </div>
 
         <div class="modal-footer">
-          <span>Virtual instrument created by <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a></span>
+          <span>Virtual instrument created by <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a> · Built with Antigravity + Gemini Neon &amp; Carbon</span>
           <span>Sources: R. Pavón (CENIDIM, 1981) · R. Dal Farra (UQAM, 2006) · M. Rocha Iturbide · M. Matus Lerner (NIME, 2019)</span>
         </div>
       </div>
@@ -295,7 +297,7 @@ export function renderInfoModal(lang: Lang, imgSrc: string): string {
       </div>
 
       <div class="modal-footer">
-        <span>Recreación virtual desarrollada por <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a></span>
+        <span>Recreación virtual desarrollada por <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a> · Desarrollado con Antigravity + Gemini Neon y Carbon</span>
         <span>Fuentes: R. Pavón (CENIDIM, 1981) · R. Dal Farra (UQAM, 2006) · M. Rocha Iturbide · M. Matus Lerner (NIME, 2019)</span>
       </div>
     </div>
@@ -480,7 +482,7 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
         </section>
 
         <div class="modal-footer">
-          <span>Omnifón Virtual created by <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a></span>
+          <span>Omnifón Virtual created by <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a> · Built with Antigravity + Gemini Neon &amp; Carbon</span>
           <span>Source Code: <a href="https://github.com/laurorobles/Omnifon" target="_blank" rel="noopener noreferrer">github.com/laurorobles/Omnifon</a></span>
         </div>
       </div>
@@ -663,7 +665,7 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
       </section>
 
       <div class="modal-footer">
-        <span>Omnifón Virtual desarrollado por <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a></span>
+        <span>Omnifón Virtual desarrollado por <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a> · Desarrollado con Antigravity + Gemini Neon y Carbon</span>
         <span>Código fuente y documentación: <a href="https://github.com/laurorobles/Omnifon" target="_blank" rel="noopener noreferrer">github.com/laurorobles/Omnifon</a></span>
       </div>
     </div>

@@ -5,9 +5,10 @@
 [![License: MIT](https://img.shields.io/badge/Licencia-MIT-4a4740?style=for-the-badge)](./LICENSE)
 [![Version](https://img.shields.io/badge/Versión-2.1.0-6a5842?style=for-the-badge)](./CHANGELOG.md)
 [![Idiomas](https://img.shields.io/badge/Idiomas-ES_%7C_EN-3b2a1d?style=for-the-badge)](https://laurorobles.github.io/Omnifon/)
+[![Built with Antigravity](https://img.shields.io/badge/Desarrollado_con-Antigravity_%2B_Gemini_Neon_%26_Carbon-1f3a52?style=for-the-badge)](https://github.com/laurorobles/Omnifon)
 
 > **Reconstrucción modular interactiva en Web Audio y Plugin Nativo C++20 / JUCE 8 (`VST3`, `AU`, `Standalone`) del primer sintetizador analógico diseñado y construido en México por Raúl Pavón Sarrelangue (c. 1960–1964 / 1981).**  
-> Desarrollado por **Lauro Robles** ([@laurorobles](https://www.instagram.com/laurorobles/)) · **Extasis Records** ([@extasisrecords](https://extasisrecords.bandcamp.com)).
+> Desarrollado por **Lauro Robles** ([@laurorobles](https://www.instagram.com/laurorobles/)) · **Extasis Records** ([@extasisrecords](https://extasisrecords.bandcamp.com)), utilizando **Antigravity + Gemini Neon y Carbon**.
 
 <p align="center">
   <a href="https://laurorobles.github.io/Omnifon/">
@@ -162,6 +163,7 @@ Los artefactos compilados quedan en `vst/build/Omnifon_artefacts/Release/`.
 - **[`docs/MANUAL.md`](./docs/MANUAL.md):** Manual de usuario ilustrado (Web y VST/AU/Standalone), gestos de parcheo, guía de los 14 módulos, los 25 parches, MIDI CC y `DAW SYNC`.
 - **[`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md):** Arquitectura de software y convenciones DSP de los motores Web Audio y C++20.
 - **[`docs/ROADMAP_VST.md`](./docs/ROADMAP_VST.md):** Arquitectura técnica y estado completado del plugin nativo multiplataforma en JUCE 8.
+- **[`docs/ROADMAP_VCV_CARDINAL.md`](./docs/ROADMAP_VCV_CARDINAL.md):** Plan de arquitectura y desarrollo para **VCV Rack 2** y **Cardinal** (colección modular Eurorack de 11 módulos + módulo compacto de voz).
 - **[`CHANGELOG.md`](./CHANGELOG.md):** Historial detallado de versiones (`v0.1.0` → `v2.1.0`).
 
 ---
@@ -178,4 +180,5 @@ Si utilizas este instrumento virtual, el plugin nativo o su investigación docum
 
 - **Diseño original del Omnifón y documentación histórica:** Ing. Raúl Pavón Sarrelangue (1927–2008), *La electrónica en la música… y en el arte* (SEP / INBA-CENIDIM, Ciudad de México, 1981).
 - **Investigación, arquitectura DSP (Web Audio & C++20 JUCE 8) e interfaz modular:** Lauro Robles — [@laurorobles](https://www.instagram.com/laurorobles/) · [Extasis Records (`@extasisrecords`)](https://extasisrecords.bandcamp.com).
+- **Entorno y modelos de ingeniería asistida por IA:** Desarrollado utilizando **Google Antigravity + Gemini Neon y Carbon**.
 - **Licencia del código fuente:** Distribuido bajo la [Licencia MIT](./LICENSE).

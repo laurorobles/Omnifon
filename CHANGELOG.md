@@ -14,6 +14,8 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
   - Nuevas capturas en alta resolución de la versión Web actual y del Plugin Nativo v2.1 (`docs/images/omnifon-screenshot.png`, `docs/images/omnifon-vst-screenshot.png` y `public/og-preview.png`).
   - Anexo de investigación documental completa integrado en el sitio ([`public/investigacion.html`](./public/investigacion.html) y [`docs/INVESTIGACION_COMPLETA.md`](./docs/INVESTIGACION_COMPLETA.md)).
   - Manual interactivo bilingüe (`ES / EN`), `README.md`, `docs/MANUAL.md`, `docs/ROADMAP_VST.md` y `CITATION.cff` actualizados a `v2.1.0`.
+  - Créditos de ingeniería asistida por IA actualizados en sitio web, documentación y plugin nativo (**Antigravity + Gemini Neon y Carbon**).
+  - Nueva hoja de ruta técnica para **VCV Rack 2** y **Cardinal** ([`docs/ROADMAP_VCV_CARDINAL.md`](./docs/ROADMAP_VCV_CARDINAL.md)).
 
 ## [2.0.0] — 2026-11-26
 
