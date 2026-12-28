@@ -671,3 +671,599 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
     </div>
   `;
 }
+
+export function renderHeroBanner(lang: Lang): string {
+  if (lang === 'en') {
+    return `
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker">Mexican Electroacoustic Heritage · c. 1960–1981 · Open Source MIT</p>
+          <h2 class="hero-title">Mexico’s First Analog Synthesizer — Reborn Across Web, DAW &amp; Eurorack.</h2>
+          <p class="hero-lead">
+            Historically informed DSP reconstruction of <strong>Raúl Pavón Sarrelangue’s Omnifón</strong> (CENIDIM, 1981).
+            Play instantly in your browser, load the native 64-bit <strong>VST3 / AU / Standalone</strong> plugin in your DAW, or patch all <strong>12 polyphonic modules</strong> inside <strong>VCV Rack 2</strong> and <strong>DISTRHO Cardinal</strong>.
+          </p>
+          <div class="hero-ctas">
+            <button type="button" class="hero-btn hero-btn-primary" data-hero-play>
+              <span class="hero-play-dot"></span> Play Live in Browser
+            </button>
+            <a href="#ediciones" class="hero-btn hero-btn-secondary">⬇ Download VST3 / AU · Mac · Win · Linux</a>
+            <a href="#ediciones" class="hero-btn hero-btn-secondary">⬇ VCV Rack 2 &amp; Cardinal (12 Modules)</a>
+            <a href="./investigacion.html" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-ghost">📖 Documentary Research →</a>
+          </div>
+        </div>
+        <div class="hero-metrics" aria-label="Technical specifications">
+          <div class="metric-card">
+            <span class="metric-val">14</span>
+            <span class="metric-lbl">Audio-Rate DSP Modules</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val">25</span>
+            <span class="metric-lbl">Categorized Factory Patches</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val">12</span>
+            <span class="metric-lbl">16-Voice VCV / Cardinal Modules</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val">4</span>
+            <span class="metric-lbl">Synced Open-Source Editions</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker">Patrimonio Sonoro Mexicano · c. 1960–1981 · Código Abierto MIT</p>
+        <h2 class="hero-title">El primer sintetizador analógico mexicano — vivo en tu navegador, tu DAW y tu rack modular.</h2>
+        <p class="hero-lead">
+          Reconstrucción modular históricamente informada en DSP del <strong>Omnifón</strong> del Ing. <strong>Raúl Pavón Sarrelangue</strong> (CENIDIM, 1981).
+          Tócalo ahora mismo aquí abajo, intégralo en tu estudio como plugin nativo <strong>VST3 / AU / Standalone</strong>, o parchea sus <strong>12 módulos polifónicos</strong> en <strong>VCV Rack 2</strong> y <strong>DISTRHO Cardinal</strong>.
+        </p>
+        <div class="hero-ctas">
+          <button type="button" class="hero-btn hero-btn-primary" data-hero-play>
+            <span class="hero-play-dot"></span> Encender y Tocar Ahora
+          </button>
+          <a href="#ediciones" class="hero-btn hero-btn-secondary">⬇ Descargar VST3 / AU · Mac · Win · Linux</a>
+          <a href="#ediciones" class="hero-btn hero-btn-secondary">⬇ VCV Rack 2 y Cardinal (12 Módulos)</a>
+          <a href="./investigacion.html" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-ghost">📖 Investigación Documental →</a>
+        </div>
+      </div>
+      <div class="hero-metrics" aria-label="Especificaciones técnicas">
+        <div class="metric-card">
+          <span class="metric-val">14</span>
+          <span class="metric-lbl">Módulos DSP en Tiempo Real</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val">25</span>
+          <span class="metric-lbl">Parches Categorizados</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val">12</span>
+          <span class="metric-lbl">Módulos VCV / Cardinal (16 voces)</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val">4</span>
+          <span class="metric-lbl">Ediciones Sincronizadas</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderProjectShowcase(lang: Lang, baseUrl: string): string {
+  const rel = 'https://github.com/laurorobles/Omnifon/releases/download/v2.1.0';
+  const imgWeb = `${baseUrl}screenshots/omnifon-web-screenshot.png`;
+  const imgVst = `${baseUrl}screenshots/omnifon-vst-screenshot.png`;
+  const imgVcv = `${baseUrl}screenshots/omnifon-vcv-screenshot.png`;
+  const imgCard = `${baseUrl}screenshots/omnifon-cardinal-screenshot.png`;
+  const imgHw = `${baseUrl}omnifon-hardware.jpg`;
+  const imgFig = `${baseUrl}fig-iv-38.jpg`;
+
+  if (lang === 'en') {
+    return `
+      <!-- 1. FOUR EDITIONS & DOWNLOAD HUB -->
+      <section id="ediciones" class="showcase-section">
+        <div class="section-head">
+          <p class="section-kicker">Unified DSP Engine · Release v2.1.0</p>
+          <h2>Four Editions. Every Studio Environment.</h2>
+          <p class="section-sub">
+            All four editions share the exact sample-accurate PolyBLEP &amp; state-variable DSP formulas, 10-band octave filter bank, and Raúl Pavón’s 1981 signal architecture. Click any screenshot to inspect in full resolution.
+          </p>
+        </div>
+
+        <div class="editions-grid">
+          <article class="edition-card">
+            <div class="edition-media" data-zoom-img="${imgWeb}" data-zoom-caption="Omnifón Virtual — Interactive Web Audio & Web MIDI Cabinet">
+              <span class="edition-tag">01 · Browser Edition</span>
+              <img src="${imgWeb}" alt="Omnifón Virtual Web Audio Edition" loading="lazy" />
+              <span class="zoom-hint">🔍 Click to enlarge</span>
+            </div>
+            <div class="edition-body">
+              <h3>Omnifón Virtual · Web Audio &amp; Web MIDI</h3>
+              <p>Zero-install modular cabinet running 14 dedicated <code>AudioWorkletProcessor</code> threads at native sample rate, with draggable catenary cables, 25 categorized patches, bilingual UI (<code>ES / EN</code>), QWERTY, and USB MIDI.</p>
+              <div class="dl-pills">
+                <a href="#instrumento" class="dl-pill dl-pill-accent">▶ Play Above on This Page</a>
+                <button type="button" class="dl-pill" data-open-manual-inline>📖 Open Illustrated Manual</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="edition-card">
+            <div class="edition-media" data-zoom-img="${imgVst}" data-zoom-caption="Omnifón Native VST3 / AU / Standalone Plugin (C++20 / JUCE 8)">
+              <span class="edition-tag">02 · DAW &amp; Desktop Native</span>
+              <img src="${imgVst}" alt="Omnifón Native VST3 AU Standalone Plugin" loading="lazy" />
+              <span class="zoom-hint">🔍 Click to enlarge</span>
+            </div>
+            <div class="edition-body">
+              <h3>Native Plugin · VST3 / AU / Standalone</h3>
+              <p>100% pure C++20 / JUCE 8 hardware-rendered GUI (no WebView dependencies), 25 factory patches, host <strong>DAW Sync</strong> (BPM/PPQ + Transport), MIDI CC mapping, and CRT phosphor oscilloscope under manufacturer <code>Extasis Records</code>.</p>
+              <div class="dl-pills">
+                <a href="${rel}/Omnifon-v2.1.0-macOS-Universal-VST3-AU-Standalone.zip" class="dl-pill dl-pill-accent">⬇ macOS Universal (VST3·AU·App)</a>
+                <a href="${rel}/Omnifon-v2.1.0-Windows-x64-VST3-Standalone.zip" class="dl-pill dl-pill-accent">⬇ Windows x64 (VST3·Exe)</a>
+                <a href="${rel}/Omnifon-v2.1.0-Linux-x64-VST3-Standalone.zip" class="dl-pill dl-pill-accent">⬇ Linux x64 (VST3·ALSA/JACK)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="edition-card">
+            <div class="edition-media" data-zoom-img="${imgVcv}" data-zoom-caption="ExtasisRecords-Omnifon in VCV Rack 2 (12 Modules · Brushed Aluminum)">
+              <span class="edition-tag">03 · Eurorack Modular</span>
+              <img src="${imgVcv}" alt="Omnifón 12-Module Collection in VCV Rack 2" loading="lazy" />
+              <span class="zoom-hint">🔍 Click to enlarge</span>
+            </div>
+            <div class="edition-body">
+              <h3>VCV Rack 2 Collection · 12 Eurorack Modules</h3>
+              <p>Unlocks Pavón’s 11 individual 1981 modules for cross-patching across your Eurorack system—with <strong>16-voice polyphony</strong>, 10 direct octave outputs on <code>Filtro-O</code>, vocal presets (<code>.vcvm</code>), <code>Fig. IV.38</code> selection (<code>.vcvs</code>), plus the all-in-one <strong>Omnifón 60</strong> voice.</p>
+              <div class="dl-pills">
+                <a href="${rel}/ExtasisRecords-Omnifon-2.1.0-mac-arm64.vcvplugin" class="dl-pill">⬇ macOS ARM64 (.vcvplugin)</a>
+                <a href="${rel}/ExtasisRecords-Omnifon-2.1.0-mac-x64.vcvplugin" class="dl-pill">⬇ macOS Intel (.vcvplugin)</a>
+                <a href="${rel}/ExtasisRecords-Omnifon-2.1.0-win-x64.vcvplugin" class="dl-pill">⬇ Windows x64 (.vcvplugin)</a>
+                <a href="${rel}/ExtasisRecords-Omnifon-2.1.0-lin-x64.vcvplugin" class="dl-pill">⬇ Linux x64 (.vcvplugin)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="edition-card">
+            <div class="edition-media" data-zoom-img="${imgCard}" data-zoom-caption="Omnifón Dark Anodized Studio Edition in DISTRHO Cardinal">
+              <span class="edition-tag">04 · FOSS Dark Studio</span>
+              <img src="${imgCard}" alt="Omnifón Dark Edition in DISTRHO Cardinal" loading="lazy" />
+              <span class="zoom-hint">🔍 Click to enlarge</span>
+            </div>
+            <div class="edition-body">
+              <h3>DISTRHO Cardinal · Dark Anodized Edition</h3>
+              <p>Engineered with 100% pure-vector NanoVG <code>&lt;path&gt;</code> panels (both Light Brushed Aluminum and Dark Studio Anodized themes), strict C++11 compatibility, zero external dependencies, and FOSS <code>MIT</code> licensing ready for Cardinal.</p>
+              <div class="dl-pills">
+                <a href="https://github.com/laurorobles/Omnifon/tree/main/vcv" target="_blank" rel="noopener noreferrer" class="dl-pill">📦 Source Tree (vcv/)</a>
+                <a href="https://github.com/laurorobles/Omnifon/blob/main/docs/ROADMAP_VCV_CARDINAL.md" target="_blank" rel="noopener noreferrer" class="dl-pill">📐 VCV &amp; Cardinal Architecture</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. GUIDED SOUND TOUR & MODULE ARCHITECTURE -->
+      <section id="modulos" class="showcase-section">
+        <div class="section-head">
+          <p class="section-kicker">Interactive Sound Tour &amp; Hardware Topology</p>
+          <h2>Audition Iconic Patches Live &amp; Explore the Architecture</h2>
+          <p class="section-sub">
+            Click any patch card below to cable it instantly on the live synthesizer above and start listening.
+          </p>
+        </div>
+
+        <div class="sound-tour-grid">
+          <button type="button" class="tour-card" data-audition-patch="fig-iv-38">
+            <span class="tour-cat">Historical · 1981 Book</span>
+            <h4>1 · Fig. IV.38</h4>
+            <p>Raúl Pavón’s original dual-voice wiring diagram: 5-step ring-modulated octave sequence + stepped bandpass pink noise.</p>
+            <span class="tour-cta">▶ Load &amp; Audition Live</span>
+          </button>
+
+          <button type="button" class="tour-card" data-audition-patch="prototipo-60s">
+            <span class="tour-cat">Historical · c. 1960–64</span>
+            <h4>9 · Prototipo 60s</h4>
+            <p>Dry laboratory subtractive voice recreating the early 1960s Mexican hardware prototype (playable on keyboard/MIDI).</p>
+            <span class="tour-cta">▶ Load &amp; Play Keys</span>
+          </button>
+
+          <button type="button" class="tour-card" data-audition-patch="estudio-cnm-1970">
+            <span class="tour-cat">Historical · CNM Lab</span>
+            <h4>10 · CNM Studio 70</h4>
+            <p>Tribute to Mexico’s first Electronic Music Laboratory (1970): detuned dual VCOs into ring modulation &amp; spring reverb.</p>
+            <span class="tour-cta">▶ Load &amp; Play Keys</span>
+          </button>
+
+          <button type="button" class="tour-card" data-audition-patch="organo-octavas">
+            <span class="tour-cat">Keys &amp; Spectral Bank</span>
+            <h4>13 · Octave Organ</h4>
+            <p>Uses all 10 sliders of the <code>Filtro-O</code> octave bank (25 Hz–13 kHz) like harmonic organ drawbars.</p>
+            <span class="tour-cta">▶ Load &amp; Play Keys</span>
+          </button>
+
+          <button type="button" class="tour-card" data-audition-patch="gamelan-anular">
+            <span class="tour-cat">Metallophone · 5 Steps</span>
+            <h4>19 · Ring Gamelan</h4>
+            <p>Inharmonic 5-step metallic sequence via four-quadrant ring modulation and resonant decay.</p>
+            <span class="tour-cta">▶ Load &amp; Audition Live</span>
+          </button>
+
+          <button type="button" class="tour-card" data-audition-patch="caos-fm">
+            <span class="tour-cat">Generative · Cross-FM</span>
+            <h4>25 · FM Chaos</h4>
+            <p>Cross-coupled rectified FM (<code>rec.</code>) between both oscillators driven by smooth <code>Aleator</code> drift.</p>
+            <span class="tour-cta">▶ Load &amp; Audition Live</span>
+          </button>
+        </div>
+
+        <div class="arch-highlights">
+          <div class="arch-box">
+            <span class="arch-kicker">Spectral Signature</span>
+            <h3>Filtro-O · 10-Band Fixed Octave Bank</h3>
+            <p>Inspired by Pavón’s experiments with Danish Brüel &amp; Kjær acoustic analyzers, <code>Filtro-O</code> splits the audible spectrum into 10 octave bands (<code>25 Hz</code> to <code>13 kHz</code>), each with its own individual output jack plus master <code>Corte</code> tilt and <code>Suma</code>.</p>
+          </div>
+          <div class="arch-box">
+            <span class="arch-kicker">Algorithmic Rhythm</span>
+            <h3>3×10 Analog Sequencer &amp; Step Jumpers</h3>
+            <p>Features 30 rotary potentiometers (quantized 1V/oct Row 1 + continuous CV Rows 2 &amp; 3), 10 gate switches, and 10 per-step trigger outputs—patch any step N+1 back to <code>reinicio</code> for instant polymetric loops.</p>
+          </div>
+          <div class="arch-box">
+            <span class="arch-kicker">Laboratory Purity</span>
+            <h3>Dual 5 Hz–20 kHz VCOs &amp; Trapezoid Integrator</h3>
+            <p>Pavón emphasized wave purity spanning nearly 11 continuous octaves with Direct and Half-Wave Rectified FM (<code>dir./rec.</code>), paired with an exponential Attack–Hold–Decay trapezoidal generator capable of LFO self-cycling (<code>int.</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HISTORICAL TIMELINE & HARDWARE COMPARISON -->
+      <section id="historia" class="showcase-section">
+        <div class="section-head">
+          <p class="section-kicker">Historical Chronology &amp; Archival Rigor</p>
+          <h2>Raúl Pavón Sarrelangue &amp; the Birth of Synthesis in Mexico</h2>
+          <p class="section-sub">
+            Developed independently alongside pioneers Robert Moog, Donald Buchla, Paolo Ketoff, and Erkki Kurenniemi.
+          </p>
+        </div>
+
+        <div class="history-layout">
+          <div class="timeline">
+            <div class="tl-item">
+              <span class="tl-year">1958</span>
+              <div>
+                <h4>Computing Pioneer &amp; Paris Musique Concrète</h4>
+                <p>Electrical engineer Raúl Pavón (1927–2008) presents Mexico’s first computing paper in the U.S., hears <em>musique concrète</em> at Radio France in Paris, and builds a 1-octave magnetic tape-loop keyboard.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-year">1960–64</span>
+              <div>
+                <h4>The First Omnifón Prototype</h4>
+                <p>Pavón designs and builds Mexico’s first voltage-controlled analog synthesizer (dated 1960 by Pavón and R. Dal Farra; ~1964 by G. Pareyón) featuring a high-purity 10 Hz–20 kHz VCO, white noise, VCF, envelope, and keyboard.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-year">1970</span>
+              <div>
+                <h4>Mexico’s First Electronic Music Laboratory (CNM)</h4>
+                <p>Alongside composer Héctor Quintanar and backed by Carlos Chávez, Pavón co-founds the Electronic Music Lab at the National Conservatory of Music, training a generation of Mexican composers.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-year">1976</span>
+              <div>
+                <h4>The Icofón (Historical Disambiguation)</h4>
+                <p>Pavón creates a separate audiovisual laser/oscilloscope color projection instrument—distinct from the Omnifón audio synthesizer.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-year">1981</span>
+              <div>
+                <h4>CENIDIM Book &amp; Modular Studio System</h4>
+                <p>Publishes <em>La electrónica en la música… y en el arte</em> (SEP / INBA-CENIDIM), documenting the complete 14-module Omnifón cabinet and the landmark <strong>Figure IV.38</strong> patch.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-year">2026</span>
+              <div>
+                <h4>Open-Source Multi-Platform Reconstruction (v2.1)</h4>
+                <p>Rebuilt in Web Audio, Native C++20 VST3/AU/Standalone, and 12 Eurorack modules for VCV Rack 2 &amp; Cardinal by <strong>@laurorobles</strong> (Extasis Records) using <strong>Antigravity + Gemini Neon &amp; Carbon</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="archival-plates">
+            <figure class="archival-card" data-zoom-img="${imgHw}" data-zoom-caption="Original Omnifón Hardware Cabinet built by Raúl Pavón Sarrelangue (CENIDIM, Mexico)">
+              <img src="${imgHw}" alt="Original Omnifón physical hardware cabinet" loading="lazy" />
+              <figcaption><strong>Original Hardware Cabinet (CENIDIM, Mexico)</strong> — Physical 14-module aluminum &amp; walnut console built by Ing. Raúl Pavón Sarrelangue.</figcaption>
+            </figure>
+            <figure class="archival-card" data-zoom-img="${imgFig}" data-zoom-caption="Figure IV.38 — 'Un ejemplo del alambrado en el omnifón' (Raúl Pavón, CENIDIM, 1981)">
+              <img src="${imgFig}" alt="Figure IV.38 wiring plate from Raúl Pavón 1981 book" loading="lazy" />
+              <figcaption><strong>Figure IV.38 (CENIDIM, 1981)</strong> — Original wiring plate preserved as Default Patch #1 across Web, VST, and VCV Rack.</figcaption>
+            </figure>
+            <a href="./investigacion.html" target="_blank" rel="noopener noreferrer" class="research-banner-link">
+              <span>📚 Read the Complete Documentary Research Annex (Tables, Primary Sources &amp; DSP Criteria)</span>
+              <strong>Open Annex →</strong>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CREDITS, AI ENGINEERING & ACADEMIC CITATION -->
+      <footer id="creditos" class="site-footer-showcase">
+        <div class="credits-grid">
+          <div>
+            <p class="section-kicker">Credits &amp; Authorship</p>
+            <h3>Omnifón · Open Heritage Project</h3>
+            <ul class="credits-list">
+              <li><strong>Original Instrument &amp; 1981 Documentation:</strong> Ing. Raúl Pavón Sarrelangue (1927–2008), <em>La electrónica en la música… y en el arte</em> (SEP / INBA-CENIDIM, Mexico City, 1981).</li>
+              <li><strong>Research, DSP Architecture &amp; Virtual Interfaces:</strong> Lauro Robles (<a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a>) · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">Extasis Records (@extasisrecords)</a>.</li>
+              <li><strong>AI-Assisted Software Engineering:</strong> Built with <strong>Google Antigravity + Gemini Neon &amp; Carbon</strong>.</li>
+              <li><strong>Methodological Note &amp; License:</strong> Historically informed DSP reconstruction (no circuit schematics exist in public archives). Released under the <a href="https://github.com/laurorobles/Omnifon/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</li>
+            </ul>
+          </div>
+          <div class="citation-box">
+            <div class="citation-head">
+              <strong>Academic Citation (APA / CITATION.cff)</strong>
+              <button type="button" class="bar-btn" data-copy-citation>Copy Citation</button>
+            </div>
+            <pre id="citation-text">Robles, L. (2026). Omnifón: Historically informed modular DSP reconstruction across Web Audio, Native VST3/AU, VCV Rack 2 &amp; Cardinal (v2.1.0) [Software]. Extasis Records. https://laurorobles.github.io/Omnifon/ · https://github.com/laurorobles/Omnifon</pre>
+          </div>
+        </div>
+      </footer>
+    `;
+  }
+
+  return `
+    <!-- 1. LAS 4 EDICIONES Y CENTRO DE DESCARGAS -->
+    <section id="ediciones" class="showcase-section">
+      <div class="section-head">
+        <p class="section-kicker">Motor DSP Unificado · Lanzamiento v2.1.0</p>
+        <h2>Cuatro Ediciones. Todos los Entornos de Estudio.</h2>
+        <p class="section-sub">
+          Las cuatro ediciones comparten exactamente el mismo núcleo matemático anti-aliasing PolyBLEP, filtros de estado variable, banco de 10 octavas y arquitectura de paneles de Raúl Pavón (1981). Haz clic en cualquier captura para ampliarla en alta resolución.
+        </p>
+      </div>
+
+      <div class="editions-grid">
+        <article class="edition-card">
+          <div class="edition-media" data-zoom-img="${imgWeb}" data-zoom-caption="Omnifón Virtual — Gabinete Interactivo en Web Audio y Web MIDI">
+            <span class="edition-tag">01 · Edición Navegador</span>
+            <img src="${imgWeb}" alt="Omnifón Virtual en Web Audio" loading="lazy" />
+            <span class="zoom-hint">🔍 Clic para ampliar</span>
+          </div>
+          <div class="edition-body">
+            <h3>Omnifón Virtual · Web Audio y Web MIDI</h3>
+            <p>Gabinete modular interactivo sin instalación con 14 procesadores <code>AudioWorklet</code> a tasa de muestreo nativa, cables con caída catenaria, 25 parches categorizados, interfaz bilingüe (<code>ES / EN</code>), teclado QWERTY y soporte USB MIDI.</p>
+            <div class="dl-pills">
+              <a href="#instrumento" class="dl-pill dl-pill-accent">▶ Tocar Arriba en Esta Página</a>
+              <button type="button" class="dl-pill" data-open-manual-inline>📖 Abrir Manual Ilustrado</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="edition-card">
+          <div class="edition-media" data-zoom-img="${imgVst}" data-zoom-caption="Plugin Nativo Omnifón VST3 / AU / Standalone (C++20 / JUCE 8)">
+            <span class="edition-tag">02 · Nativo DAW y Escritorio</span>
+            <img src="${imgVst}" alt="Plugin Nativo Omnifón VST3 AU Standalone" loading="lazy" />
+            <span class="zoom-hint">🔍 Clic para ampliar</span>
+          </div>
+          <div class="edition-body">
+            <h3>Plugin Nativo · VST3 / AU / Standalone</h3>
+            <p>Interfaz fotorrealista 100% nativa en C++20 / JUCE 8 (libre de WebView), con los 25 parches, sincronización <strong>DAW Sync</strong> (BPM/PPQ + Transport), mapa MIDI CC y osciloscopio CRT bajo el fabricante <code>Extasis Records</code>.</p>
+            <div class="dl-pills">
+              <a href="${rel}/Omnifon-v2.1.0-macOS-Universal-VST3-AU-Standalone.zip" class="dl-pill dl-pill-accent">⬇ macOS Universal (VST3·AU·App)</a>
+              <a href="${rel}/Omnifon-v2.1.0-Windows-x64-VST3-Standalone.zip" class="dl-pill dl-pill-accent">⬇ Windows x64 (VST3·Exe)</a>
+              <a href="${rel}/Omnifon-v2.1.0-Linux-x64-VST3-Standalone.zip" class="dl-pill dl-pill-accent">⬇ Linux x64 (VST3·ALSA/JACK)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="edition-card">
+          <div class="edition-media" data-zoom-img="${imgVcv}" data-zoom-caption="Colección ExtasisRecords-Omnifon en VCV Rack 2 (12 Módulos · Aluminio Cepillado)">
+            <span class="edition-tag">03 · Modular Eurorack</span>
+            <img src="${imgVcv}" alt="Colección de 12 módulos Omnifón en VCV Rack 2" loading="lazy" />
+            <span class="zoom-hint">🔍 Clic para ampliar</span>
+          </div>
+          <div class="edition-body">
+            <h3>Colección VCV Rack 2 · 12 Módulos Eurorack</h3>
+            <p>Libera los 11 módulos de 1981 para interconectarlos con todo el ecosistema Eurorack—con <strong>polifonía de 16 voces</strong>, 10 salidas individuales por octava en <code>Filtro-O</code>, presets vocales (<code>.vcvm</code>), selección <code>Fig. IV.38</code> (<code>.vcvs</code>) y el módulo todo-en-uno <strong>Omnifón 60</strong>.</p>
+            <div class="dl-pills">
+              <a href="${rel}/ExtasisRecords-Omnifon-2.1.0-mac-arm64.vcvplugin" class="dl-pill">⬇ macOS ARM64 (.vcvplugin)</a>
+              <a href="${rel}/ExtasisRecords-Omnifon-2.1.0-mac-x64.vcvplugin" class="dl-pill">⬇ macOS Intel (.vcvplugin)</a>
+              <a href="${rel}/ExtasisRecords-Omnifon-2.1.0-win-x64.vcvplugin" class="dl-pill">⬇ Windows x64 (.vcvplugin)</a>
+              <a href="${rel}/ExtasisRecords-Omnifon-2.1.0-lin-x64.vcvplugin" class="dl-pill">⬇ Linux x64 (.vcvplugin)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="edition-card">
+          <div class="edition-media" data-zoom-img="${imgCard}" data-zoom-caption="Omnifón Edición Anodizada Oscura en DISTRHO Cardinal">
+            <span class="edition-tag">04 · Estudio Oscuro FOSS</span>
+            <img src="${imgCard}" alt="Omnifón Edición Oscura en DISTRHO Cardinal" loading="lazy" />
+            <span class="zoom-hint">🔍 Clic para ampliar</span>
+          </div>
+          <div class="edition-body">
+            <h3>DISTRHO Cardinal · Edición Estudio Oscuro</h3>
+            <p>Construido con paneles SVG 100% vectoriales en curvas <code>&lt;path&gt;</code> para NanoVG (con soporte nativo de paneles claros y oscuros), compatibilidad estricta C++11, cero dependencias externas y licencia libre <code>MIT</code>.</p>
+            <div class="dl-pills">
+              <a href="https://github.com/laurorobles/Omnifon/tree/main/vcv" target="_blank" rel="noopener noreferrer" class="dl-pill">📦 Código Fuente (vcv/)</a>
+              <a href="https://github.com/laurorobles/Omnifon/blob/main/docs/ROADMAP_VCV_CARDINAL.md" target="_blank" rel="noopener noreferrer" class="dl-pill">📐 Arquitectura VCV y Cardinal</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. RECORRIDO SONORO INTERACTIVO Y ARQUITECTURA -->
+    <section id="modulos" class="showcase-section">
+      <div class="section-head">
+        <p class="section-kicker">Audición Guiada en Vivo y Topología</p>
+        <h2>Escucha Parches Emblemáticos y Explora su Arquitectura</h2>
+        <p class="section-sub">
+          Haz clic en cualquiera de estas tarjetas para alambrar automáticamente el parche en el sintetizador de arriba y escucharlo al instante.
+        </p>
+      </div>
+
+      <div class="sound-tour-grid">
+        <button type="button" class="tour-card" data-audition-patch="fig-iv-38">
+          <span class="tour-cat">Histórico · Libro 1981</span>
+          <h4>1 · Fig. IV.38</h4>
+          <p>El alambrado original de doble voz de Raúl Pavón: ciclo de 5 pasos en modulación anular por el banco de octavas + ruido rosa programado.</p>
+          <span class="tour-cta">▶ Cargar y Escuchar en Vivo</span>
+        </button>
+
+        <button type="button" class="tour-card" data-audition-patch="prototipo-60s">
+          <span class="tour-cat">Histórico · c. 1960–64</span>
+          <h4>9 · Prototipo 60s</h4>
+          <p>Voz sustractiva seca de laboratorio fiel al primer prototipo físico de principios de los años sesenta (tocable con teclado/MIDI).</p>
+          <span class="tour-cta">▶ Cargar y Tocar Teclado</span>
+        </button>
+
+        <button type="button" class="tour-card" data-audition-patch="estudio-cnm-1970">
+          <span class="tour-cat">Histórico · Laboratorio CNM</span>
+          <h4>10 · Estudio CNM 70</h4>
+          <p>Homenaje al primer Laboratorio de Música Electrónica de México (1970): doble VCO desafinado en anillo con reverberación.</p>
+          <span class="tour-cta">▶ Cargar y Tocar Teclado</span>
+        </button>
+
+        <button type="button" class="tour-card" data-audition-patch="organo-octavas">
+          <span class="tour-cat">Teclado · Banco Espectral</span>
+          <h4>13 · Órgano Octavas</h4>
+          <p>Esculpe armónicos usando los 10 deslizadores del <code>Filtro-O</code> (25 Hz–13 kHz) como registros de órgano electrónico.</p>
+          <span class="tour-cta">▶ Cargar y Tocar Teclado</span>
+        </button>
+
+        <button type="button" class="tour-card" data-audition-patch="gamelan-anular">
+          <span class="tour-cat">Metalofonía · 5 Pasos</span>
+          <h4>19 · Gamelán Anular</h4>
+          <p>Metalófono inarmónico de 5 pasos mediante multiplicación en anillo de cuatro cuadrantes y caída resonante.</p>
+          <span class="tour-cta">▶ Cargar y Escuchar en Vivo</span>
+        </button>
+
+        <button type="button" class="tour-card" data-audition-patch="caos-fm">
+          <span class="tour-cat">Generativo · FM Cruzada</span>
+          <h4>25 · Caos FM</h4>
+          <p>Modulación cruzada extrema entre ambos osciladores con acoplamiento rectificado (<code>rec.</code>) y deriva del <code>Aleator</code>.</p>
+          <span class="tour-cta">▶ Cargar y Escuchar en Vivo</span>
+        </button>
+      </div>
+
+      <div class="arch-highlights">
+        <div class="arch-box">
+          <span class="arch-kicker">Sello Espectral Único</span>
+          <h3>Filtro-O · Banco Fijo de 10 Octavas</h3>
+          <p>Inspirado en los filtros acústicos daneses Brüel &amp; Kjær empleados por Pavón, el <code>Filtro-O</code> divide el espectro audible en 10 bandas (<code>25 Hz</code> a <code>13 kHz</code>) con 10 salidas individuales directas, inclinación espectral <code>Corte</code> y mezcla maestra <code>Suma</code>.</p>
+        </div>
+        <div class="arch-box">
+          <span class="arch-kicker">Secuenciación Polimétrica</span>
+          <h3>Secuenciador 3×10 con Puentes de Paso</h3>
+          <p>Matriz analógica de 30 potenciómetros (Fila 1 cuantizada a semitonos 1V/oct + Filas 2 y 3 continuas), 10 interruptores y 10 salidas de pulso por paso para puentear cualquier etapa a <code>reinicio</code> y fijar ciclos de 1 a 10 tiempos.</p>
+        </div>
+        <div class="arch-box">
+          <span class="arch-kicker">Pureza de Laboratorio</span>
+          <h3>Doble VCO (5 Hz–20 kHz) e Integrador Trapezoidal</h3>
+          <p>Pavón destacó la pureza armónica de sus ondas a lo largo de casi 11 octavas continuas con FM directa o rectificada (<code>dir./rec.</code>), articuladas por una envolvente exponencial Ataque–Duración–Decaimiento con modo LFO autónomo (<code>int.</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CRONOLOGÍA HISTÓRICA Y COMPARATIVA DOCUMENTAL -->
+    <section id="historia" class="showcase-section">
+      <div class="section-head">
+        <p class="section-kicker">Cronología Documental y Rigor Musicológico</p>
+        <h2>Raúl Pavón Sarrelangue y el Origen de la Síntesis en México</h2>
+        <p class="section-sub">
+          Un desarrollo pionero concebido en México en paralelo independiente a Robert Moog, Donald Buchla, Paolo Ketoff y Erkki Kurenniemi.
+        </p>
+      </div>
+
+      <div class="history-layout">
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="tl-year">1958</span>
+            <div>
+              <h4>Pionero del Cómputo y Música Concreta en París</h4>
+              <p>El ingeniero electricista Raúl Pavón (1927–2008) presenta la primera ponencia mexicana de computación en EE. UU., asiste a un concierto en Radio France en París y construye un teclado de cintas magnéticas en bucle.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1960–64</span>
+            <div>
+              <h4>Construcción del Primer Prototipo del Omnifón</h4>
+              <p>Diseña y construye el primer sintetizador analógico controlado por voltaje en México (fechado en 1960 por Pavón y R. Dal Farra; hacia 1964 por G. Pareyón) con oscilador puro de 10 Hz–20 kHz, ruido blanco, filtro, envolvente y teclado.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1970</span>
+            <div>
+              <h4>Primer Laboratorio de Música Electrónica en México (CNM)</h4>
+              <p>Junto con Héctor Quintanar y con apoyo de Carlos Chávez, funda el Laboratorio del Conservatorio Nacional de Música, formando a la primera generación electroacústica del país.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1976</span>
+            <div>
+              <h4>El Icofón (Deslinde Histórico)</h4>
+              <p>Desarrolla el <em>Icofón</em>, instrumento audiovisual distinto dedicado a proyectar imágenes cromáticas desde el sonido mediante osciloscopio.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">1981</span>
+            <div>
+              <h4>Libro Fundamental del CENIDIM y Gabinete Modular</h4>
+              <p>Publica <em>La electrónica en la música… y en el arte</em> (SEP / INBA-CENIDIM), sistematizando los 14 módulos del Omnifón y el parche maestro <strong>Figura IV.38</strong>.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <span class="tl-year">2026</span>
+            <div>
+              <h4>Ecosistema Abierto Multiplataforma (v2.1)</h4>
+              <p>Reconstrucción integral en Web Audio, Plugin Nativo C++20 VST3/AU/Standalone y 12 módulos Eurorack para VCV Rack 2 y Cardinal por <strong>@laurorobles</strong> (Extasis Records) con <strong>Antigravity + Gemini Neon y Carbon</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="archival-plates">
+          <figure class="archival-card" data-zoom-img="${imgHw}" data-zoom-caption="Gabinete físico original del Omnifón construido por Raúl Pavón Sarrelangue (CENIDIM, México)">
+            <img src="${imgHw}" alt="Fotografía histórica del gabinete original del Omnifón" loading="lazy" />
+            <figcaption><strong>Gabinete Original del Omnifón (CENIDIM, México)</strong> — Consola física de 14 placas de aluminio y madera construida por el Ing. Raúl Pavón Sarrelangue.</figcaption>
+          </figure>
+          <figure class="archival-card" data-zoom-img="${imgFig}" data-zoom-caption="Figura IV.38 — «Un ejemplo del alambrado en el omnifón» (Raúl Pavón, CENIDIM, 1981)">
+            <img src="${imgFig}" alt="Lámina original Figura IV.38 del libro de Raúl Pavón de 1981" loading="lazy" />
+            <figcaption><strong>Figura IV.38 (CENIDIM, 1981)</strong> — Esquema original de alambrado preservado como Parche #1 en Web, VST y VCV Rack.</figcaption>
+          </figure>
+          <a href="./investigacion.html" target="_blank" rel="noopener noreferrer" class="research-banner-link">
+            <span>📚 Consultar el Anexo de Investigación Documental Completa (Tablas, Fuentes Primarias y Criterios DSP)</span>
+            <strong>Abrir Anexo →</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CRÉDITOS, INGENIERÍA CON IA Y CITACIÓN ACADÉMICA -->
+    <footer id="creditos" class="site-footer-showcase">
+      <div class="credits-grid">
+        <div>
+          <p class="section-kicker">Créditos y Autoría</p>
+          <h3>Omnifón · Proyecto Abierto de Patrimonio Sonoro</h3>
+          <ul class="credits-list">
+            <li><strong>Diseño original e investigación pionera (1960–1981):</strong> Ing. Raúl Pavón Sarrelangue (1927–2008), <em>La electrónica en la música… y en el arte</em> (SEP / INBA-CENIDIM, Ciudad de México, 1981).</li>
+            <li><strong>Investigación, arquitectura DSP e interfaces virtuales:</strong> Lauro Robles (<a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a>) · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">Extasis Records (@extasisrecords)</a>.</li>
+            <li><strong>Ingeniería de software asistida por IA:</strong> Desarrollado utilizando <strong>Google Antigravity + Gemini Neon y Carbon</strong>.</li>
+            <li><strong>Nota metodológica y licencia:</strong> Reconstrucción históricamente informada en DSP (no existen esquemáticos electrónicos publicados). Código abierto bajo <a href="https://github.com/laurorobles/Omnifon/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a>.</li>
+          </ul>
+        </div>
+        <div class="citation-box">
+          <div class="citation-head">
+            <strong>Cómo citar este proyecto (APA / CITATION.cff)</strong>
+            <button type="button" class="bar-btn" data-copy-citation>Copiar cita</button>
+          </div>
+          <pre id="citation-text">Robles, L. (2026). Omnifón: Reconstrucción modular históricamente informada en Web Audio, VST3/AU Nativo, VCV Rack 2 y Cardinal (v2.1.0) [Software]. Extasis Records. https://laurorobles.github.io/Omnifon/ · https://github.com/laurorobles/Omnifon</pre>
+        </div>
+      </div>
+    </footer>
+  `;
+}

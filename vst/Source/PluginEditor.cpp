@@ -737,8 +737,13 @@ OmnifonAudioProcessorEditor::OmnifonAudioProcessorEditor(OmnifonAudioProcessor& 
     if (const char* snapPath = std::getenv("OMNIFON_SNAPSHOT_PATH")) {
         juce::String outPath = juce::String::fromUTF8(snapPath);
         if (outPath.isNotEmpty()) {
-            juce::Timer::callAfterDelay(500, [safeThis = juce::Component::SafePointer<OmnifonAudioProcessorEditor>(this), outPath] {
+            patchBox.setSelectedId(1, juce::sendNotification);
+            if (std::getenv("OMNIFON_SNAPSHOT_KB")) {
+                toggleKbBtn.setToggleState(true, juce::sendNotification);
+            }
+            juce::Timer::callAfterDelay(850, [safeThis = juce::Component::SafePointer<OmnifonAudioProcessorEditor>(this), outPath] {
                 if (!safeThis) return;
+                safeThis->repaint();
                 auto img = safeThis->createComponentSnapshot(safeThis->getLocalBounds(), true, 2.0f);
                 juce::File f(outPath);
                 f.deleteFile();

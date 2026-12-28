@@ -1,30 +1,57 @@
-# Omnifón · Recreación Virtual & Plugin Nativo (macOS, Windows, Linux)
+# Omnifón · El Primer Sintetizador Mexicano (Web · VST3/AU · VCV Rack 2 · Cardinal)
 
-[![Live Demo](https://img.shields.io/badge/Demo_en_vivo-Jugar_en_navegador-2f5d3a?style=for-the-badge)](https://laurorobles.github.io/Omnifon/)
-[![Download VST3 / AU / Standalone](https://img.shields.io/badge/Descargar_VST3_/_AU_/_Standalone-Mac_·_Win_·_Linux-7a3e1d?style=for-the-badge)](https://github.com/laurorobles/Omnifon/releases/latest)
+[![Sitio Oficial & Sintetizador Web](https://img.shields.io/badge/Sitio_Oficial_&_Sintetizador_Web-Tocar_Ahora-2f5d3a?style=for-the-badge)](https://laurorobles.github.io/Omnifon/)
+[![Descargar VST3 / AU / VCV Rack](https://img.shields.io/badge/Descargar_VST3_·_AU_·_VCV_Rack-Mac_·_Win_·_Linux-7a3e1d?style=for-the-badge)](https://github.com/laurorobles/Omnifon/releases/latest)
 [![License: MIT](https://img.shields.io/badge/Licencia-MIT-4a4740?style=for-the-badge)](./LICENSE)
 [![Version](https://img.shields.io/badge/Versión-2.1.0-6a5842?style=for-the-badge)](./CHANGELOG.md)
 [![Idiomas](https://img.shields.io/badge/Idiomas-ES_%7C_EN-3b2a1d?style=for-the-badge)](https://laurorobles.github.io/Omnifon/)
 [![Built with Antigravity](https://img.shields.io/badge/Desarrollado_con-Antigravity_%2B_Gemini_Neon_%26_Carbon-1f3a52?style=for-the-badge)](https://github.com/laurorobles/Omnifon)
 
-> **Reconstrucción modular interactiva en Web Audio y Plugin Nativo C++20 / JUCE 8 (`VST3`, `AU`, `Standalone`) del primer sintetizador analógico diseñado y construido en México por Raúl Pavón Sarrelangue (c. 1960–1964 / 1981).**  
-> Desarrollado por **Lauro Robles** ([@laurorobles](https://www.instagram.com/laurorobles/)) · **Extasis Records** ([@extasisrecords](https://extasisrecords.bandcamp.com)), utilizando **Antigravity + Gemini Neon y Carbon**.
+> **Ecosistema abierto de reconstrucción modular en DSP (`Web Audio`, `VST3 / AU / Standalone` en C++20/JUCE 8, y colección Eurorack de `12 módulos` para `VCV Rack 2` y `DISTRHO Cardinal`) del primer sintetizador analógico diseñado y construido en México por el Ing. Raúl Pavón Sarrelangue (c. 1960–1964 / CENIDIM 1981).**  
+> Desarrollado por **Lauro Robles** ([@laurorobles](https://www.instagram.com/laurorobles/)) · **Extasis Records** ([@extasisrecords](https://extasisrecords.bandcamp.com)), utilizando **Google Antigravity + Gemini Neon y Carbon**.
 
 <p align="center">
-  <a href="https://laurorobles.github.io/Omnifon/">
-    <img src="./docs/images/omnifon-screenshot.png" alt="Gabinete modular del Omnifón Virtual en navegador con cables de parcheo, 25 parches y teclado de 5 octavas" width="100%" />
-  </a>
+  <strong>👉 <a href="https://laurorobles.github.io/Omnifon/">Sitio Oficial y Sintetizador en Vivo</a> · ⬇️ <a href="https://github.com/laurorobles/Omnifon/releases/latest">Descargas v2.1.0 (VST3 / AU / Standalone / VCV Rack 2)</a> · 📖 <a href="https://laurorobles.github.io/Omnifon/investigacion.html">Anexo de Investigación Documental</a> 👈</strong>
 </p>
 
-<p align="center">
-  <a href="https://github.com/laurorobles/Omnifon/releases/latest">
-    <img src="./docs/images/omnifon-vst-screenshot.png" alt="Plugin Nativo Omnifón v2.1 (JUCE 8 C++20) para macOS, Windows y Linux" width="100%" />
-  </a>
-</p>
+---
 
-<p align="center">
-  <strong>👉 <a href="https://laurorobles.github.io/Omnifon/">Tocar en el navegador</a> · ⬇️ <a href="https://github.com/laurorobles/Omnifon/releases/latest">Descargar Plugin Nativo (Mac / Windows / Linux)</a> · 📖 <a href="https://laurorobles.github.io/Omnifon/investigacion.html">Anexo de Investigación Documental</a> 👈</strong>
-</p>
+## Galería de las 4 Ediciones Oficiales (`v2.1.0`)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3 align="center">1 · Omnifón Virtual (Web Audio & Web MIDI)</h3>
+      <a href="https://laurorobles.github.io/Omnifon/">
+        <img src="./docs/images/omnifon-screenshot.png" alt="Omnifón Virtual en navegador con 14 módulos AudioWorklet, 25 parches y teclado de 5 octavas" width="100%" />
+      </a>
+      <p align="center"><sub>14 procesadores <code>AudioWorklet</code> a tasa de audio, 25 parches categorizados, bilingüe <code>ES / EN</code>, teclado de 5 octavas y soporte USB MIDI directo en el navegador.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3 align="center">2 · Plugin Nativo VST3 / AU / Standalone (JUCE 8)</h3>
+      <a href="https://github.com/laurorobles/Omnifon/releases/latest">
+        <img src="./docs/images/omnifon-vst-screenshot.png" alt="Plugin Nativo Omnifón v2.1 (C++20 / JUCE 8) para macOS, Windows y Linux" width="100%" />
+      </a>
+      <p align="center"><sub>GUI fotorrealista 100% nativa en C++20 (sin WebView), 25 parches, <code>DAW SYNC</code> (BPM/PPQ + Transport), MIDI CC y osciloscopio CRT bajo fabricante <code>Extasis Records</code>.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3 align="center">3 · Colección VCV Rack 2 (12 Módulos · Aluminio)</h3>
+      <a href="https://github.com/laurorobles/Omnifon/releases/latest">
+        <img src="./docs/images/omnifon-vcv-screenshot.png" alt="Colección de 12 módulos ExtasisRecords-Omnifon en VCV Rack 2" width="100%" />
+      </a>
+      <p align="center"><sub>11 módulos de 1981 + voz completa <code>Omnifón 60</code>, polifonía de 16 voces, 10 salidas individuales en <code>Filtro-O</code>, presets vocales <code>.vcvm</code> y selección <code>Fig. IV.38</code> (<code>.vcvs</code>).</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3 align="center">4 · DISTRHO Cardinal (Edición Estudio Oscuro)</h3>
+      <a href="./docs/ROADMAP_VCV_CARDINAL.md">
+        <img src="./docs/images/omnifon-cardinal-screenshot.png" alt="Omnifón Edición Anodizada Oscura en DISTRHO Cardinal" width="100%" />
+      </a>
+      <p align="center"><sub>Paneles SVG 100% vectoriales en curvas <code>&lt;path&gt;</code> para NanoVG (temas claro y oscuro), C++11 estricto sin dependencias externas y licencia libre <code>MIT</code> lista para Cardinal.</sub></p>
+    </td>
+  </tr>
+</table>
 
 ---
 

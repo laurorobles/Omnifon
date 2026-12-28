@@ -1,6 +1,6 @@
 import './style.css';
 import { defaults, RACK } from './engine/modules';
-import { renderInfoModal, renderManualModal, tr, UI_STRINGS, type Lang } from './i18n';
+import { renderHeroBanner, renderInfoModal, renderManualModal, renderProjectShowcase, tr, UI_STRINGS, type Lang } from './i18n';
 import { PATCH_CATEGORIES, PATCHES, toCables, type Patch, type PatchCategory } from './patches';
 import { Rack, type Cable } from './rack';
 import { CableLayer } from './ui/cables';
@@ -335,6 +335,74 @@ manualModal.addEventListener('click', (e) => {
   if (e.target === manualModal) manualModal.close();
 });
 
+const heroSection = document.getElementById('top');
+const showcaseMain = document.getElementById('project-showcase');
+const lightboxModal = document.getElementById('lightbox-modal') as HTMLDialogElement | null;
+
+if (lightboxModal) {
+  lightboxModal.addEventListener('click', (e) => {
+    if (e.target === lightboxModal) lightboxModal.close();
+  });
+}
+
+function openLightbox(src: string, caption: string): void {
+  if (!lightboxModal) return;
+  lightboxModal.innerHTML = `
+    <div class="modal-header">
+      <div><h2>${caption}</h2></div>
+      <button type="button" class="modal-close" data-close-modal aria-label="${UI_STRINGS[lang].close}">✕</button>
+    </div>
+    <div class="modal-body lightbox-body">
+      <img src="${src}" alt="${caption}" />
+    </div>
+  `;
+  lightboxModal.querySelector('[data-close-modal]')?.addEventListener('click', () => lightboxModal.close());
+  lightboxModal.showModal();
+}
+
+function rebuildWebsiteSections(): void {
+  if (heroSection) {
+    heroSection.innerHTML = renderHeroBanner(lang);
+    heroSection.querySelector('[data-hero-play]')?.addEventListener('click', () => {
+      void powerOn();
+      document.getElementById('instrumento')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+  if (showcaseMain) {
+    showcaseMain.innerHTML = renderProjectShowcase(lang, import.meta.env.BASE_URL);
+    showcaseMain.querySelectorAll<HTMLElement>('[data-zoom-img]').forEach((el) => {
+      el.addEventListener('click', () => {
+        openLightbox(el.dataset.zoomImg!, el.dataset.zoomCaption ?? 'Omnifón');
+      });
+    });
+    showcaseMain.querySelector('[data-open-manual-inline]')?.addEventListener('click', () => {
+      rebuildManualModal();
+      manualModal.showModal();
+    });
+    showcaseMain.querySelectorAll<HTMLButtonElement>('[data-audition-patch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PATCHES.find((x) => x.id === btn.dataset.auditionPatch);
+        if (p) loadPatch(p);
+        void powerOn();
+        document.getElementById('instrumento')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    const copyBtn = showcaseMain.querySelector<HTMLButtonElement>('[data-copy-citation]');
+    const citeText = showcaseMain.querySelector<HTMLElement>('#citation-text');
+    if (copyBtn && citeText) {
+      copyBtn.addEventListener('click', () => {
+        void navigator.clipboard?.writeText(citeText.textContent ?? '').then(() => {
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = lang === 'en' ? '✓ Copied' : '✓ Copiado';
+          setTimeout(() => {
+            copyBtn.textContent = orig;
+          }, 1800);
+        });
+      });
+    }
+  }
+}
+
 // ── Cambio de idioma (ES / EN)
 function applyLanguage(next: Lang): void {
   lang = next;
@@ -347,6 +415,15 @@ function applyLanguage(next: Lang): void {
   document.getElementById('credit-by')!.textContent = ui.byLabel;
   document.getElementById('presets-label')!.textContent = ui.presets;
   document.getElementById('info-label')!.textContent = ui.info;
+  const navSynth = document.getElementById('nav-synth');
+  const navEditions = document.getElementById('nav-editions');
+  const navModules = document.getElementById('nav-modules');
+  const navHistory = document.getElementById('nav-history');
+  if (navSynth) navSynth.textContent = lang === 'en' ? 'Synthesizer' : 'Sintetizador';
+  if (navEditions) navEditions.textContent = lang === 'en' ? 'Downloads' : 'Descargas';
+  if (navModules) navModules.textContent = lang === 'en' ? 'Modules' : 'Módulos';
+  if (navHistory) navHistory.textContent = lang === 'en' ? 'History' : 'Historia';
+  rebuildWebsiteSections();
   const manualLabel = document.getElementById('manual-label');
   if (manualLabel) manualLabel.textContent = lang === 'en' ? 'Manual' : 'Manual';
   const vstDlLink = document.getElementById('vst-download-link') as HTMLAnchorElement | null;
