@@ -28,6 +28,13 @@ function vstCall(action: string, payload: Record<string, unknown> = {}): void {
   });
 }
 
+// ── Parámetros de URL (?patch=..., ?lang=..., ?modal=manual|info)
+const urlParams = new URLSearchParams(window.location.search);
+const urlLang = urlParams.get('lang');
+if (urlLang === 'en' || urlLang === 'es') {
+  localStorage.setItem(LANG_KEY, urlLang);
+}
+
 // ── Idioma (Español por defecto)
 let lang: Lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'es';
 setControlsLang(lang);
@@ -39,7 +46,11 @@ function patchValues(p: Patch): Values {
   return v;
 }
 
+const urlPatchId = urlParams.get('patch');
+const urlPatch = urlPatchId ? PATCHES.find((p) => p.id === urlPatchId) : undefined;
+
 const saved = (() => {
+  if (urlPatch) return null;
   try {
     return JSON.parse(localStorage.getItem(STORAGE) ?? 'null');
   } catch {
@@ -47,7 +58,7 @@ const saved = (() => {
   }
 })() as { values: Values; cables: Cable[]; patch: string } | null;
 
-let current = saved?.patch ?? PATCHES[0].id;
+let current = urlPatch?.id ?? saved?.patch ?? PATCHES[0].id;
 const basePatch = PATCHES.find((p) => p.id === current) ?? PATCHES[0];
 const values: Values = patchValues(basePatch);
 if (saved) for (const id in saved.values) if (values[id]) Object.assign(values[id], saved.values[id]);
@@ -415,6 +426,8 @@ function applyLanguage(next: Lang): void {
   document.getElementById('credit-by')!.textContent = ui.byLabel;
   document.getElementById('presets-label')!.textContent = ui.presets;
   document.getElementById('info-label')!.textContent = ui.info;
+  const backLabel = document.getElementById('back-site-label');
+  if (backLabel) backLabel.textContent = lang === 'en' ? '← Website' : '← Sitio';
   const navSynth = document.getElementById('nav-synth');
   const navEditions = document.getElementById('nav-editions');
   const navModules = document.getElementById('nav-modules');
@@ -482,6 +495,15 @@ document.querySelectorAll<HTMLButtonElement>('#lang-switch button').forEach((b) 
   b.addEventListener('click', () => applyLanguage(b.dataset.lang as Lang));
 });
 applyLanguage(lang);
+
+const urlModal = urlParams.get('modal');
+if (urlModal === 'manual') {
+  rebuildManualModal();
+  manualModal.showModal();
+} else if (urlModal === 'info') {
+  rebuildInfoModal();
+  infoModal.showModal();
+}
 
 // ── Teclado de 5 octavas
 const kb = createKeyboard(document.getElementById('keyboard')!, {

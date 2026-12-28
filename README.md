@@ -11,7 +11,7 @@
 > Desarrollado por **Lauro Robles** ([@laurorobles](https://www.instagram.com/laurorobles/)) · **Extasis Records** ([@extasisrecords](https://extasisrecords.bandcamp.com)), utilizando **Google Antigravity + Gemini Neon y Carbon**.
 
 <p align="center">
-  <strong>👉 <a href="https://laurorobles.github.io/Omnifon/">Sitio Oficial y Sintetizador en Vivo</a> · ⬇️ <a href="https://github.com/laurorobles/Omnifon/releases/latest">Descargas v2.1.0 (VST3 / AU / Standalone / VCV Rack 2)</a> · 📖 <a href="https://laurorobles.github.io/Omnifon/investigacion.html">Anexo de Investigación Documental</a> 👈</strong>
+  <strong>🌐 <a href="https://laurorobles.github.io/Omnifon/">Sitio Oficial</a> · 🎹 <a href="https://laurorobles.github.io/Omnifon/app.html">Tocar Versión Virtual (Web App)</a> · ⬇️ <a href="https://github.com/laurorobles/Omnifon/releases/latest">Descargas v2.1.0 (VST3 / AU / VCV Rack)</a> · 📖 <a href="https://laurorobles.github.io/Omnifon/investigacion.html">Investigación Documental</a></strong>
 </p>
 
 ---

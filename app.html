@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omnifón Virtual · Sintetizador Modular Interactivo en Navegador</title>
+    <meta
+      name="description"
+      content="Toca y parchea en vivo el Omnifón Virtual: 14 módulos DSP en Web Audio, 25 parches categorizados, cables virtuales y soporte Web MIDI."
+    />
+    <link rel="canonical" href="https://laurorobles.github.io/Omnifon/app.html" />
+    <meta property="og:title" content="Omnifón Virtual · Sintetizador Modular en Vivo" />
+    <meta property="og:image" content="https://laurorobles.github.io/Omnifon/og-preview.png" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='6' y='14' width='88' height='72' rx='6' fill='%233b2a1d'/><rect x='14' y='22' width='72' height='56' fill='%23e7e5dc'/><circle cx='38' cy='50' r='12' fill='%23222'/><circle cx='66' cy='50' r='12' fill='%23222'/></svg>" />
+  </head>
+  <body class="app-body">
+    <div class="site-nav-wrap">
+      <header class="topbar">
+        <a id="back-to-site" class="bar-btn gh-link-btn" href="./" title="Volver al sitio principal del Omnifón">
+          <span id="back-site-label">← Sitio</span>
+        </a>
+
+        <div class="brand">
+          <h1>OMNIFÓN</h1>
+          <p class="brand-meta">
+            <span id="brand-subtitle">Raúl Pavón Sarrelangue · México · c. 1960</span>
+            <span class="meta-sep">·</span>
+            <span class="brand-credit">
+              <span id="credit-by">Recreación virtual por</span>
+              <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a>
+            </span>
+          </p>
+        </div>
+
+        <button id="open-info" class="bar-btn info-btn" type="button">
+          <span class="info-icon" aria-hidden="true">i</span>
+          <span id="info-label">Información</span>
+        </button>
+
+        <button id="open-manual" class="bar-btn manual-btn" type="button">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+            <path d="M6 6h10"></path>
+            <path d="M6 10h10"></path>
+          </svg>
+          <span id="manual-label">Manual</span>
+        </button>
+
+        <a id="vst-download-link" class="bar-btn gh-link-btn vst-dl-btn" href="./#descargas" title="Descargar VST3 / AU / Standalone / VCV Rack 2">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="vst-dl-label">VST / VCV</span>
+        </a>
+
+        <a id="github-link" class="bar-btn gh-link-btn" href="https://github.com/laurorobles/Omnifon" target="_blank" rel="noopener noreferrer" title="Código fuente en GitHub">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <div id="lang-switch" class="switch-group dark" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" class="on">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+
+        <button id="power" class="power" type="button" aria-pressed="false">
+          <span class="lamp big"></span><span id="power-label">Encender</span>
+        </button>
+      </header>
+    </div>
+
+    <section id="instrumento" class="synth-stage">
+      <div id="vst-daw-bar" class="vst-daw-bar" aria-label="DAW Sync">
+        <span class="bar-label">DAW SYNC</span>
+        <button id="daw-sync-btn" class="bar-btn" type="button">Sync</button>
+        <select id="daw-div-select" class="daw-select" aria-label="Subdivisión">
+          <option value="0">1/1</option>
+          <option value="1">1/2</option>
+          <option value="2">1/4</option>
+          <option value="3">1/8</option>
+          <option value="4">1/8T</option>
+          <option value="5" selected>1/16</option>
+          <option value="6">1/16T</option>
+          <option value="7">1/32</option>
+        </select>
+        <button id="daw-transport-btn" class="bar-btn on" type="button">Transport</button>
+        <span id="daw-bpm-badge" class="daw-bpm-badge">120.0 BPM</span>
+      </div>
+
+      <nav class="patch-strip" aria-label="Parches">
+        <div class="patch-bar">
+          <span id="presets-label" class="bar-label">Parches</span>
+          <div class="patch-browser">
+            <button id="patch-prev" class="bar-btn patch-nav-btn" type="button" title="Parche anterior" aria-label="Parche anterior">◀</button>
+            <select id="patch-select" class="patch-select" aria-label="Seleccionar parche"></select>
+            <button id="patch-next" class="bar-btn patch-nav-btn" type="button" title="Parche siguiente" aria-label="Parche siguiente">▶</button>
+            <button id="open-catalog" class="bar-btn" type="button">Catálogo (25)</button>
+          </div>
+          <span id="patch-cat-badge" class="patch-cat-badge"></span>
+          <div class="stage-tools">
+            <button id="toggle-cables" class="bar-btn" type="button">Atenuar cables</button>
+            <button id="clear-cables" class="bar-btn" type="button">Sin cables</button>
+            <button id="toggle-keyboard" class="bar-btn on" type="button">Teclado</button>
+          </div>
+        </div>
+        <p id="patch-desc" class="patch-desc"></p>
+      </nav>
+
+      <div id="instrument" class="instrument">
+        <div class="case">
+          <div id="cabinet" class="cabinet"></div>
+        </div>
+        <div class="keybed-unit">
+          <div id="keybed" class="keybed">
+            <div id="keyboard" class="keyboard"></div>
+          </div>
+        </div>
+      </div>
+
+      <p id="footer-credits" class="credits"></p>
+    </section>
+
+    <dialog id="info-modal" class="info-modal"></dialog>
+    <dialog id="manual-modal" class="info-modal manual-dialog"></dialog>
+    <dialog id="catalog-modal" class="info-modal catalog-dialog"></dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
