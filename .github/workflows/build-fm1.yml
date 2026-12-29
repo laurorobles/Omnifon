@@ -1,0 +1,101 @@
+name: Build M-VAVE FM-1 Hardware Firmware (.fwsc & Web Site)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag to attach the .fwsc firmware package to'
+        required: true
+        default: 'v2.1.0'
+      firmware_version:
+        description: 'Firmware version string (X.Y.Z)'
+        required: true
+        default: '2.1.0'
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+env:
+  FM1_BASE_COMMIT: 7bc43d485ee4bc3e2735f05beab88d5e897e4940
+
+jobs:
+  build-fm1-firmware:
+    name: M-VAVE FM-1 Firmware (JieLi AC791N pi32v2 + WASM Site)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout Omnifon repository
+        uses: actions/checkout@v4
+        with:
+          path: omnifon
+
+      - name: Checkout tidelands/fm1-base (with felucca-bsp)
+        uses: actions/checkout@v4
+        with:
+          repository: tidelands/fm1-base
+          ref: ${{ env.FM1_BASE_COMMIT }}
+          submodules: recursive
+          path: fm1-base
+
+      - name: Set up uv & hash-checked Python environment
+        uses: astral-sh/setup-uv@v5
+
+      - name: Sync fm1-base Python dependencies
+        working-directory: fm1-base
+        run: uv sync --frozen --group extras
+
+      - name: Cache JieLi pi32v2 toolchain & Zig WASM cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            fm1-base/.toolchain/downloads
+            fm1-base/.toolchain/zig-cache
+          key: fm1-tools-${{ runner.os }}-${{ hashFiles('fm1-base/tools/toolchain.lock') }}
+
+      - name: Setup JieLi pi32v2 toolchain, AC79 SDK, Zig & fm1-reader
+        working-directory: fm1-base
+        run: tools/setup_toolchain.sh --only jieli,ac79-sdk,zig,fm1-reader
+
+      - name: Build Host Simulator & Run Automated 11-Screen Verification
+        working-directory: fm1-base
+        run: |
+          .venv/bin/python tools/build.py "$GITHUB_WORKSPACE/omnifon/fm1/app" --host
+          mkdir -p "$GITHUB_WORKSPACE/omnifon/fm1/out"
+          (cd "$GITHUB_WORKSPACE/omnifon/fm1/out" && "$GITHUB_WORKSPACE/omnifon/fm1/app/build/host/omnifon_host" "$GITHUB_WORKSPACE/omnifon/fm1/tests/demo_tour.txt")
+
+      - name: Build Hardware Release Firmware (.fwsc) & Browser Emulator (--web)
+        working-directory: fm1-base
+        run: |
+          RAW_VER="${{ github.event.inputs.firmware_version || github.ref_name }}"
+          VER="${RAW_VER#v}"
+          .venv/bin/python tools/build.py "$GITHUB_WORKSPACE/omnifon/fm1/app" --release "$VER"
+          .venv/bin/python tools/build.py "$GITHUB_WORKSPACE/omnifon/fm1/app" --web
+          .venv/bin/python tools/make_site.py "$GITHUB_WORKSPACE/omnifon/fm1/app" \
+            "$GITHUB_WORKSPACE/omnifon/fm1/app/build/omnifon-${VER}.fwsc" \
+            "$VER" \
+            "$GITHUB_WORKSPACE/fm1-site"
+          mkdir -p "$GITHUB_WORKSPACE/out-fm1"
+          cp "$GITHUB_WORKSPACE/omnifon/fm1/app/build/omnifon-${VER}.fwsc" "$GITHUB_WORKSPACE/out-fm1/Omnifon-FM1-v${VER}.fwsc"
+          cp "$GITHUB_WORKSPACE/omnifon/fm1/app/build/omnifon-${VER}.fwsc" "$GITHUB_WORKSPACE/out-fm1/omnifon-${VER}.fwsc"
+          cp "$GITHUB_WORKSPACE/omnifon/fm1/firmware.json" "$GITHUB_WORKSPACE/out-fm1/firmware.json"
+          ls -lh "$GITHUB_WORKSPACE/out-fm1/"
+
+      - name: Upload FM-1 Firmware & Complete Web Site Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Omnifon-FM1-Firmware-and-Site
+          path: |
+            out-fm1/*
+            fm1-site/**
+
+      - name: Attach FM-1 Firmware (.fwsc) to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag || github.ref_name }}"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" out-fm1/Omnifon-FM1-v*.fwsc --repo "${{ github.repository }}" --clobber
+          fi

@@ -1,0 +1,70 @@
+# Automated Host Simulation & Visual Verification Script for Omnifón FM-1
+master 3400
+wav omnifon_fig38.wav
+wait 2800
+
+# 1. Main CRT Waveform Screen (Default Patch #1: Fig. IV.38)
+shot 01_crt_fig38.png
+expect patch 0
+expect cables 17
+
+# 2. Tap HOME again -> Icofón 1976 Lissajous X-Y Mode!
+tap HOME
+wait 1400
+shot 02_icofon_xy.png
+
+# 3. SEL -> Oscilador 1 & 2
+tap SEL
+wait 1300
+shot 03_oscilador.png
+
+# 4. ENV -> Integrador Envolv.
+tap ENV
+wait 1300
+shot 04_integrador.png
+
+# 5. LFO -> Filtro-V & Ruidor
+tap LFO
+wait 1300
+shot 05_filtrov.png
+
+# 6. ARP -> Filtro-O (10-Band Octave Bank)
+tap ARP
+wait 1300
+shot 06_filtroo_10b.png
+
+# 7. FX -> Mod. Anular & Reverberal
+tap FX
+wait 1300
+shot 07_anular_reverb.png
+
+# 8. SEQ -> Secuenciador 3x10 Polimétrico
+tap SEQ
+wait 1300
+shot 08_secuenciador_3x10.png
+
+# 9. EDIT -> Matriz de Alambrado (Pin Matrix)
+tap EDIT
+wait 1300
+shot 09_pin_matrix.png
+
+# 10. GLO -> Reloj & Sistema
+tap GLO
+wait 1300
+shot 10_reloj_sistema.png
+
+# 11. Switch to Patch #2 (02 Teclado) and hold C4 on keys for live CRT capture!
+spin PRESET 1
+tap HOME
+tap HOME
+wait 1300
+tapkey 7 110
+wait 280
+tapkey 11 115
+wait 280
+key 14 down 120
+wait 180
+shot 11_teclado_crt.png
+key 14 up
+wait 120
+wavstop

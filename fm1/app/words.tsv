@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Screen reader dictionary for Omnifon FM-1
+# url: https://laurorobles.github.io/Omnifon/fm1/words/
+OMNIFON	Omnifon
+CRT	oscilloscope
+OSC	oscillator
+ENV	envelope integrator
+F-V	voltage filter
+F-O	ten band octave filter
+MOD	ring modulator and reverb
+SEQ	three by ten sequencer
+MAT	pin matrix

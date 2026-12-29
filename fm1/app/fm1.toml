@@ -1,0 +1,24 @@
+# Omnifón FM-1 Edition — Build & Package Manifest (fm1-base)
+name = "OMNIFON"
+title = "Omnifon"
+id_prefix = "FM-1_81"
+usb_manufacturer = "Extasis Records"
+usb_product = "Omnifon FM-1"
+ble = false
+usb_audio_in = true
+usb_audio_out = false
+words = "words.tsv"
+include = ["dsp"]
+o2 = ["dsp/omnifon_dsp.c"]
+
+tagline = "First Mexican analog synthesizer (Raul Pavon, 1960-1981) for the M-VAVE FM-1"
+repo = "https://github.com/laurorobles/Omnifon"
+licence = "MIT"
+credits = "Original synthesizer by Raul Pavon Sarrelangue (CENIDIM, 1981). DSP & UI by Lauro Robles (Extasis Records). Built on fm1-base and felucca-bsp."
+
+author = "Lauro Robles"
+description = "Historically informed 14-module modular DSP reconstruction of Raul Pavon Sarrelangue's pioneering Mexican analog synthesizer (c. 1960-1981). Includes dual PolyBLEP VCOs (5 Hz-20 kHz), ZDF Filtro-V, 10-band Filtro-O octave filter bank, 3x10 polymetric step sequencer, ring modulator, Aleator, Reverberal, interactive Pin Matrix patching, CRT/Icofon Lissajous scope, and all 25 factory patches."
+tags = ["synth", "sequencer", "experimental", "generative"]
+install = "https://laurorobles.github.io/Omnifon/fm1/install/"
+site = "https://laurorobles.github.io/Omnifon/"
+screenshot = "docs/img/omnifon-fm1-screen.png"
