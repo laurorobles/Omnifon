@@ -149,8 +149,8 @@ export const UI_STRINGS: Record<Lang, UiStrings> = {
       'Arrastra desde un conector para tender un cable · arrastra desde una entrada ocupada para desconectar · ' +
       'perillas: arrastre vertical (Shift = fino, doble clic = inicial).<br />' +
       'Reconstrucción históricamente informada del Omnifón (c. 1960–64 / 1981). No es una emulación de circuito: no existen esquemáticos publicados.<br />' +
-      '<a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer" class="footer-link">@extasisrecords</a> · ' +
-      'Desarrollado con <strong>Antigravity + Gemini Neon y Carbon</strong>',
+      'Recreación virtual por <a href="https://laurorobles.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">Lauro Robles (@laurorobles)</a> · ' +
+      '<a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer" class="footer-link">@extasisrecords</a>',
     close: 'Cerrar',
     loadFigPreset: 'Cargar preset Fig. IV.38',
     audioError: 'No se pudo iniciar el audio: ',
@@ -172,8 +172,8 @@ export const UI_STRINGS: Record<Lang, UiStrings> = {
       'Drag from any jack to patch a cable · drag from an occupied input to unplug · ' +
       'knobs: vertical drag (Shift = fine, double-click = reset).<br />' +
       'Historically informed reconstruction of the Omnifón (c. 1960–64 / 1981). Not a circuit-level clone: no schematics have been published.<br />' +
-      '<a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer" class="footer-link">@extasisrecords</a> · ' +
-      'Built with <strong>Antigravity + Gemini Neon &amp; Carbon</strong>',
+      'Virtual recreation by <a href="https://laurorobles.github.io/" target="_blank" rel="noopener noreferrer" class="footer-link">Lauro Robles (@laurorobles)</a> · ' +
+      '<a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer" class="footer-link">@extasisrecords</a>',
     close: 'Close',
     loadFigPreset: 'Load Fig. IV.38 preset',
     audioError: 'Could not start audio: ',
@@ -236,7 +236,7 @@ export function renderInfoModal(lang: Lang, imgSrc: string): string {
         </div>
 
         <div class="modal-footer">
-          <span>Virtual instrument created by <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a> · Built with Antigravity + Gemini Neon &amp; Carbon</span>
+          <span>Virtual instrument created by <a href="https://laurorobles.github.io/" target="_blank" rel="noopener noreferrer">Lauro Robles (@laurorobles)</a> · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">Extasis Records</a></span>
           <span>Sources: R. Pavón (CENIDIM, 1981) · R. Dal Farra (UQAM, 2006) · M. Rocha Iturbide · M. Matus Lerner (NIME, 2019)</span>
         </div>
       </div>
@@ -297,7 +297,7 @@ export function renderInfoModal(lang: Lang, imgSrc: string): string {
       </div>
 
       <div class="modal-footer">
-        <span>Recreación virtual desarrollada por <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a> · Desarrollado con Antigravity + Gemini Neon y Carbon</span>
+        <span>Recreación virtual desarrollada por <a href="https://laurorobles.github.io/" target="_blank" rel="noopener noreferrer">Lauro Robles (@laurorobles)</a> · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">Extasis Records</a></span>
         <span>Fuentes: R. Pavón (CENIDIM, 1981) · R. Dal Farra (UQAM, 2006) · M. Rocha Iturbide · M. Matus Lerner (NIME, 2019)</span>
       </div>
     </div>
@@ -482,7 +482,7 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
         </section>
 
         <div class="modal-footer">
-          <span>Omnifón Virtual created by <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a> · Built with Antigravity + Gemini Neon &amp; Carbon</span>
+          <span>Omnifón Virtual created by <a href="https://laurorobles.github.io/" target="_blank" rel="noopener noreferrer">Lauro Robles (@laurorobles)</a> · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">Extasis Records</a></span>
           <span>Source Code: <a href="https://github.com/laurorobles/Omnifon" target="_blank" rel="noopener noreferrer">github.com/laurorobles/Omnifon</a></span>
         </div>
       </div>
@@ -665,7 +665,7 @@ export function renderManualModal(lang: Lang, hardwareImgSrc: string): string {
       </section>
 
       <div class="modal-footer">
-        <span>Omnifón Virtual desarrollado por <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a> · Desarrollado con Antigravity + Gemini Neon y Carbon</span>
+        <span>Omnifón Virtual desarrollado por <a href="https://laurorobles.github.io/" target="_blank" rel="noopener noreferrer">Lauro Robles (@laurorobles)</a> · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">Extasis Records</a></span>
         <span>Código fuente y documentación: <a href="https://github.com/laurorobles/Omnifon" target="_blank" rel="noopener noreferrer">github.com/laurorobles/Omnifon</a></span>
       </div>
     </div>
@@ -969,7 +969,7 @@ export function renderProjectShowcase(lang: Lang, baseUrl: string): string {
               <span class="tl-year">2026</span>
               <div>
                 <h4>Open-Source Multi-Platform Reconstruction (v2.1)</h4>
-                <p>Rebuilt in Web Audio, Native C++20 VST3/AU/Standalone, and 12 Eurorack modules for VCV Rack 2 &amp; Cardinal by <strong>@laurorobles</strong> (Extasis Records) using <strong>Antigravity + Gemini Neon &amp; Carbon</strong>.</p>
+                <p>Rebuilt in Web Audio, Native C++20 VST3/AU/Standalone, and 12 Eurorack modules for VCV Rack 2 &amp; Cardinal by <strong>Lauro Robles (@laurorobles)</strong> · <strong>Extasis Records</strong>.</p>
               </div>
             </div>
           </div>
@@ -1000,7 +1000,6 @@ export function renderProjectShowcase(lang: Lang, baseUrl: string): string {
             <ul class="credits-list">
               <li><strong>Original Instrument &amp; 1981 Documentation:</strong> Ing. Raúl Pavón Sarrelangue (1927–2008), <em>La electrónica en la música… y en el arte</em> (SEP / INBA-CENIDIM, Mexico City, 1981).</li>
               <li><strong>Research, DSP Architecture &amp; Virtual Interfaces:</strong> Lauro Robles (<a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a>) · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">Extasis Records (@extasisrecords)</a>.</li>
-              <li><strong>AI-Assisted Software Engineering:</strong> Built with <strong>Google Antigravity + Gemini Neon &amp; Carbon</strong>.</li>
               <li><strong>Methodological Note &amp; License:</strong> Historically informed DSP reconstruction (no circuit schematics exist in public archives). Released under the <a href="https://github.com/laurorobles/Omnifon/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>.</li>
             </ul>
           </div>
@@ -1221,7 +1220,7 @@ export function renderProjectShowcase(lang: Lang, baseUrl: string): string {
             <span class="tl-year">2026</span>
             <div>
               <h4>Ecosistema Abierto Multiplataforma (v2.1)</h4>
-              <p>Reconstrucción integral en Web Audio, Plugin Nativo C++20 VST3/AU/Standalone y 12 módulos Eurorack para VCV Rack 2 y Cardinal por <strong>@laurorobles</strong> (Extasis Records) con <strong>Antigravity + Gemini Neon y Carbon</strong>.</p>
+              <p>Reconstrucción integral en Web Audio, Plugin Nativo C++20 VST3/AU/Standalone y 12 módulos Eurorack para VCV Rack 2 y Cardinal por <strong>Lauro Robles (@laurorobles)</strong> · <strong>Extasis Records</strong>.</p>
             </div>
           </div>
         </div>
@@ -1252,7 +1251,6 @@ export function renderProjectShowcase(lang: Lang, baseUrl: string): string {
           <ul class="credits-list">
             <li><strong>Diseño original e investigación pionera (1960–1981):</strong> Ing. Raúl Pavón Sarrelangue (1927–2008), <em>La electrónica en la música… y en el arte</em> (SEP / INBA-CENIDIM, Ciudad de México, 1981).</li>
             <li><strong>Investigación, arquitectura DSP e interfaces virtuales:</strong> Lauro Robles (<a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a>) · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">Extasis Records (@extasisrecords)</a>.</li>
-            <li><strong>Ingeniería de software asistida por IA:</strong> Desarrollado utilizando <strong>Google Antigravity + Gemini Neon y Carbon</strong>.</li>
             <li><strong>Nota metodológica y licencia:</strong> Reconstrucción históricamente informada en DSP (no existen esquemáticos electrónicos publicados). Código abierto bajo <a href="https://github.com/laurorobles/Omnifon/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a>.</li>
           </ul>
         </div>

@@ -785,7 +785,7 @@ void OmnifonAudioProcessorEditor::showInfoMenu() {
                 juce::MessageBoxIconType::InfoIcon,
                 "Omnifon VST v2.1 · Extasis Records",
                 "Recreacion modular del primer sintetizador analogico mexicano disenado por Raul Pavon Sarrelangue (c. 1960-64 / CENIDIM 1981).\n\n"
-                "Desarrollado por @laurorobles · Extasis Records, utilizando Antigravity + Gemini Neon y Carbon.\n"
+                "Desarrollado por Lauro Robles (@laurorobles) · Extasis Records.\n"
                 "Motor DSP nativo C++20 con 14 modulos, 25 parches categorizados, DAW Sync y soporte MIDI completo (Notas, Pitch Bend y CC).");
         }
     });
@@ -881,13 +881,10 @@ void OmnifonAudioProcessorEditor::paint(juce::Graphics& g) {
     // Elegant creator & label credit centered on the bottom walnut console strip
     g.setColour(juce::Colour(0xffcbbda4).withAlpha(0.85f));
     g.setFont(juce::FontOptions(11.0f, juce::Font::bold));
-    g.drawText(juce::String::fromUTF8("E X T A S I S   R E C O R D S"), 260, 643, 550, 18, juce::Justification::centred);
+    g.drawText(juce::String::fromUTF8("E X T A S I S   R E C O R D S"), 260, 648, 550, 18, juce::Justification::centred);
     g.setColour(juce::Colour(0xffa99b82).withAlpha(0.78f));
     g.setFont(juce::FontOptions(10.0f));
-    g.drawText(juce::String::fromUTF8("Recreación virtual por @laurorobles  ·  México"), 260, 661, 550, 15, juce::Justification::centred);
-    g.setColour(juce::Colour(0xff968870).withAlpha(0.68f));
-    g.setFont(juce::FontOptions(9.0f));
-    g.drawText(juce::String::fromUTF8("Desarrollado con Antigravity + Gemini Neon y Carbon"), 260, 677, 550, 14, juce::Justification::centred);
+    g.drawText(juce::String::fromUTF8("Recreación virtual por @laurorobles  ·  México"), 260, 667, 550, 15, juce::Justification::centred);
 
     // Helper: Phillips-head corner screw
     auto drawScrew = [&](float sx, float sy) {

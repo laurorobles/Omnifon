@@ -14,7 +14,8 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
   - Nuevas capturas en alta resolución de la versión Web actual y del Plugin Nativo v2.1 (`docs/images/omnifon-screenshot.png`, `docs/images/omnifon-vst-screenshot.png` y `public/og-preview.png`).
   - Anexo de investigación documental completa integrado en el sitio ([`public/investigacion.html`](./public/investigacion.html) y [`docs/INVESTIGACION_COMPLETA.md`](./docs/INVESTIGACION_COMPLETA.md)).
   - Manual interactivo bilingüe (`ES / EN`), `README.md`, `docs/MANUAL.md`, `docs/ROADMAP_VST.md` y `CITATION.cff` actualizados a `v2.1.0`.
-  - Créditos de ingeniería asistida por IA actualizados en sitio web, documentación y plugin nativo (**Antigravity + Gemini Neon y Carbon**).
+  - Sitio web oficial bilingüe (`ES / EN`) con presentación interactiva, galería histórica de Raúl Pavón Sarrelangue y el Omnifón, dossier completo de consulta de la investigación, semblanza de Lauro Robles y acceso directo a las versiones Web, VST3/AU/Standalone, VCV Rack 2 y Cardinal.
+  - Nota de ingeniería asistida por IA documentada en el repositorio técnico (**Antigravity + Gemini Neon y Carbon**), manteniendo las interfaces gráficas de todas las versiones del instrumento limpias con créditos patrimoniales y autorales.
   - Nueva hoja de ruta técnica para **VCV Rack 2** y **Cardinal** ([`docs/ROADMAP_VCV_CARDINAL.md`](./docs/ROADMAP_VCV_CARDINAL.md)).
 
 ## [2.0.0] — 2026-11-26

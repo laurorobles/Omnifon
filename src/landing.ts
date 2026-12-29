@@ -1,16 +1,30 @@
 import './landing.css';
 import type { Lang } from './i18n';
+import {
+  getArchivePhotos,
+  getAuthorBio,
+  getResearchConsultationTabs,
+  getResearchSummary,
+} from './researchData';
 
 const LANG_KEY = 'omnifon:lang';
 const REL = 'https://github.com/laurorobles/Omnifon/releases/download/v2.1.0';
 const BASE = import.meta.env.BASE_URL;
 
-let lang: Lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'es';
+const urlLang = new URLSearchParams(window.location.search).get('lang');
+let lang: Lang =
+  urlLang === 'en' || urlLang === 'es'
+    ? urlLang
+    : localStorage.getItem(LANG_KEY) === 'en'
+      ? 'en'
+      : 'es';
 let activeEdition = 0;
+let activeResearchTab = 0;
 let playingId: string | null = null;
 
 interface EditionItem {
   tab: string;
+  shortName: string;
   badge: string;
   title: string;
   desc: string;
@@ -41,6 +55,7 @@ function getEditions(l: Lang): EditionItem[] {
     return [
       {
         tab: 'Plugin DAW (VST3 / AU)',
+        shortName: 'VST3 · AU · Standalone',
         badge: 'C++20 · JUCE 8 · ZERO WEBVIEW',
         title: 'Native Studio Plugin & Standalone',
         desc: 'Photorealistic walnut and brushed-aluminum interface engineered in pure C++20 for instant loading and ultra-low CPU in Ableton Live, Logic Pro, Reaper, Bitwig, and FL Studio.',
@@ -58,6 +73,7 @@ function getEditions(l: Lang): EditionItem[] {
       },
       {
         tab: 'Virtual Synth (Web App)',
+        shortName: 'Omnifón Virtual (Web)',
         badge: 'WEB AUDIO WORKLETS · WEB MIDI',
         title: 'Omnifón Virtual in Your Browser',
         desc: 'Play and patch the complete 14-module synthesizer immediately with zero installation. Every module runs at native audio rate inside its own dedicated AudioWorkletProcessor.',
@@ -70,11 +86,12 @@ function getEditions(l: Lang): EditionItem[] {
         ],
         primaryText: '▶ Launch Virtual Synth',
         primaryHref: './app.html?lang=en',
-        secondaryText: '🎛 Audition Fig. IV.38',
+        secondaryText: '🎛 Open Fig. IV.38',
         secondaryHref: './app.html?patch=fig-iv-38&lang=en',
       },
       {
         tab: 'VCV Rack 2 (12 Modules)',
+        shortName: 'VCV Rack 2 · 12 Modules',
         badge: 'EURORACK · 16-VOICE POLYPHONIC',
         title: 'Complete 12-Module Eurorack Collection',
         desc: 'Unlocks Raúl Pavón’s 11 individual 1981 modules for cross-patching with the entire Eurorack ecosystem—plus the all-in-one semi-modular Omnifón 60 prototype voice.',
@@ -92,6 +109,7 @@ function getEditions(l: Lang): EditionItem[] {
       },
       {
         tab: 'DISTRHO Cardinal',
+        shortName: 'Cardinal Dark Studio',
         badge: 'FOSS MIT · DARK STUDIO PANELS',
         title: 'Cardinal Dark Anodized Edition',
         desc: 'Built with 100% pure-vector NanoVG <path> panels (supporting both Light Brushed Aluminum and Dark Studio themes), strict C++11 portability, and zero external dependencies.',
@@ -113,6 +131,7 @@ function getEditions(l: Lang): EditionItem[] {
   return [
     {
       tab: 'Plugin DAW (VST3 / AU)',
+      shortName: 'VST3 · AU · Standalone',
       badge: 'C++20 · JUCE 8 · 0% WEBVIEW',
       title: 'Plugin Nativo de Estudio y Standalone',
       desc: 'Interfaz fotorrealista en nogal y aluminio cepillado programada en C++20 puro para carga instantánea y mínimo consumo de CPU en Ableton Live, Logic Pro, Reaper, Bitwig y FL Studio.',
@@ -130,6 +149,7 @@ function getEditions(l: Lang): EditionItem[] {
     },
     {
       tab: 'Versión Virtual (Web App)',
+      shortName: 'Omnifón Virtual (Web)',
       badge: 'WEB AUDIO WORKLETS · WEB MIDI',
       title: 'Omnifón Virtual Directo en el Navegador',
       desc: 'Toca y cablea los 14 módulos al instante sin instalar nada. Cada módulo procesa audio muestra a muestra dentro de su propio hilo AudioWorkletProcessor.',
@@ -147,6 +167,7 @@ function getEditions(l: Lang): EditionItem[] {
     },
     {
       tab: 'VCV Rack 2 (12 Módulos)',
+      shortName: 'VCV Rack 2 · 12 Módulos',
       badge: 'EURORACK · POLIFONÍA 16 VOCES',
       title: 'Colección Modular Eurorack de 12 Módulos',
       desc: 'Libera los 11 módulos individuales de 1981 para cruzarlos con todo tu ecosistema Eurorack, más el módulo compacto todo-en-uno Omnifón 60 (voz del prototipo de 1960–64).',
@@ -164,6 +185,7 @@ function getEditions(l: Lang): EditionItem[] {
     },
     {
       tab: 'DISTRHO Cardinal',
+      shortName: 'Cardinal Estudio Oscuro',
       badge: 'FOSS MIT · PANELES OSCUROS',
       title: 'Edición Estudio Oscuro para Cardinal',
       desc: 'Diseñado con paneles vectoriales puros en curvas <path> para NanoVG (con soporte nativo de paneles claros y oscuros), C++11 estricto y cero dependencias externas.',
@@ -395,7 +417,6 @@ function playDemo(item: AudioDemoItem): void {
       nodes.push(o, bp, g);
     });
   } else {
-    // Caos FM
     const now = ctx.currentTime;
     const mod = ctx.createOscillator();
     const modGain = ctx.createGain();
@@ -478,6 +499,14 @@ function openZoom(src: string, title: string): void {
   dlg.showModal();
 }
 
+function bindZoomTargets(scope: ParentNode): void {
+  scope.querySelectorAll<HTMLElement>('[data-zoom]').forEach((el) => {
+    el.addEventListener('click', () => {
+      openZoom(el.dataset.zoom!, el.dataset.zoomTitle || '');
+    });
+  });
+}
+
 function renderEditionViewer(): void {
   const container = document.getElementById('edition-viewer-mount');
   if (!container) return;
@@ -487,7 +516,7 @@ function renderEditionViewer(): void {
     <div class="edition-viewer">
       <div class="edition-screen" data-zoom="${ed.img}" data-zoom-title="${ed.title}">
         <img src="${ed.img}" alt="${ed.title}" />
-        <span class="edition-zoom-pill">🔍 ${lang === 'en' ? 'Click to zoom' : 'Clic para ampliar'}</span>
+        <span class="edition-zoom-pill">🔍 ${lang === 'en' ? 'Click to enlarge' : 'Clic para ampliar'}</span>
       </div>
       <div class="edition-info">
         <span class="edition-badge">${ed.badge}</span>
@@ -503,10 +532,27 @@ function renderEditionViewer(): void {
       </div>
     </div>
   `;
-  container.querySelector<HTMLElement>('[data-zoom]')?.addEventListener('click', (e) => {
-    const el = e.currentTarget as HTMLElement;
-    openZoom(el.dataset.zoom!, el.dataset.zoomTitle!);
-  });
+  bindZoomTargets(container);
+}
+
+function renderResearchChapter(): void {
+  const mount = document.getElementById('research-chapter-mount');
+  if (!mount) return;
+  const tabs = getResearchConsultationTabs(lang, BASE);
+  const cur = tabs[activeResearchTab] ?? tabs[0];
+  mount.innerHTML = `
+    <article class="res-chapter-card">
+      <header class="res-chapter-head">
+        <span class="res-chapter-kicker">${cur.kicker}</span>
+        <h3>${cur.title}</h3>
+        <p class="res-chapter-lead">${cur.lead}</p>
+      </header>
+      <div class="res-chapter-body">
+        ${cur.html}
+      </div>
+    </article>
+  `;
+  bindZoomTargets(mount);
 }
 
 function renderLanding(): void {
@@ -515,10 +561,13 @@ function renderLanding(): void {
   const isEn = lang === 'en';
   const editions = getEditions(lang);
   const demos = getDemos(lang);
+  const archivePhotos = getArchivePhotos(lang, BASE);
+  const resSummary = getResearchSummary(lang);
+  const resTabs = getResearchConsultationTabs(lang, BASE);
+  const author = getAuthorBio(lang, BASE);
   const vstHeroImg = `${BASE}screenshots/omnifon-vst-screenshot.png`;
-  const hwImg = `${BASE}omnifon-hardware.jpg`;
-  const figImg = `${BASE}fig-iv-38.jpg`;
   const appUrl = `./app.html?lang=${lang}`;
+  const annexUrl = `./investigacion.html?lang=${lang}`;
 
   const bands = [
     ['25', 72], ['50', 48], ['100', 78], ['200', 44], ['400', 84],
@@ -535,11 +584,12 @@ function renderLanding(): void {
         </a>
 
         <div class="lp-links">
-          <a href="#ediciones">${isEn ? 'Editions' : 'Ediciones'}</a>
+          <a href="#ediciones">${isEn ? 'Screenshots' : 'Ediciones'}</a>
           <a href="#sonido">${isEn ? 'Sound' : 'Sonido'}</a>
-          <a href="#caracteristicas">${isEn ? 'Features' : 'Características'}</a>
-          <a href="#historia">${isEn ? 'History' : 'Historia'}</a>
+          <a href="#archivo">${isEn ? 'Archive' : 'Archivo'}</a>
+          <a href="#investigacion">${isEn ? 'Research' : 'Investigación'}</a>
           <a href="#descargas">${isEn ? 'Downloads' : 'Descargas'}</a>
+          <a href="#creditos">${isEn ? 'About & Contact' : 'Créditos y Contacto'}</a>
         </div>
 
         <div class="lp-actions">
@@ -548,17 +598,17 @@ function renderLanding(): void {
             <button type="button" data-set-lang="en" class="${isEn ? 'active' : ''}">EN</button>
           </div>
           <a href="${appUrl}" class="btn btn-sm btn-glass">▶ ${isEn ? 'Virtual Synth' : 'Versión Virtual'}</a>
-          <a href="#descargas" class="btn btn-sm btn-amber">⬇ ${isEn ? 'Free Download' : 'Descargar Plugin'}</a>
+          <a href="#descargas" class="btn btn-sm btn-amber">⬇ ${isEn ? 'Download' : 'Descargar'}</a>
         </div>
       </nav>
     </header>
 
-    <!-- HERO: BRIEF INTRO + IMMEDIATE LINKS TO VIRTUAL, VST/AU, VCV & CARDINAL -->
+    <!-- 1. HERO PRESENTATION + DIRECT LINKS TO VIRTUAL & NATIVE VERSIONS -->
     <section id="inicio" class="lp-hero">
       <div class="lp-container">
         <div class="hero-eyebrow">
           <span class="pulse-dot green"></span>
-          <span>${isEn ? 'Raúl Pavón Sarrelangue (c. 1960–1981) · Free & Open Source MIT' : 'Raúl Pavón Sarrelangue (c. 1960–1981) · Gratis y Código Abierto MIT'}</span>
+          <span>${isEn ? 'Raúl Pavón Sarrelangue (c. 1960–1981) · Free & Open Source Heritage Instrument' : 'Raúl Pavón Sarrelangue (c. 1960–1981) · Patrimonio Sonoro Libre y Código Abierto'}</span>
         </div>
 
         <h1 class="hero-h1">
@@ -569,8 +619,8 @@ function renderLanding(): void {
 
         <p class="hero-intro">
           ${isEn
-            ? 'Conceived between 1960 and 1981 by Mexican electrical pioneer and composer <strong>Raúl Pavón Sarrelangue</strong>, <strong>Omnifón</strong> brings all 14 original voltage-controlled modules—including its unique 10-band octave filter bank and 3×10 step matrix—to your browser, DAW, and Eurorack setup.'
-            : 'Concebido entre 1960 y 1981 por el ingeniero y compositor <strong>Raúl Pavón Sarrelangue</strong>, <strong>Omnifón</strong> lleva sus 14 módulos originales controlados por voltaje —incluyendo su singular banco espectral de 10 octavas y su matriz de 3×10 pasos— directo a tu navegador, tu DAW y tu rack modular.'}
+            ? 'Conceived between 1960 and 1981 by Mexican electrical engineer and composer <strong>Raúl Pavón Sarrelangue</strong>, <strong>Omnifón</strong> brings all 14 documented voltage-controlled modules—including its signature 10-band octave filter bank and 3×10 step sequencer—to your browser, DAW, and Eurorack setup.'
+            : 'Concebido entre 1960 y 1981 por el ingeniero electricista y compositor <strong>Raúl Pavón Sarrelangue</strong>, <strong>Omnifón</strong> lleva sus 14 módulos originales controlados por voltaje —incluyendo su singular banco espectral de 10 octavas y su secuenciador de 3×10 pasos— directo a tu navegador, tu DAW y tu rack modular.'}
         </p>
 
         <div class="hero-cta-row">
@@ -589,23 +639,24 @@ function renderLanding(): void {
         </div>
 
         <div class="hero-quick-formats" aria-label="Direct platform links">
-          <span>${isEn ? 'Direct access:' : 'Acceso directo:'}</span>
-          <a href="${appUrl}">🌐 ${isEn ? 'Web App (No Install)' : 'Versión Virtual Web'}</a>
+          <span>${isEn ? 'Immediate access:' : 'Acceso directo:'}</span>
+          <a href="${appUrl}">🌐 ${isEn ? 'Virtual Web App' : 'Omnifón Virtual Web'}</a>
           <a href="${REL}/Omnifon-v2.1.0-macOS-Universal-VST3-AU-Standalone.zip">🍎 macOS VST3 · AU · App</a>
           <a href="${REL}/Omnifon-v2.1.0-Windows-x64-VST3-Standalone.zip">🪟 Windows VST3 · Exe</a>
           <a href="${REL}/Omnifon-v2.1.0-Linux-x64-VST3-Standalone.zip">🐧 Linux VST3 · App</a>
           <a href="#descargas">🎛 VCV Rack 2 &amp; Cardinal</a>
-          <a href="./investigacion.html">📖 ${isEn ? 'Research Annex' : 'Investigación'}</a>
+          <a href="#investigacion">📚 ${isEn ? 'Research & History' : 'Investigación Completa'}</a>
         </div>
 
         <div class="hero-product-stage">
           <img
             src="${vstHeroImg}"
             alt="Omnifón Native Audio Plugin (VST3 / AU / Standalone)"
-            data-hero-zoom="${vstHeroImg}"
+            data-zoom="${vstHeroImg}"
+            data-zoom-title="${isEn ? 'Omnifón v2.1 · Native C++20 / JUCE 8 Studio Plugin (VST3 / AU / Standalone)' : 'Omnifón v2.1 · Plugin Nativo de Estudio en C++20 / JUCE 8 (VST3 / AU / Standalone)'}"
           />
           <div class="hero-stage-bar">
-            <span>${isEn ? 'Omnifón v2.1 · Photorealistic Native C++20 / JUCE 8 Interface' : 'Omnifón v2.1 · Interfaz Fotorrealista Nativa en C++20 / JUCE 8'}</span>
+            <span>${isEn ? 'Omnifón v2.1 · Photorealistic Native C++20 / JUCE 8 Interface (Default Patch #1: Fig. IV.38)' : 'Omnifón v2.1 · Interfaz Fotorrealista Nativa en C++20 / JUCE 8 (Parche #1: Fig. IV.38)'}</span>
             <div class="format-chips">
               <span class="format-chip">VST3</span>
               <span class="format-chip">AU</span>
@@ -619,16 +670,16 @@ function renderLanding(): void {
       </div>
     </section>
 
-    <!-- SECTION 1: INTERACTIVE 4-EDITION VIEWER -->
+    <!-- 2. SCREENSHOTS & INTERACTIVE 4-EDITION SHOWCASE -->
     <section id="ediciones" class="lp-section">
       <div class="lp-container">
         <div class="sec-header">
-          <p class="sec-kicker">${isEn ? 'One DSP Core · Four Environments' : 'Un Mismo Motor DSP · Cuatro Entornos'}</p>
-          <h2 class="sec-title">${isEn ? 'Designed for Every Workflow' : 'Diseñado para Cada Flujo de Trabajo'}</h2>
+          <p class="sec-kicker">${isEn ? 'Screenshots & Editions · Unified DSP Core' : 'Capturas y Ediciones · Motor DSP Unificado'}</p>
+          <h2 class="sec-title">${isEn ? 'Four Editions. Every Studio Environment.' : 'Cuatro Ediciones. Todos los Entornos de Estudio.'}</h2>
           <p class="sec-desc">
             ${isEn
-              ? 'Switch between the native DAW plugin, the instant browser instrument, and the 12-module Eurorack suites for VCV Rack 2 and Cardinal.'
-              : 'Explora el plugin nativo para DAW, el instrumento virtual instantáneo en navegador y la colección de 12 módulos Eurorack para VCV Rack 2 y Cardinal.'}
+              ? 'Explore official screenshots and specifications across the native DAW plugin, the zero-install Web Audio instrument, and the 12-module Eurorack suites for VCV Rack 2 and Cardinal.'
+              : 'Explora las capturas oficiales y especificaciones del plugin nativo para DAW, la versión virtual en navegador y la colección de 12 módulos Eurorack para VCV Rack 2 y Cardinal.'}
           </p>
         </div>
 
@@ -644,19 +695,35 @@ function renderLanding(): void {
         </div>
 
         <div id="edition-viewer-mount"></div>
+
+        <!-- 4-Screenshot Filmstrip Overview -->
+        <div class="screenshot-strip">
+          ${editions
+            .map(
+              (ed, idx) => `
+            <figure class="shot-thumb ${idx === activeEdition ? 'selected' : ''}" data-select-ed="${idx}">
+              <img src="${ed.img}" alt="${ed.shortName}" loading="lazy" />
+              <figcaption>
+                <strong>${ed.shortName}</strong>
+                <span>${isEn ? 'Select / View' : 'Ver edición'}</span>
+              </figcaption>
+            </figure>`,
+            )
+            .join('')}
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 2: LIVE AUDIO AUDITION -->
+    <!-- 3. LIVE SOUND AUDITION & DSP HIGHLIGHTS -->
     <section id="sonido" class="lp-section">
       <div class="lp-container">
         <div class="sec-header">
-          <p class="sec-kicker">${isEn ? '25 Factory Patches · Live Web Audio Preview' : '25 Parches de Fábrica · Audición en Tiempo Real'}</p>
+          <p class="sec-kicker">${isEn ? '25 Factory Patches · Live Web Audio Audition' : '25 Parches de Fábrica · Audición en Vivo'}</p>
           <h2 class="sec-title">${isEn ? 'Hear the Laboratory Character' : 'Escucha su Carácter de Laboratorio'}</h2>
           <p class="sec-desc">
             ${isEn
-              ? 'Preview six signature timbres synthesized live right here, or open any patch directly inside the full-screen Virtual Synth to re-cable it.'
-              : 'Escucha seis timbres emblemáticos sintetizados en vivo aquí mismo, o ábrelos con un clic en la Versión Virtual completa para modificar su cableado.'}
+              ? 'Audition six historical and experimental patches synthesized live right here, or open any patch directly inside Omnifón Virtual to re-patch its cables.'
+              : 'Escucha seis parches históricos y experimentales sintetizados en tiempo real aquí mismo, o ábrelos directo en Omnifón Virtual para modificar su alambrado.'}
           </p>
         </div>
 
@@ -690,25 +757,15 @@ function renderLanding(): void {
             )
             .join('')}
         </div>
-      </div>
-    </section>
 
-    <!-- SECTION 3: MODERN BENTO FEATURE GRID -->
-    <section id="caracteristicas" class="lp-section">
-      <div class="lp-container">
-        <div class="sec-header">
-          <p class="sec-kicker">${isEn ? 'Precision DSP Engineering' : 'Ingeniería DSP de Precisión'}</p>
-          <h2 class="sec-title">${isEn ? 'Vintage Mexican Topology. Modern Studio Specs.' : 'Topología Histórica Mexicana. Estándar de Estudio Actual.'}</h2>
-        </div>
-
-        <div class="bento-grid">
+        <div class="bento-grid" style="margin-top: 34px;">
           <div class="bento-card wide">
             <span class="bento-icon">01 · FILTRO-O SPECTRAL BANK</span>
             <h3>${isEn ? '10-Band Fixed Octave Filter Bank (25 Hz – 13 kHz)' : 'Banco Espectral Fijo de 10 Octavas (25 Hz – 13 kHz)'}</h3>
             <p>
               ${isEn
-                ? 'Inspired by Pavón’s acoustic research with Danish Brüel & Kjær analyzers, Filtro-O splits any signal into 10 resonant octave bands with individual direct taps, spectral Corte tilt, and master Suma—ideal for vocal formants and spectral timbre sculpting.'
-                : 'Inspirado en los analizadores acústicos Brüel & Kjær utilizados por Pavón, el Filtro-O divide la señal en 10 bandas de octava con salidas individuales directas, inclinación espectral Corte y mezcla Suma—ideal para formantes vocales y escultura armónica.'}
+                ? 'Inspired by Pavón’s acoustic research with Danish Brüel & Kjær analyzers, Filtro-O splits any signal into 10 resonant octave bands with individual direct taps, spectral Corte tilt, and master Suma—ideal for vocal formants and harmonic timbre sculpting.'
+                : 'Inspirado en los analizadores acústicos daneses Brüel & Kjær empleados por Pavón, el Filtro-O divide la señal en 10 bandas de octava con salidas individuales directas, inclinación espectral Corte y mezcla Suma—ideal para formantes vocales y escultura armónica.'}
             </p>
             <div class="filtroo-bars" aria-hidden="true">
               ${bands
@@ -724,120 +781,141 @@ function renderLanding(): void {
           </div>
 
           <div class="bento-card">
-            <span class="bento-icon">02 · DUAL VCOs</span>
-            <h3>${isEn ? '5 Hz–20 kHz PolyBLEP Purity' : 'Pureza PolyBLEP (5 Hz–20 kHz)'}</h3>
+            <span class="bento-icon">02 · DUAL VCOs &amp; 3×10 SEQUENCER</span>
+            <h3>${isEn ? '5 Hz–20 kHz Purity & Polymetric Cycles' : 'Pureza 5 Hz–20 kHz y Ciclos Polimétricos'}</h3>
             <p>
               ${isEn
-                ? ' nearly 11 continuous octaves with simultaneous Sine, Triangle, Ramp, and PWM Pulse outputs plus Direct or Half-Wave Rectified FM (dir. / rec.).'
-                : 'Casi 11 octavas continuas con salidas simultáneas Senoidal, Triangular, Rampa y Pulso PWM, más FM Directa o Rectificada de media onda (dir. / rec.).'}
-            </p>
-          </div>
-
-          <div class="bento-card">
-            <span class="bento-icon">03 · 3×10 MATRIX</span>
-            <h3>${isEn ? 'Polymetric Step-Reset Jumpers' : 'Secuenciador 3×10 Polimétrico'}</h3>
-            <p>
-              ${isEn
-                ? '30 analog knobs (quantized 1V/oct Row 1 + continuous CV Rows 2–3) and 10 per-step pulse jacks—patch any step back to reinicio for N-step cycles.'
-                : '30 perillas (Fila 1 cuantizada a semitonos + Filas 2–3 continuas) y 10 salidas individuales por paso para puentear a reinicio y crear ciclos de N tiempos.'}
-            </p>
-          </div>
-
-          <div class="bento-card">
-            <span class="bento-icon">04 · DAW & EURORACK INTEGRATION</span>
-            <h3>${isEn ? 'DAW Sync, MIDI CC & 16-Voice Polyphony' : 'DAW Sync, MIDI CC y 16 Voces Polifónicas'}</h3>
-            <p>
-              ${isEn
-                ? 'Lock Pulsador to host BPM & PPQ subdivisions (1/1 to 1/32T) in VST3/AU, or patch 16-channel polyphonic voices in VCV Rack 2 and Cardinal.'
-                : 'Engancha el Pulsador al BPM y posición PPQ del DAW (1/1 a 1/32T) en VST3/AU, o toca hasta 16 voces polifónicas por cable en VCV Rack 2 y Cardinal.'}
-            </p>
-          </div>
-
-          <div class="bento-card">
-            <span class="bento-icon">05 · ZERO-BLOAT C++20</span>
-            <h3>${isEn ? 'Zero WebView. Instant Load.' : '0% WebView. Carga Instantánea.'}</h3>
-            <p>
-              ${isEn
-                ? 'Lock-free, zero-allocation audio thread in C++20 / JUCE 8 (< 1% CPU at 48 kHz) with native Retina hardware graphics across Mac, PC, and Linux.'
-                : 'Hilo de audio sin bloqueos ni asignaciones dinámicas en C++20 / JUCE 8 (< 1% de CPU a 48 kHz) con gráficos nativos Retina en Mac, Windows y Linux.'}
+                ? 'Nearly 11 continuous octaves with simultaneous Sine, Triangle, Ramp & PWM Pulse outputs, Direct/Rectified FM, and a 3×10 analog sequencer whose per-step pulse jacks patch back to reinicio for N-step loops.'
+                : 'Casi 11 octavas continuas con 4 ondas simultáneas, FM Directa o Rectificada (dir./rec.) y matriz analógica 3×10 cuyos pulsos individuales por etapa permiten puentear a reinicio para ciclos de N pasos.'}
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: HERITAGE & ARCHIVAL STORY -->
-    <section id="historia" class="lp-section">
+    <!-- 4. HISTORICAL ARCHIVE: RAÚL PAVÓN SARRELANGUE & THE PHYSICAL INSTRUMENT -->
+    <section id="archivo" class="lp-section">
       <div class="lp-container">
-        <div class="story-grid">
-          <div class="story-copy">
-            <p class="sec-kicker">${isEn ? 'Historical Context · Mexico City' : 'Legado Histórico · Ciudad de México'}</p>
-            <h3>${isEn ? 'The Pioneer Vision of Ing. Raúl Pavón Sarrelangue' : 'La Visión Pionera del Ing. Raúl Pavón Sarrelangue'}</h3>
+        <div class="sec-header">
+          <p class="sec-kicker">${isEn ? 'Historical Visual Archive · Mexico City (1960–1981)' : 'Archivo Fotográfico e Histórico · Ciudad de México (1960–1981)'}</p>
+          <h2 class="sec-title">${isEn ? 'Raúl Pavón Sarrelangue & the Original Omnifón' : 'Raúl Pavón Sarrelangue y el Instrumento Original'}</h2>
+          <p class="sec-desc">
+            ${isEn
+              ? 'Primary photographic evidence tracing Ing. Raúl Pavón Sarrelangue’s trajectory: from the 1960s vacuum-tube Omnifón generator chassis and the 1970 CNM Electronic Music Laboratory to the 1981 modular cabinet and treatise.'
+              : 'Registro visual primario de la obra del Ing. Raúl Pavón Sarrelangue (1927–2008): desde el chasis original del Omnifón de los años sesenta y el Laboratorio del CNM de 1970 hasta el gabinete modular y tratado de 1981.'}
+          </p>
+        </div>
+
+        <!-- Pioneer Profile Banner -->
+        <div class="pavon-banner">
+          <div class="pavon-banner-main">
+            <span class="pavon-dates">ING. RAÚL PAVÓN SARRELANGUE · 1927–2008 · MÉXICO</span>
+            <h3>${isEn ? 'Electrical Engineer, Computing Pioneer & Electroacoustic Composer' : 'Ingeniero Electricista, Pionero del Cómputo y Compositor Electroacústico'}</h3>
             <p>
               ${isEn
-                ? 'Developed independently in Mexico in parallel to Robert Moog, Donald Buchla, Paolo Ketoff, and Erkki Kurenniemi, the Omnifón (“all sounds”) bridged electrical engineering and electroacoustic composition.'
-                : 'Desarrollado de forma independiente en México en paralelo a los primeros instrumentos de Robert Moog, Donald Buchla, Paolo Ketoff y Erkki Kurenniemi, el Omnifón («todos los sonidos») unió la ingeniería electrónica con la vanguardia musical.'}
+                ? 'Engineer for the Mexican Light & Power Co. and CFE, author of Mexico’s first computing paper at a U.S. national conference (1958), student of guitar under Andrés Segovia and electroacoustic composition in Milan and Cologne. Co-founder with Héctor Quintanar of Mexico’s first Electronic Music Laboratory at the National Conservatory of Music (1970), collaborator with Julián Carrillo on microtonal keyboard engineering, creator of the Omnifón (c. 1960–64 / 1981) and the audiovisual Icofón (1976), and author of La electrónica en la música… y en el arte (CENIDIM, 1981).'
+                : 'Ingeniero de la Mexican Light & Power Co. y de la CFE, autor en 1958 de la primera ponencia mexicana sobre computación en un congreso nacional estadounidense, discípulo de guitarra de Andrés Segovia y formado en los estudios electroacústicos de Milán y Colonia. Cofundador junto a Héctor Quintanar del primer Laboratorio de Música Electrónica de México en el Conservatorio Nacional de Música (1970), colaborador técnico de Julián Carrillo, creador del Omnifón (c. 1960–64 / 1981) y del Icofón (1976), y autor del tratado fundacional La electrónica en la música… y en el arte (CENIDIM, 1981).'}
             </p>
-            <p>
-              ${isEn
-                ? 'Because no circuit schematics survive in public archives, Omnifón v2.1 is presented with full musicological rigor as a historically informed DSP reconstruction faithful to Pavón’s 1981 CENIDIM panels and signal architecture.'
-                : 'Dado que no existen esquemáticos electrónicos publicados, Omnifón v2.1 se presenta con total transparencia musicológica como una reconstrucción históricamente informada en DSP, fiel a los paneles y arquitectura documentados en su libro de 1981.'}
-            </p>
-
-            <div class="story-milestones">
-              <div class="ms-box">
-                <strong>1960–1964</strong>
-                <span>${isEn ? 'First voltage-controlled Omnifón prototype built in Mexico.' : 'Construcción del primer prototipo del Omnifón controlado por voltaje.'}</span>
-              </div>
-              <div class="ms-box">
-                <strong>1970 · CNM</strong>
-                <span>${isEn ? 'Co-founds Mexico’s first Electronic Music Lab with Héctor Quintanar.' : 'Cofunda junto a Héctor Quintanar el primer Laboratorio de Música Electrónica en el CNM.'}</span>
-              </div>
-              <div class="ms-box">
-                <strong>1981 · CENIDIM</strong>
-                <span>${isEn ? 'Publishes La electrónica en la música… y en el arte & Fig. IV.38.' : 'Publica La electrónica en la música… y en el arte y la lámina Figura IV.38.'}</span>
-              </div>
-              <div class="ms-box">
-                <strong>2026 · v2.1</strong>
-                <span>${isEn ? 'Open-source ecosystem across Web, VST3/AU, VCV Rack & Cardinal.' : 'Ecosistema abierto en Web Audio, VST3/AU, VCV Rack 2 y Cardinal.'}</span>
-              </div>
-            </div>
-
-            <div class="edition-actions">
-              <a href="./investigacion.html" class="btn btn-glass">📚 ${isEn ? 'Read Full Documentary Research' : 'Leer Investigación Documental Completa'}</a>
-              <a href="./app.html?modal=manual&lang=${lang}" class="btn btn-glass">📖 ${isEn ? 'User Manual' : 'Manual Ilustrado'}</a>
-            </div>
           </div>
+          <blockquote class="pavon-quote">
+            <p>${isEn
+              ? '“An oscillator of sine, square, and ramp waves, continuously variable between 10 Hz and 20 kHz, with a waveform purity I have not seen to this day in any commercial synthesizer.”'
+              : '«Un oscilador de ondas senoidal, cuadrada y rampa, variables continuamente entre 10 Hz y 20 kHz, y con una pureza de onda que no he visto hasta la fecha en ningún sintetizador comercial.»'}</p>
+            <cite>— Raúl Pavón Sarrelangue, <em>La electrónica en la música… y en el arte</em> (CENIDIM, 1981)</cite>
+          </blockquote>
+        </div>
 
-          <div class="story-photos">
-            <figure class="story-photo-card full" data-zoom="${hwImg}" data-zoom-title="${isEn ? 'Original Omnifón Hardware Console (CENIDIM, Mexico)' : 'Gabinete Original del Omnifón (CENIDIM, México)'}">
-              <img src="${hwImg}" alt="Original Omnifón hardware cabinet" loading="lazy" />
-              <figcaption>${isEn ? 'Original 14-module Omnifón physical hardware cabinet (CENIDIM, Mexico).' : 'Gabinete físico original de 14 módulos del Omnifón (CENIDIM, México).'}</figcaption>
-            </figure>
-            <figure class="story-photo-card full" data-zoom="${figImg}" data-zoom-title="Figura IV.38 — Raúl Pavón Sarrelangue (CENIDIM, 1981)">
-              <img src="${figImg}" alt="Figura IV.38 original wiring diagram 1981" loading="lazy" />
-              <figcaption>${isEn ? 'Plate Fig. IV.38 (1981) — preserved as Patch #1 across every edition.' : 'Lámina Figura IV.38 (1981) — preservada como Parche #1 en todas las ediciones.'}</figcaption>
-            </figure>
-          </div>
+        <!-- 6 Authentic Archival Photographs Grid -->
+        <div class="archive-gallery-grid">
+          ${archivePhotos
+            .map(
+              (item) => `
+            <figure class="archive-card" data-zoom="${item.src}" data-zoom-title="${item.title} (${item.year})">
+              <div class="archive-img-wrap">
+                <span class="archive-year-pill">${item.year}</span>
+                <img src="${item.src}" alt="${item.title}" loading="lazy" />
+                <span class="archive-zoom-icon">🔍</span>
+              </div>
+              <figcaption>
+                <h4>${item.title}</h4>
+                <p>${item.caption}</p>
+                <small>${item.source}</small>
+              </figcaption>
+            </figure>`,
+            )
+            .join('')}
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: UNIFIED DOWNLOAD MATRIX -->
+    <!-- 5. RESEARCH INTRODUCTION + COMPLETE BILINGUAL CONSULTATION DOSSIER -->
+    <section id="investigacion" class="lp-section">
+      <div class="lp-container">
+        <div class="sec-header">
+          <p class="sec-kicker">${resSummary.kicker}</p>
+          <h2 class="sec-title">${resSummary.title}</h2>
+          <p class="sec-desc">${resSummary.intro}</p>
+        </div>
+
+        <!-- Part A: Executive Summary (Accessible Introduction for Anyone) -->
+        <div class="exec-pillars-grid">
+          ${resSummary.pillars
+            .map(
+              (p) => `
+            <article class="pillar-card">
+              <span class="pillar-tag">${p.tag}</span>
+              <h3>${p.title}</h3>
+              <p>${p.body}</p>
+            </article>`,
+            )
+            .join('')}
+        </div>
+
+        <!-- Part B: Complete Interactive Reference & Consultation Dossier -->
+        <div class="consultation-hub">
+          <div class="consultation-header">
+            <div>
+              <span class="sec-kicker">${isEn ? 'Complete Reference Dossier · Interactive Consultation' : 'Dossier Completo de Consulta · Referencia Académica y Técnica'}</span>
+              <h3>${isEn ? 'Explore the Full Project Research' : 'Consulta Toda la Investigación del Proyecto'}</h3>
+              <p>${isEn
+                ? 'Switch between the five research chapters below to consult the full historical chronology, all 25 documented Chapter IV modules, archival certainty tables, DSP specifications, and primary bibliography.'
+                : 'Navega por los cinco capítulos de consulta para revisar la cronología completa, el inventario íntegro de los 25 módulos del Capítulo IV, la matriz de vacíos técnicos, las especificaciones DSP y las fuentes primarias.'}</p>
+            </div>
+            <a href="${annexUrl}" class="btn btn-glass">
+              📖 ${isEn ? 'Open Printable Monograph (ES / EN)' : 'Abrir Monografía Extensa (ES / EN)'}
+            </a>
+          </div>
+
+          <div class="res-tabs" role="tablist">
+            ${resTabs
+              .map(
+                (t, idx) => `
+              <button type="button" role="tab" aria-selected="${idx === activeResearchTab}" class="res-tab-btn ${idx === activeResearchTab ? 'active' : ''}" data-res-tab="${idx}">
+                ${t.tabLabel}
+              </button>`,
+              )
+              .join('')}
+          </div>
+
+          <div id="research-chapter-mount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. UNIFIED DOWNLOADS -->
     <section id="descargas" class="lp-section">
       <div class="lp-container">
         <div class="sec-header">
-          <p class="sec-kicker">${isEn ? 'Free & Open Source · Release v2.1.0' : 'Gratis y Código Abierto · Versión v2.1.0'}</p>
-          <h2 class="sec-title">${isEn ? 'Get Omnifón Today' : 'Obtén Omnifón Gratis'}</h2>
+          <p class="sec-kicker">${isEn ? 'Free & Open Source · Release v2.1.0' : 'Gratis y Código Abierto · Lanzamiento v2.1.0'}</p>
+          <h2 class="sec-title">${isEn ? 'Play Online or Download for Your Studio' : 'Tócalo en Línea o Descárgalo para tu Estudio'}</h2>
           <p class="sec-desc">
             ${isEn
-              ? 'Play immediately in your browser or download verified 64-bit native builds for your operating system.'
-              : 'Tócalo al instante en tu navegador o descarga los paquetes nativos verificados de 64 bits para tu sistema operativo.'}
+              ? 'Launch the browser synthesizer immediately or download verified 64-bit native builds for macOS, Windows, and Linux.'
+              : 'Inicia la versión virtual al instante o descarga los instaladores y paquetes nativos verificados de 64 bits para macOS, Windows y Linux.'}
           </p>
         </div>
 
         <div class="dl-matrix">
-          <!-- Web Virtual -->
           <div class="os-card featured">
             <span class="os-kicker">Web Audio · Web MIDI</span>
             <h3>🌐 ${isEn ? 'Virtual Edition' : 'Versión Virtual'}</h3>
@@ -854,7 +932,6 @@ function renderLanding(): void {
             </div>
           </div>
 
-          <!-- macOS -->
           <div class="os-card">
             <span class="os-kicker">macOS 11+ · Universal</span>
             <h3>🍎 macOS</h3>
@@ -862,7 +939,7 @@ function renderLanding(): void {
             <div class="os-links">
               <a href="${REL}/Omnifon-v2.1.0-macOS-Universal-VST3-AU-Standalone.zip" class="os-dl-btn primary">
                 <span>⬇ VST3 · AU · App</span>
-                <small>18.8 MB</small>
+                <small>UNIVERSAL</small>
               </a>
               <a href="${REL}/ExtasisRecords-Omnifon-2.1.0-mac-arm64.vcvplugin" class="os-dl-btn">
                 <span>⬇ VCV Rack (ARM64)</span>
@@ -875,7 +952,6 @@ function renderLanding(): void {
             </div>
           </div>
 
-          <!-- Windows -->
           <div class="os-card">
             <span class="os-kicker">Windows 10 / 11 · 64-bit</span>
             <h3>🪟 Windows</h3>
@@ -883,7 +959,7 @@ function renderLanding(): void {
             <div class="os-links">
               <a href="${REL}/Omnifon-v2.1.0-Windows-x64-VST3-Standalone.zip" class="os-dl-btn primary">
                 <span>⬇ VST3 · Standalone</span>
-                <small>8.6 MB</small>
+                <small>WIN x64</small>
               </a>
               <a href="${REL}/ExtasisRecords-Omnifon-2.1.0-win-x64.vcvplugin" class="os-dl-btn">
                 <span>⬇ VCV Rack (x64)</span>
@@ -892,7 +968,6 @@ function renderLanding(): void {
             </div>
           </div>
 
-          <!-- Linux -->
           <div class="os-card">
             <span class="os-kicker">Linux x86_64 · ALSA / JACK</span>
             <h3>🐧 Linux</h3>
@@ -900,7 +975,7 @@ function renderLanding(): void {
             <div class="os-links">
               <a href="${REL}/Omnifon-v2.1.0-Linux-x64-VST3-Standalone.zip" class="os-dl-btn primary">
                 <span>⬇ VST3 · Standalone</span>
-                <small>8.2 MB</small>
+                <small>LINUX x64</small>
               </a>
               <a href="${REL}/ExtasisRecords-Omnifon-2.1.0-lin-x64.vcvplugin" class="os-dl-btn">
                 <span>⬇ VCV Rack (x64)</span>
@@ -912,35 +987,96 @@ function renderLanding(): void {
       </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="lp-footer">
-      <div class="lp-container footer-grid">
-        <div class="footer-credits-line">
-          <p style="margin:0 0 8px;color:#f3efe4;font-weight:700;letter-spacing:0.14em;">OMNIFÓN · EXTASIS RECORDS</p>
-          <p style="margin:0 0 8px;">
-            ${isEn
-              ? 'Original synthesizer & 1981 documentation by <strong>Ing. Raúl Pavón Sarrelangue</strong> (1927–2008).<br />Research, DSP & interfaces by <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a> · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">@extasisrecords</a>.'
-              : 'Diseño original y documentación de 1981 por el <strong>Ing. Raúl Pavón Sarrelangue</strong> (1927–2008).<br />Investigación, arquitectura DSP e interfaces por <a href="https://www.instagram.com/laurorobles/" target="_blank" rel="noopener noreferrer">@laurorobles</a> · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">@extasisrecords</a>.'}
-          </p>
-          <p style="margin:0 0 12px;">
-            ${isEn
-              ? 'Developed with <strong>Google Antigravity + Gemini Neon &amp; Carbon</strong> · Open Source <a href="https://github.com/laurorobles/Omnifon" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>.'
-              : 'Desarrollado con <strong>Google Antigravity + Gemini Neon y Carbon</strong> · Código abierto en <a href="https://github.com/laurorobles/Omnifon" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>.'}
-          </p>
+    <!-- 7. AUTHOR BIOGRAPHY / SEMBLANZA, CREDITS & CONTACT -->
+    <section id="creditos" class="lp-section">
+      <div class="lp-container">
+        <div class="author-bio-card">
+          <div class="author-portrait-col">
+            <img src="${author.portrait}" alt="${author.name}" loading="lazy" data-zoom="${author.portrait}" data-zoom-title="${author.name}" />
+          </div>
+          <div class="author-copy-col">
+            <span class="sec-kicker">${author.kicker}</span>
+            <h2>${author.name}</h2>
+            <p class="author-role">${author.role}</p>
+            ${author.bioParagraphs.map((p) => `<p class="author-p">${p}</p>`).join('')}
+            <ul class="author-highlights">
+              ${author.highlights.map((h) => `<li>${h}</li>`).join('')}
+            </ul>
+
+            <div class="author-contact-bar">
+              <div class="contact-mail-block">
+                <span>${author.contactLabel}</span>
+                <a href="mailto:${author.email}" class="contact-email-link">✉ ${author.email}</a>
+              </div>
+              <div class="author-links-row">
+                ${author.links
+                  .map(
+                    (lnk) =>
+                      `<a href="${lnk.href}" target="_blank" rel="noopener noreferrer" class="author-chip-link">${lnk.label} ↗</a>`,
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="cite-card">
-          <div class="cite-top">
-            <span>${isEn ? 'Academic Citation (APA)' : 'Cita Académica (APA)'}</span>
-            <button type="button" class="btn btn-sm btn-glass" data-copy-cite>${isEn ? 'Copy' : 'Copiar'}</button>
+        <!-- Project Credits & Academic Citation -->
+        <div class="credits-citation-grid">
+          <div class="project-credits-box">
+            <span class="sec-kicker">${isEn ? 'Project Credits & Heritage Notice' : 'Créditos del Proyecto y Nota Patrimonial'}</span>
+            <h3>${isEn ? 'Omnifón · Open Mexican Sound Heritage' : 'Omnifón · Patrimonio Sonoro Abierto'}</h3>
+            <ul class="clean-credits-list">
+              <li>
+                <strong>${isEn ? 'Original Synthesizer & 1981 Treatise:' : 'Sintetizador Original y Tratado de 1981:'}</strong>
+                Ing. Raúl Pavón Sarrelangue (1927–2008), <em>La electrónica en la música… y en el arte</em> (SEP / INBA / CENIDIM, México, 1981).
+              </li>
+              <li>
+                <strong>${isEn ? 'Research, DSP Architecture & Virtual Reconstruction:' : 'Investigación, Arquitectura DSP y Recreación Virtual:'}</strong>
+                Lauro Robles (<a href="https://laurorobles.github.io/" target="_blank" rel="noopener noreferrer">laurorobles.github.io</a>) · <a href="https://extasisrecords.bandcamp.com" target="_blank" rel="noopener noreferrer">Extasis Records</a>.
+              </li>
+              <li>
+                <strong>${isEn ? 'Archival & Musicological Sources:' : 'Fuentes Documentales y Musicológicas:'}</strong>
+                CENIDIM / INBA Digital · Fonoteca Nacional de México · Ricardo Dal Farra (Fondation Daniel Langlois / UQAM) · Gabriel Pareyón · Manuel Rocha Iturbide · Martín Matus Lerner (NIME).
+              </li>
+              <li>
+                <strong>${isEn ? 'License & Source Repository:' : 'Licencia y Repositorio Abierto:'}</strong>
+                ${isEn
+                  ? 'Free cultural and educational software released under the <a href="https://github.com/laurorobles/Omnifon/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> on <a href="https://github.com/laurorobles/Omnifon" target="_blank" rel="noopener noreferrer">GitHub</a>.'
+                  : 'Software libre educativo y cultural publicado bajo <a href="https://github.com/laurorobles/Omnifon/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licencia MIT</a> en <a href="https://github.com/laurorobles/Omnifon" target="_blank" rel="noopener noreferrer">GitHub</a>.'}
+              </li>
+            </ul>
           </div>
-          <pre id="lp-cite-text">Robles, L. (2026). Omnifón: Historically informed DSP reconstruction across Web Audio, VST3/AU, VCV Rack 2 &amp; Cardinal (v2.1.0) [Software]. Extasis Records. https://laurorobles.github.io/Omnifon/</pre>
+
+          <div class="cite-card">
+            <div class="cite-top">
+              <span>${isEn ? 'Academic Citation (APA / CITATION.cff)' : 'Cómo Citar este Proyecto (APA / CITATION.cff)'}</span>
+              <button type="button" class="btn btn-sm btn-glass" data-copy-cite>${isEn ? 'Copy Citation' : 'Copiar Cita'}</button>
+            </div>
+            <pre id="lp-cite-text">${isEn
+              ? 'Robles, L. (2026). Omnifón: Historically informed modular DSP reconstruction of Raúl Pavón Sarrelangue’s Mexican synthesizer across Web Audio, VST3/AU, VCV Rack 2 & Cardinal (v2.1.0) [Software]. Extasis Records. https://laurorobles.github.io/Omnifon/'
+              : 'Robles, L. (2026). Omnifón: Reconstrucción modular históricamente informada en DSP del sintetizador mexicano de Raúl Pavón Sarrelangue en Web Audio, VST3/AU, VCV Rack 2 y Cardinal (v2.1.0) [Software]. Extasis Records. https://laurorobles.github.io/Omnifon/'}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lp-footer">
+      <div class="lp-container footer-bottom-bar">
+        <span>OMNIFÓN v2.1 · EXTASIS RECORDS · CIUDAD DE MÉXICO</span>
+        <div class="footer-mini-links">
+          <a href="${appUrl}">${isEn ? 'Virtual Synth' : 'Versión Virtual'}</a>
+          <a href="${annexUrl}">${isEn ? 'Full Monograph' : 'Monografía'}</a>
+          <a href="https://laurorobles.github.io/" target="_blank" rel="noopener noreferrer">Lauro Robles</a>
+          <a href="mailto:laurorobles@gmail.com">laurorobles@gmail.com</a>
+          <a href="https://github.com/laurorobles/Omnifon" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
         </div>
       </div>
     </footer>
   `;
 
   renderEditionViewer();
+  renderResearchChapter();
+  bindZoomTargets(root);
   startScopeLoop();
 
   // Language switcher
@@ -955,26 +1091,38 @@ function renderLanding(): void {
     });
   });
 
-  // Edition tabs
+  // Edition tabs + filmstrip thumbnails
+  const selectEdition = (idx: number) => {
+    activeEdition = idx;
+    root.querySelectorAll<HTMLButtonElement>('[data-ed-tab]').forEach((b, i) => {
+      const isSel = i === activeEdition;
+      b.classList.toggle('active', isSel);
+      b.setAttribute('aria-selected', String(isSel));
+    });
+    root.querySelectorAll<HTMLElement>('[data-select-ed]').forEach((card, i) => {
+      card.classList.toggle('selected', i === activeEdition);
+    });
+    renderEditionViewer();
+  };
+
   root.querySelectorAll<HTMLButtonElement>('[data-ed-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => selectEdition(Number(btn.dataset.edTab)));
+  });
+  root.querySelectorAll<HTMLElement>('[data-select-ed]').forEach((thumb) => {
+    thumb.addEventListener('click', () => selectEdition(Number(thumb.dataset.selectEd)));
+  });
+
+  // Research consultation tabs
+  root.querySelectorAll<HTMLButtonElement>('[data-res-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeEdition = Number(btn.dataset.edTab);
-      root.querySelectorAll<HTMLButtonElement>('[data-ed-tab]').forEach((b, i) => {
-        const isSel = i === activeEdition;
+      activeResearchTab = Number(btn.dataset.resTab);
+      root.querySelectorAll<HTMLButtonElement>('[data-res-tab]').forEach((b, i) => {
+        const isSel = i === activeResearchTab;
         b.classList.toggle('active', isSel);
         b.setAttribute('aria-selected', String(isSel));
       });
-      renderEditionViewer();
+      renderResearchChapter();
     });
-  });
-
-  // Hero & Story image zoom
-  root.querySelector<HTMLElement>('[data-hero-zoom]')?.addEventListener('click', (e) => {
-    const el = e.currentTarget as HTMLElement;
-    openZoom(el.dataset.heroZoom!, 'Omnifón Native Plugin (VST3 / AU / Standalone)');
-  });
-  root.querySelectorAll<HTMLElement>('.story-photo-card[data-zoom]').forEach((el) => {
-    el.addEventListener('click', () => openZoom(el.dataset.zoom!, el.dataset.zoomTitle!));
   });
 
   // Live audio demo buttons
@@ -991,9 +1139,9 @@ function renderLanding(): void {
   if (copyBtn && citePre) {
     copyBtn.addEventListener('click', () => {
       void navigator.clipboard?.writeText(citePre.textContent ?? '').then(() => {
-        copyBtn.textContent = isEn ? '✓ Copied' : '✓ Copiado';
+        copyBtn.textContent = isEn ? '✓ Copied' : '✓ Copiada';
         setTimeout(() => {
-          copyBtn.textContent = isEn ? 'Copy' : 'Copiar';
+          copyBtn.textContent = isEn ? 'Copy Citation' : 'Copiar Cita';
         }, 1600);
       });
     });
