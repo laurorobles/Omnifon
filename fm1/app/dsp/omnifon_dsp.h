@@ -136,7 +136,7 @@ typedef struct {
     uint8_t routing[NUM_IN_PINS];
 } omn_state_t;
 
-/* Live Telemetry for 60 FPS Hardware Display */
+/* Live Telemetry for 60 FPS Hardware Display & Modular Activity LEDs */
 typedef struct {
     uint8_t seq_step;       /* 0..9 */
     uint8_t env_pct;        /* 0..100 */
@@ -144,8 +144,15 @@ typedef struct {
     uint8_t gate_high;      /* 0/1 */
     int8_t active_note;     /* MIDI note or -1 */
     uint8_t cable_count;    /* Active patch cords */
-    int8_t scope_l[OMN_SCOPE_LEN]; /* -64 .. +63 */
-    int8_t scope_r[OMN_SCOPE_LEN]; /* -64 .. +63 */
+    uint8_t vu_l;           /* 0..100 stereo left VU meter */
+    uint8_t vu_r;           /* 0..100 stereo right VU meter */
+    float fiv_eff_hz;       /* Live modulated Filtro-V cutoff (Hz) */
+    float osc1_eff_hz;      /* Live modulated Oscilador 1 freq (Hz) */
+    float osc2_eff_hz;      /* Live modulated Oscilador 2 freq (Hz) */
+    uint32_t in_patched_mask;           /* Bit k = 1 if input pin k is patched */
+    uint8_t in_level[NUM_IN_PINS];      /* 0..100 smoothed modular activity level per input */
+    int8_t scope_l[OMN_SCOPE_LEN];      /* -64 .. +63 */
+    int8_t scope_r[OMN_SCOPE_LEN];      /* -64 .. +63 */
     uint32_t scope_wr;
 } omn_telemetry_t;
 
@@ -157,6 +164,7 @@ void omn_load_patch(int idx);
 void omn_set_cable(int in_pin, int out_pin);
 int omn_count_cables(void);
 void omn_seq_reset(void);
+void omn_trigger_integrador(void);
 
 void omn_note_on(int midi_note, int velocity);
 void omn_note_off(int midi_note);

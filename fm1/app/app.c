@@ -68,6 +68,7 @@ static struct {
     uint8_t osc_sel;        /* 0: OSC 1, 1: OSC 2 */
     uint8_t fio_cursor;     /* 0..8 (pair of bands: fio_cursor & fio_cursor+1) */
     uint8_t seq_cursor;     /* 0..9 */
+    uint8_t seq_bank;       /* 0: Fila 1 & 2, 1: Fila 3 & Gate */
     uint8_t mat_in;         /* 0 .. NUM_IN_PINS-1 */
     uint8_t mat_out;        /* 0 .. NUM_OUT_PINS-1 */
     uint8_t dirty;
@@ -247,8 +248,28 @@ static float atan_turns(float y, float x) {
     return r * (1.0f / FM_TWO_PI);
 }
 
-/* Photorealistic Omnifón Fluted Knob Dial with 270-deg Amber Arc & White Pointer Line */
-static void draw_omnifon_knob(int32_t cx, int32_t cy, float norm, uint16_t fill_c, int active) {
+/* Modular activity LED helper:
+ * - Unpatched: nothing drawn (unless show_off != 0 -> subtle recess)
+ * - Patched idle: warm amber dim dot
+ * - Active CV/audio signal: glowing phosphor-green LED scaled by live level! */
+static void draw_mod_led(int32_t cx, int32_t cy, int in_pin, int show_off) {
+    if (in_pin < 0 || in_pin >= NUM_IN_PINS) return;
+    if (!(g_tel.in_patched_mask & (1u << in_pin))) {
+        if (show_off) aa_disc((float)cx, (float)cy, 2.2f, RGB(155, 148, 136));
+        return;
+    }
+    {
+        uint8_t lvl = g_tel.in_level[in_pin];
+        uint16_t c = (lvl >= 45u) ? C_CRT_XY
+                   : (lvl >= 14u) ? C_CRT_TRACE
+                   : (lvl >= 4u)  ? RGB(44, 142, 76)
+                   : RGB(148, 96, 36); /* Patched, waiting for signal */
+        aa_disc((float)cx, (float)cy, (lvl >= 45u) ? 3.2f : 2.6f, c);
+    }
+}
+
+/* Photorealistic Omnifón Fluted Knob Dial with 270-deg Amber Arc, White Pointer & Optional Live Modulated CV Dot */
+static void draw_omnifon_knob(int32_t cx, int32_t cy, float norm, uint16_t fill_c, int active, float mod_norm) {
     const int32_t r = 13;
     const float th = 2.8f, a0 = 0.375f, sweep = 0.75f;
     float ro = (float)r, ri = ro - th;
@@ -277,6 +298,13 @@ static void draw_omnifon_knob(int32_t cx, int32_t cy, float norm, uint16_t fill_
         int32_t x2 = cx + (int32_t)(fm_cosf(ang) * 8.0f);
         int32_t y2 = cy + (int32_t)(fm_sinf(ang) * 8.0f);
         cv_line(x1, y1, x2, y2, C_WHITE);
+    }
+    /* Live modulated target dot on the 270-deg arc when CV is actively modulating this parameter */
+    if (mod_norm >= 0.0f) {
+        float mang = (a0 + sweep * fm_clampf(mod_norm, 0.0f, 1.0f)) * FM_TWO_PI;
+        float mx = (float)cx + fm_cosf(mang) * 11.6f;
+        float my = (float)cy + fm_sinf(mang) * 11.6f;
+        aa_disc(mx, my, 2.3f, C_CRT_XY);
     }
 }
 
@@ -454,29 +482,58 @@ static void get_knob_meta(int slot, char *lbl, char *val, float *norm) {
         break;
 
     case PG_SEQ: {
+        static const char *const NOTE12[12] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
         uint8_t s = ui.seq_cursor % 10u;
         uint8_t rst = g_omn.routing[IN_SEQ_REINICIO];
         int cyc = (rst >= OUT_SEQ_ST1 && rst <= OUT_SEQ_ST9) ? (int)(rst - OUT_SEQ_ST0) : 10;
-        if (slot == 0) {
-            str_copy(lbl, "FILA 1", 12);
-            str_copy(val, "+", 4);
-            fmt_i32(g_omn.seq_a[s], val + 1);
-            str_cat(val, "st");
-            *norm = (float)g_omn.seq_a[s] * (1.0f / 24.0f);
-        } else if (slot == 1) {
-            str_copy(lbl, "FILA 2", 12);
-            fmt_i32(g_omn.seq_b[s], val);
-            str_cat(val, "%");
-            *norm = (float)g_omn.seq_b[s] * 0.01f;
-        } else if (slot == 2) {
-            str_copy(lbl, "CICLO", 12);
-            fmt_i32(cyc, val);
-            str_cat(val, "p");
-            *norm = (float)(cyc - 1) * (1.0f / 9.0f);
+        if (ui.seq_bank == 0) {
+            if (slot == 0) {
+                int st = g_omn.seq_a[s];
+                str_copy(lbl, "FILA 1", 12);
+                str_copy(val, NOTE12[st % 12], 12);
+                str_cat(val, "+");
+                {
+                    char sb[6];
+                    fmt_i32(st, sb);
+                    str_cat(val, sb);
+                }
+                *norm = (float)st * (1.0f / 24.0f);
+            } else if (slot == 1) {
+                str_copy(lbl, "FILA 2", 12);
+                fmt_i32(g_omn.seq_b[s], val);
+                str_cat(val, "%");
+                *norm = (float)g_omn.seq_b[s] * 0.01f;
+            } else if (slot == 2) {
+                str_copy(lbl, "CICLO", 12);
+                fmt_i32(cyc, val);
+                str_cat(val, "p");
+                *norm = (float)(cyc - 1) * (1.0f / 9.0f);
+            } else {
+                str_copy(lbl, "RELOJ", 12);
+                fmt_hz(g_omn.pul_reloj, val);
+                *norm = log_to_norm(g_omn.pul_reloj, 0.2f, 40.0f);
+            }
         } else {
-            str_copy(lbl, "RELOJ", 12);
-            fmt_hz(g_omn.pul_reloj, val);
-            *norm = log_to_norm(g_omn.pul_reloj, 0.2f, 40.0f);
+            if (slot == 0) {
+                str_copy(lbl, "FILA 3", 12);
+                fmt_i32(g_omn.seq_c[s], val);
+                str_cat(val, "%");
+                *norm = (float)g_omn.seq_c[s] * 0.01f;
+            } else if (slot == 1) {
+                int on = (g_omn.seq_sw_mask >> s) & 1u;
+                str_copy(lbl, "COMP.", 12);
+                str_copy(val, on ? "ON" : "OFF", 12);
+                *norm = on ? 1.0f : 0.0f;
+            } else if (slot == 2) {
+                str_copy(lbl, "CICLO", 12);
+                fmt_i32(cyc, val);
+                str_cat(val, "p");
+                *norm = (float)(cyc - 1) * (1.0f / 9.0f);
+            } else {
+                str_copy(lbl, "RELOJ", 12);
+                fmt_hz(g_omn.pul_reloj, val);
+                *norm = log_to_norm(g_omn.pul_reloj, 0.2f, 40.0f);
+            }
         }
         break;
     }
@@ -586,9 +643,19 @@ static void adjust_page_knob(int slot, int32_t raw_d) {
 
     case PG_SEQ: {
         uint8_t s = ui.seq_cursor % 10u;
-        if (slot == 0) g_omn.seq_a[s] = (int8_t)clamp((int32_t)g_omn.seq_a[s] + raw_d, 0, 24);
-        else if (slot == 1) g_omn.seq_b[s] = (uint8_t)clamp((int32_t)g_omn.seq_b[s] + d * 2, 0, 100);
-        else if (slot == 2) {
+        if (slot == 0) {
+            if (ui.seq_bank == 0)
+                g_omn.seq_a[s] = (int8_t)clamp((int32_t)g_omn.seq_a[s] + raw_d, 0, 24);
+            else
+                g_omn.seq_c[s] = (uint8_t)clamp((int32_t)g_omn.seq_c[s] + d * 2, 0, 100);
+        } else if (slot == 1) {
+            if (ui.seq_bank == 0)
+                g_omn.seq_b[s] = (uint8_t)clamp((int32_t)g_omn.seq_b[s] + d * 2, 0, 100);
+            else if (raw_d > 0)
+                g_omn.seq_sw_mask |= (uint16_t)(1u << s);
+            else
+                g_omn.seq_sw_mask &= (uint16_t)~(1u << s);
+        } else if (slot == 2) {
             uint8_t rst = g_omn.routing[IN_SEQ_REINICIO];
             int cyc = (rst >= OUT_SEQ_ST1 && rst <= OUT_SEQ_ST9) ? (int)(rst - OUT_SEQ_ST0) : 10;
             cyc = (int)clamp(cyc + raw_d, 1, 10);
@@ -732,9 +799,8 @@ static void poll_panel(void) {
                 ui.dirty = 1;
                 app_say("MODO FM", (ui.osc_sel ? g_omn.osc2_rec : g_omn.osc1_rec) ? "RECTIFICADA" : "DIRECTA");
             } else if (ui.page == PG_ENV) {
-                g_omn.int_auto ^= 1u;
-                ui.dirty = 1;
-                app_say("INTEGRADOR", g_omn.int_auto ? "CICLO INT." : "PULSO EXT.");
+                omn_trigger_integrador();
+                app_say("PULSO", "MANUAL");
             } else if (ui.page == PG_CRT) {
                 g_omn.scope_xy ^= 1u;
                 app_say("MONITOR", g_omn.scope_xy ? "ICOFON X-Y" : "ONDAS CRT");
@@ -755,6 +821,9 @@ static void poll_panel(void) {
                         } else if (p == PG_ENV) {
                             g_omn.int_auto ^= 1u;
                             app_say("CICLO", g_omn.int_auto ? "INTERNO LFO" : "EXTERNO");
+                        } else if (p == PG_SEQ) {
+                            ui.seq_bank ^= 1u;
+                            app_say("SECUENCIADOR", ui.seq_bank ? "FILA 3 / COMP" : "FILA 1 / 2");
                         }
                     } else {
                         ui.page = (uint8_t)p;
@@ -839,12 +908,31 @@ static void poll_panel(void) {
     ui.btn_prev = btn;
     ui.keys_prev = keys;
 
-    /* Physical Panel & Key LEDs */
+    /* Physical Panel & Key LEDs (Active page = bright, Live modular activity = dim pulse!) */
     {
         uint32_t bl = 1u << PAGE_BTN[ui.page];
+        uint32_t dbl = 0;
         uint32_t kl = keys;
         if (g_omn.pul_running && g_tel.pul_high) bl |= (1u << B_PLAY);
         if (ui.dirty) bl |= (1u << B_SAVE);
+
+        /* Subtle dim-LED modular heartbeat on physical module buttons! */
+        if (g_tel.in_level[IN_OSC1_FREC] > 18u || g_tel.in_level[IN_OSC1_MOD] > 18u ||
+            g_tel.in_level[IN_OSC2_FREC] > 18u || g_tel.in_level[IN_OSC2_MOD] > 18u)
+            dbl |= (1u << B_SEL);
+        if (g_tel.env_pct > 12u || g_tel.in_level[IN_INT_PULSO] > 20u)
+            dbl |= (1u << B_ENV);
+        if (g_tel.in_level[IN_FIV_MOD] > 14u || g_tel.in_level[IN_FIV_CONTROL] > 14u ||
+            g_tel.in_level[IN_FIV_ENTRADA] > 22u)
+            dbl |= (1u << B_LFO);
+        if (g_tel.in_level[IN_FIO_ENTRADA] > 18u)
+            dbl |= (1u << B_ARP);
+        if (g_tel.in_level[IN_ANI_A] > 18u || g_tel.in_level[IN_REV_E1] > 18u || g_tel.in_level[IN_REV_E2] > 18u)
+            dbl |= (1u << B_FX);
+        if (g_omn.pul_running && g_tel.pul_high)
+            dbl |= (1u << B_SEQ);
+        dbl &= ~bl;
+
         if (ui.page == PG_SEQ) {
             /* Light the first 10 white keys with the 10-step pattern & playhead! */
             int s;
@@ -854,8 +942,7 @@ static void poll_panel(void) {
                     kl |= (1u << WK[s]);
             }
         }
-        plat_glow(1);
-        plat_leds(bl, kl);
+        plat_lights(bl, kl, dbl, 0, 1);
     }
 }
 
@@ -930,16 +1017,19 @@ static void draw_page_crt(void) {
     cv_rect(14, 95, 212, 1, RGB(15, 36, 23));
 
     if (g_omn.scope_xy) {
-        /* Lissajous X-Y Vector Mode (Tribute to Raúl Pavón's 1976 Icofón!) */
-        int32_t px0 = 120, py0 = 70;
+        /* 3-Tone Phosphor Persistence Lissajous X-Y Mode (Tribute to Raúl Pavón's 1976 Icofón!) */
+        int32_t px0 = 114, py0 = 70;
         for (i = 0; i < 192; i++) {
             uint32_t idx = (wr + (uint32_t)i) & (OMN_SCOPE_LEN - 1u);
-            int32_t x = 120 + ((int32_t)g_tel.scope_l[idx] * 72) / 64;
+            int32_t x = 114 + ((int32_t)g_tel.scope_l[idx] * 70) / 64;
             int32_t y = 70 - ((int32_t)g_tel.scope_r[idx] * 42) / 64;
-            x = clamp(x, 15, 224);
+            uint16_t tc = (i > 148) ? C_CRT_XY
+                        : (i > 88)  ? C_CRT_TRACE
+                        : RGB(34, 118, 62);
+            x = clamp(x, 15, 212);
             y = clamp(y, 24, 115);
             if (i > 0)
-                cv_line(px0, py0, x, y, (i > 128) ? C_CRT_XY : C_CRT_TRACE);
+                cv_line(px0, py0, x, y, tc);
             px0 = x;
             py0 = y;
         }
@@ -955,8 +1045,8 @@ static void draw_page_crt(void) {
         }
         {
             int32_t y_prev = 70;
-            for (i = 0; i < 208; i++) {
-                uint32_t idx = (wr + (uint32_t)trig + (uint32_t)((i * 120) / 208)) & (OMN_SCOPE_LEN - 1u);
+            for (i = 0; i < 198; i++) {
+                uint32_t idx = (wr + (uint32_t)trig + (uint32_t)((i * 120) / 198)) & (OMN_SCOPE_LEN - 1u);
                 int32_t s = ((int32_t)g_tel.scope_l[idx] + (int32_t)g_tel.scope_r[idx]) / 2;
                 int32_t y = clamp(70 - (s * 43) / 64, 24, 116);
                 if (i > 0)
@@ -964,6 +1054,16 @@ static void draw_page_crt(void) {
                 y_prev = y;
             }
         }
+    }
+
+    /* Compact Stereo VU Meter (L / R) inside right edge of CRT */
+    {
+        int32_t hl = (int32_t)g_tel.vu_l * 84 / 100;
+        int32_t hr = (int32_t)g_tel.vu_r * 84 / 100;
+        cv_rect(217, 28, 3, 84, RGB(18, 38, 25));
+        cv_rect(222, 28, 3, 84, RGB(18, 38, 25));
+        if (hl > 0) cv_rect(217, 112 - hl, 3, hl, g_tel.vu_l > 88 ? C_RED_LED : (g_tel.vu_l > 68 ? C_AMBER_HI : C_CRT_TRACE));
+        if (hr > 0) cv_rect(222, 112 - hr, 3, hr, g_tel.vu_r > 88 ? C_RED_LED : (g_tel.vu_r > 68 ? C_AMBER_HI : C_CRT_TRACE));
     }
 
     /* Bottom 10-Step Red LED Sequencer Rail on Plate */
@@ -988,9 +1088,11 @@ static void draw_page_osc(void) {
     draw_plate_frame(ui.osc_sel ? "OSCILADOR 2" : "OSCILADOR 1",
                      rec ? "FM: RECTIF." : "FM: DIRECTA");
 
-    /* Big Frequency Readout Card */
+    /* Big Frequency Readout Card + Live Pitch/FM Modular LEDs */
     cv_round_box(14, 29, 112, 52, 4, C_PLATE_CARD);
     cv_text(20, 32, &FONT_XS, "RANGO 5Hz-20kHz", C_INK_SOFT);
+    draw_mod_led(116, 38, ui.osc_sel ? IN_OSC2_FREC : IN_OSC1_FREC, 0);
+    draw_mod_led(116, 48, ui.osc_sel ? IN_OSC2_MOD : IN_OSC1_MOD, 0);
     fmt_hz(freq, hz_str);
     str_cat(hz_str, " Hz");
     cv_text(20, 50, &FONT_M, hz_str, C_INK);
@@ -1065,11 +1167,12 @@ static void draw_page_env(void) {
         }
     }
 
-    /* Live Envelope Level Bar */
-    cv_text(22, 129, &FONT_XS, "NIVEL ENV:", C_INK_SOFT);
-    cv_round_box(84, 131, 136, 9, 3, C_PLATE_DARK);
+    /* Live Envelope Level Bar + Trigger Pulse LED */
+    draw_mod_led(18, 135, IN_INT_PULSO, 1);
+    cv_text(25, 129, &FONT_XS, "ENV:", C_INK_SOFT);
+    cv_round_box(56, 131, 164, 9, 3, C_PLATE_DARK);
     if (g_tel.env_pct > 0)
-        cv_round_box(84, 131, (int32_t)g_tel.env_pct * 136 / 100, 9, 3, C_AMBER);
+        cv_round_box(56, 131, (int32_t)g_tel.env_pct * 164 / 100, 9, 3, C_AMBER);
 
     cv_blit(0, MAIN_Y);
 }
@@ -1077,7 +1180,9 @@ static void draw_page_env(void) {
 /* Page 3 (LFO): Filtro-V (ZDF State-Variable Filter) & Ruidor */
 static void draw_page_fiv(void) {
     float cn = log_to_norm(g_omn.fiv_centro, 5.0f, 15000.0f);
-    int32_t cx = 24 + (int32_t)(cn * 190.0f), x, yp = 108;
+    float eff_n = log_to_norm(g_tel.fiv_eff_hz > 5.0f ? g_tel.fiv_eff_hz : g_omn.fiv_centro, 5.0f, 15000.0f);
+    int32_t cx = 24 + (int32_t)(cn * 190.0f);
+    int32_t ex = 24 + (int32_t)(eff_n * 190.0f), x, yp = 108;
 
     draw_plate_frame("FILTRO-V & RUIDOR", omn_out_name(g_omn.routing[IN_FIV_ENTRADA]));
 
@@ -1085,17 +1190,21 @@ static void draw_page_fiv(void) {
     for (x = 1; x < 5; x++)
         cv_rect(14 + x * 42, 32, 1, 88, C_CRT_GRID);
 
-    /* Resonant Filter Curve Preview */
+    /* Resonant Filter Curve Preview driven by live modulated cutoff (ex) */
     for (x = 18; x < 222; x++) {
-        float dist = ((float)(x - cx)) * 0.045f;
+        float dist = ((float)(x - ex)) * 0.045f;
         float reso = (0.2f + g_omn.fiv_ancho * 0.8f) * fm_expf(-dist * dist * (2.5f + g_omn.fiv_ancho * 6.0f));
-        float lp = x <= cx ? 0.55f : 0.55f * fm_expf(-dist * 1.8f);
+        float lp = x <= ex ? 0.55f : 0.55f * fm_expf(-dist * 1.8f);
         float h = fm_clampf(lp + reso * 0.55f, 0.02f, 1.0f);
         int32_t y = 112 - (int32_t)(h * 72.0f);
         if (x > 18) cv_line(x - 1, yp, x, y, C_CRT_TRACE);
         yp = y;
     }
-    aa_disc((float)cx, (float)clamp(112 - (int32_t)((0.55f + g_omn.fiv_ancho * 0.45f) * 72.0f), 36, 110), 3.4f, C_AMBER_HI);
+    /* Base cutoff amber marker + live modulated phosphor dot */
+    aa_disc((float)cx, 112.0f, 2.8f, C_AMBER_HI);
+    aa_disc((float)ex, (float)clamp(112 - (int32_t)((0.55f + g_omn.fiv_ancho * 0.45f) * 72.0f), 36, 110), 3.4f, C_CRT_XY);
+    draw_mod_led(216, 38, IN_FIV_ENTRADA, 0);
+    draw_mod_led(206, 38, IN_FIV_MOD, 0);
 
     text_center(120, 127, &FONT_T, "SALIDAS: BAJ / BAN / ALT   -   RUIDOR: BLA / ROS", C_INK_SOFT);
     cv_blit(0, MAIN_Y);
@@ -1131,23 +1240,27 @@ static void draw_page_mod(void) {
     char b[16];
     draw_plate_frame("ANULAR & REVERB", "CENIDIM 81");
 
-    /* Left Card: Mod. Anular */
+    /* Left Card: Mod. Anular + Live Input LEDs */
     cv_round_box(14, 30, 102, 104, 4, C_PLATE_CARD);
     cv_text(20, 35, &FONT_XS, "MOD. ANULAR", C_INK);
     cv_text(20, 52, &FONT_XS, "A:", C_INK_SOFT);
     cv_text(36, 52, &FONT_XS, omn_out_name(g_omn.routing[IN_ANI_A]), C_AMBER);
+    draw_mod_led(107, 58, IN_ANI_A, 1);
     cv_text(20, 68, &FONT_XS, "B:", C_INK_SOFT);
     cv_text(36, 68, &FONT_XS, omn_out_name(g_omn.routing[IN_ANI_B]), C_AMBER);
+    draw_mod_led(107, 74, IN_ANI_B, 1);
     fmt_pct(g_omn.ani_nivel, b);
     cv_text(20, 92, &FONT_M, b, C_INK);
 
-    /* Right Card: Reverberal */
+    /* Right Card: Reverberal + Live Input LEDs */
     cv_round_box(124, 30, 102, 104, 4, C_PLATE_CARD);
     cv_text(130, 35, &FONT_XS, "REVERBERAL", C_INK);
     cv_text(130, 52, &FONT_XS, "E1:", C_INK_SOFT);
     cv_text(150, 52, &FONT_XS, omn_out_name(g_omn.routing[IN_REV_E1]), C_AMBER);
+    draw_mod_led(217, 58, IN_REV_E1, 1);
     cv_text(130, 68, &FONT_XS, "E2:", C_INK_SOFT);
     cv_text(150, 68, &FONT_XS, omn_out_name(g_omn.routing[IN_REV_E2]), C_AMBER);
+    draw_mod_led(217, 74, IN_REV_E2, 1);
     fmt_pct(g_omn.rev_intensidad, b);
     cv_text(130, 92, &FONT_M, b, C_INK);
 
@@ -1220,7 +1333,7 @@ static void draw_page_mat(void) {
     cv_text(104, 48, &FONT_B, connected ? "==>" : " - ", connected ? C_CRT_TRACE : C_INK_SOFT);
     cv_text(142, 48, &FONT_B, omn_in_name(ui.mat_in), C_PLATE);
 
-    /* Scrollable Active Routing List around ui.mat_in */
+    /* Scrollable Active Routing List around ui.mat_in with Live Signal Activity LEDs! */
     for (r = 0; r < 4; r++) {
         int idx = ((int)ui.mat_in - 1 + r + NUM_IN_PINS) % NUM_IN_PINS;
         int is_sel = idx == (int)ui.mat_in;
@@ -1228,9 +1341,10 @@ static void draw_page_mat(void) {
         int32_t ry = 78 + r * 15;
         if (is_sel)
             cv_round_box(14, ry - 1, 212, 14, 3, C_PLATE_DARK);
-        cv_text(20, ry, &FONT_XS, omn_in_name(idx), C_INK);
-        cv_text(108, ry, &FONT_XS, "<-", src != OUT_NONE ? C_AMBER : C_PLATE_RULE);
-        cv_text(132, ry, &FONT_XS, omn_out_name(src), src != OUT_NONE ? C_INK : C_INK_SOFT);
+        draw_mod_led(21, ry + 6, idx, 1);
+        cv_text(29, ry, &FONT_XS, omn_in_name(idx), C_INK);
+        cv_text(112, ry, &FONT_XS, "<-", src != OUT_NONE ? C_AMBER : C_PLATE_RULE);
+        cv_text(134, ry, &FONT_XS, omn_out_name(src), src != OUT_NONE ? C_INK : C_INK_SOFT);
     }
     cv_blit(0, MAIN_Y);
 }
@@ -1261,7 +1375,65 @@ static void draw_page_sync(void) {
     cv_blit(0, MAIN_Y);
 }
 
-/* Bottom 66px 4-Knob Strip (Always shows KNOB 1..4 live position & parameter readout) */
+/* Map each KNOB 1..4 slot on the current page to its modular CV input pin & live modulated norm */
+static void get_knob_mod_info(int slot, int *in_pin, float *mod_norm) {
+    *in_pin = -1;
+    *mod_norm = -1.0f;
+    switch (ui.page) {
+    case PG_CRT:
+        if (slot == 0) {
+            *in_pin = (g_tel.in_patched_mask & (1u << IN_FIV_MOD)) ? IN_FIV_MOD : IN_FIV_CONTROL;
+            if (g_tel.in_patched_mask & ((1u << IN_FIV_MOD) | (1u << IN_FIV_CONTROL)))
+                *mod_norm = log_to_norm(g_tel.fiv_eff_hz > 5.0f ? g_tel.fiv_eff_hz : g_omn.fiv_centro, 5.0f, 15000.0f);
+        } else if (slot == 1) {
+            *in_pin = IN_FIV_MOD;
+        } else if (slot == 3) {
+            *in_pin = (g_tel.in_patched_mask & (1u << IN_REV_E1)) ? IN_REV_E1 : IN_REV_E2;
+        }
+        break;
+    case PG_OSC:
+        if (slot == 0) {
+            *in_pin = ui.osc_sel ? IN_OSC2_FREC : IN_OSC1_FREC;
+            if (g_tel.in_patched_mask & (1u << *in_pin))
+                *mod_norm = log_to_norm(ui.osc_sel ? g_tel.osc2_eff_hz : g_tel.osc1_eff_hz, 5.0f, 20000.0f);
+        } else if (slot == 3) {
+            *in_pin = ui.osc_sel ? IN_OSC2_MOD : IN_OSC1_MOD;
+        }
+        break;
+    case PG_ENV:
+        if (slot == 0) *in_pin = IN_INT_PULSO;
+        else if (slot == 3) *in_pin = IN_ENV_CONTROL;
+        break;
+    case PG_FIV:
+        if (slot == 0) {
+            *in_pin = (g_tel.in_patched_mask & (1u << IN_FIV_MOD)) ? IN_FIV_MOD : IN_FIV_CONTROL;
+            if (g_tel.in_patched_mask & ((1u << IN_FIV_MOD) | (1u << IN_FIV_CONTROL)))
+                *mod_norm = log_to_norm(g_tel.fiv_eff_hz > 5.0f ? g_tel.fiv_eff_hz : g_omn.fiv_centro, 5.0f, 15000.0f);
+        } else if (slot == 1) {
+            *in_pin = IN_FIV_ANCHO_CV;
+        } else if (slot == 2) {
+            *in_pin = IN_FIV_MOD;
+        } else if (slot == 3) {
+            *in_pin = IN_ENV_ENTRADA;
+        }
+        break;
+    case PG_FIO:
+        if (slot == 3) *in_pin = IN_FIO_ENTRADA;
+        break;
+    case PG_MOD:
+        if (slot == 0) *in_pin = IN_ANI_A;
+        else if (slot == 1) *in_pin = (g_tel.in_patched_mask & (1u << IN_REV_E1)) ? IN_REV_E1 : IN_REV_E2;
+        break;
+    case PG_SEQ:
+        if (slot == 2) *in_pin = IN_SEQ_REINICIO;
+        else if (slot == 3) *in_pin = IN_SEQ_PULSO;
+        break;
+    default:
+        break;
+    }
+}
+
+/* Bottom 66px 4-Knob Strip (Always shows KNOB 1..4 live position, modular LED & live CV target dot) */
 static void draw_knob_strip(uint32_t now) {
     int i;
     cv_begin(240, KNB_H, C_KNOB_BG);
@@ -1269,7 +1441,8 @@ static void draw_knob_strip(uint32_t now) {
 
     for (i = 0; i < 4; i++) {
         char lbl[16], val[16];
-        float norm = 0.0f;
+        float norm = 0.0f, mod_norm = -1.0f;
+        int in_pin = -1;
         int32_t cx = 30 + i * 60;
         int active = (ui.touched_knob == (int8_t)i) && (now < ui.touch_until);
 
@@ -1277,8 +1450,10 @@ static void draw_knob_strip(uint32_t now) {
             cv_rect(i * 60, 6, 1, KNB_H - 12, RGB(42, 39, 35));
 
         get_knob_meta(i, lbl, val, &norm);
+        get_knob_mod_info(i, &in_pin, &mod_norm);
         text_center(cx, 4, &FONT_T, lbl, active ? C_AMBER_HI : RGB(176, 170, 156));
-        draw_omnifon_knob(cx, 31, norm, active ? C_AMBER_HI : C_AMBER, active);
+        draw_mod_led(cx + 22, 10, in_pin, 0);
+        draw_omnifon_knob(cx, 31, norm, active ? C_AMBER_HI : C_AMBER, active, mod_norm);
         text_center(cx, 48, &FONT_XS, val, C_PLATE);
     }
     cv_blit(0, KNB_Y);

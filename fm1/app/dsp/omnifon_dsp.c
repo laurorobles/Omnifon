@@ -547,6 +547,10 @@ void omn_seq_reset(void) {
     rt.pul_ph = 0.0f;
 }
 
+void omn_trigger_integrador(void) {
+    rt.int_stage = STG_ATK;
+}
+
 void omn_load_patch(int idx) {
     const patch_def_t *p;
     int i;
@@ -930,6 +934,7 @@ void omn_render_block(int32_t *lr, uint32_t frames, uint32_t master_q12) {
             float cvm = read_in(IN_OSC1_MOD);
             float mv = g_omn.osc1_rec ? fm_maxf(0.0f, cvm) : cvm;
             float f = fm_clampf(fm_exp2f(o1_base + read_in(IN_OSC1_FREC) + mv * g_omn.osc1_mod * 3.0f), 0.02f, nyq);
+            if (i == frames - 1u) g_tel.osc1_eff_hz = f;
             float dt = f * OMN_INV_SR;
             float p, w, p2;
             rt.osc1_ph += dt;
@@ -947,6 +952,7 @@ void omn_render_block(int32_t *lr, uint32_t frames, uint32_t master_q12) {
             float cvm = read_in(IN_OSC2_MOD);
             float mv = g_omn.osc2_rec ? fm_maxf(0.0f, cvm) : cvm;
             float f = fm_clampf(fm_exp2f(o2_base + read_in(IN_OSC2_FREC) + mv * g_omn.osc2_mod * 3.0f), 0.02f, nyq);
+            if (i == frames - 1u) g_tel.osc2_eff_hz = f;
             float dt = f * OMN_INV_SR;
             float p, w, p2;
             rt.osc2_ph += dt;
@@ -988,6 +994,7 @@ void omn_render_block(int32_t *lr, uint32_t frames, uint32_t master_q12) {
             float g = fm_tanf(FM_PI * fc * OMN_INV_SR);
             float w = fm_clampf(g_omn.fiv_ancho + read_in(IN_FIV_ANCHO_CV) * 0.4f, 0.0f, 1.0f);
             float k = 0.06f + w * 1.94f;
+            if (i == frames - 1u) g_tel.fiv_eff_hz = fc;
             svf_process(&rt.fiv_svf, soft_clip(read_in(IN_FIV_ENTRADA)), g, k);
             rt.bus[OUT_FIV_BAJOS] = rt.fiv_svf.low;
             rt.bus[OUT_FIV_ALTOS] = rt.fiv_svf.high;
@@ -1079,9 +1086,39 @@ void omn_render_block(int32_t *lr, uint32_t frames, uint32_t master_q12) {
         }
     }
 
-    /* Update 60 Hz UI telemetry */
+    /* Update 60 Hz UI telemetry & modular activity LEDs */
     g_tel.seq_step = (uint8_t)rt.seq_step;
     g_tel.env_pct = (uint8_t)fm_clampf(rt.int_env * 100.0f, 0.0f, 100.0f);
     g_tel.pul_high = rt.bus[OUT_PUL_1] > 0.5f ? 1u : 0u;
     g_tel.gate_high = rt.bus[OUT_TEC_PULSO] > 0.5f ? 1u : 0u;
+    if (!has_in(IN_FIV_ENTRADA))
+        g_tel.fiv_eff_hz = g_omn.fiv_centro;
+    {
+        uint32_t mask = 0;
+        int p;
+        for (p = 0; p < NUM_IN_PINS; p++) {
+            uint8_t src = g_omn.routing[p];
+            if (src > OUT_NONE && src < NUM_OUT_PINS) {
+                float a = fm_fabsf(rt.bus[src]);
+                uint8_t lvl = (uint8_t)fm_clampf(a * 115.0f, 0.0f, 100.0f);
+                uint8_t prev = g_tel.in_level[p];
+                mask |= (1u << p);
+                /* Fast attack, smooth visual decay for crisp hardware LED feel */
+                g_tel.in_level[p] = (lvl >= prev) ? lvl : (uint8_t)((prev * 21u + lvl * 3u) / 24u);
+            } else {
+                g_tel.in_level[p] = 0;
+            }
+        }
+        g_tel.in_patched_mask = mask;
+    }
+    {
+        /* Stereo VU meter from latest scope window */
+        uint32_t sw = (g_tel.scope_wr - 1u) & (OMN_SCOPE_LEN - 1u);
+        int32_t pl = g_tel.scope_l[sw] < 0 ? -g_tel.scope_l[sw] : g_tel.scope_l[sw];
+        int32_t pr = g_tel.scope_r[sw] < 0 ? -g_tel.scope_r[sw] : g_tel.scope_r[sw];
+        uint8_t vl = (uint8_t)fm_clampf((float)pl * (100.0f / 62.0f), 0.0f, 100.0f);
+        uint8_t vr = (uint8_t)fm_clampf((float)pr * (100.0f / 62.0f), 0.0f, 100.0f);
+        g_tel.vu_l = (vl >= g_tel.vu_l) ? vl : (uint8_t)((g_tel.vu_l * 15u + vl) >> 4);
+        g_tel.vu_r = (vr >= g_tel.vu_r) ? vr : (uint8_t)((g_tel.vu_r * 15u + vr) >> 4);
+    }
 }
