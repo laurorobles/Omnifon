@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMNIFON: Omnifon FM-1 — Manual de Hardware / Hardware Manual</title>
+<meta name="description" content="Omnifon FM-1 — Manual de Hardware / Hardware Manual for OMNIFON, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<main id="content" tabindex="-1">
+<a class="home" href="../">OMNIFON</a>
+<h1>Omnifon FM-1 — Manual de Hardware / Hardware Manual</h1>
+<p><strong>Ing. Raul Pavon Sarrelangue (c. 1960–1981) · Recreacion DSP y Hardware: Lauro Robles (<code>@laurorobles</code>, Extasis Records)</strong></p>
+<div class="figs"><figure class="shot"><img src="img/omnifon-fm1-matrix.png" alt="Omnifon FM-1 CRT](img/omnifon-fm1-screen.png) ![Icofon X-Y](img/omnifon-fm1-icofon.png) ![Pin Matrix" loading="lazy"><figcaption>Omnifon FM-1 CRT](img/omnifon-fm1-screen.png) !<a href="img/omnifon-fm1-icofon.png">Icofon X-Y</a> ![Pin Matrix</figcaption></figure></div>
+<hr>
+<h2 id="espanol-guia-rapida-de-controles-en-el-m-vave-fm-1">Espanol — Guia Rapida de Controles en el M-VAVE FM-1</h2>
+<p>El firmware <strong>Omnifon FM-1</strong> ejecuta los <strong>14 modulos completos</strong> del sintetizador modular Omnifon a <code>44,118 Hz</code> / <code>24-bit</code> estereo con audio digital directo por USB-C, entrada TRS MIDI, USB-MIDI y persistencia en memoria flash.</p>
+<h3 id="s1">1. Navegacion por los 9 Modulos (Botones Superiores)</h3>
+<ul><li><strong><code>HOME</code> (CRT / Icofon 1976):</strong> Monitor de osciloscopio de fosforo verde con riel de 10 LEDs del secuenciador. Presiona <code>HOME</code> una segunda vez (o <code>REC</code>) para alternar al modo vectorial Lissajous X-Y en homenaje al <em>Icofon</em> (1976) de Raul Pavon. - Perillas <code>K1..K4</code>: <code>CENTRO</code> (Filtro-V), <code>MOD.CV</code>, <code>RELOJ/TEMPO</code>, <code>REVERB</code>.</li><li><strong><code>SEL</code> (Oscilador 1 &amp; 2):</strong> Osciladores de rango extendido (<code>5 Hz – 20 kHz</code>) con las 4 formas de onda simultaneas (<code>SEN</code>, <code>TRI</code>, <code>RMP</code>, <code>PUL</code>). Presiona <code>SEL</code> de nuevo para cambiar entre <code>OSC 1</code> y <code>OSC 2</code>; presiona <code>REC</code> para conmutar FM <strong>Directa</strong> vs. <strong>Rectificada</strong>. - Perillas <code>K1..K4</code>: <code>FRECUEN.</code>, <code>AJ.FINO</code>, <code>ANCHO</code>, <code>MOD.FM</code>.</li><li><strong><code>ENV</code> (Integrador Envolvente &amp; Envolvedor):</strong> Generador trapezoidal exponencial Ataque-Duracion-Decaimiento. Presiona <code>ENV</code> o <code>REC</code> para alternar entre disparo externo y <strong>auto-ciclo LFO</strong>. - Perillas <code>K1..K4</code>: <code>ATAQUE</code>, <code>DURACION</code>, <code>DECAIM.</code>, <code>ENV.VCA</code>.</li><li><strong><code>LFO</code> (Filtro-V &amp; Ruidor):</strong> Filtro multimodo ZDF resonante (<code>5 Hz – 15 kHz</code>) con salidas simultaneas <code>BAJ</code>, <code>BAN</code>, <code>ALT</code> y generador de ruido blanco/rosa. - Perillas <code>K1..K4</code>: <code>CENTRO</code>, <code>ANCHO Q</code>, <code>MOD.CV</code>, <code>NIV.BASE</code>.</li><li><strong><code>ARP</code> (Filtro-O — 10 Octavas):</strong> Banco fijo de 10 filtros pasa-banda por octava (<code>25 Hz</code> a <code>13 kHz</code>). Gira <code>SELECT</code> para elegir el par de bandas activas. - Perillas <code>K1..K4</code>: <code>Banda A</code>, <code>Banda B</code>, <code>CORTE</code>, <code>SUMA</code>.</li><li><strong><code>FX</code> (Modulador Anular &amp; Reverberal):</strong> Multiplicador de cuatro cuadrantes y tanque de reverberacion de resortes. - Perillas <code>K1..K4</code>: <code>ANULAR</code>, <code>REV.INT</code>, <code>REV.TMP</code>, <code>PORTAM.</code>.</li><li><strong><code>SEQ</code> (Secuenciador 3x10 Polimetrico):</strong> 10 pasos con 2 filas CV + compuertas individuales + ciclo polimetrico (<code>1..10</code> pasos). Gira <code>SELECT</code> para elegir el paso <code>1..10</code>, gira <code>ALGORITHM</code> (o manten <code>REC</code> + primeras 10 teclas blancas) para activar/desactivar compuertas. - Perillas <code>K1..K4</code>: <code>FILA 1</code> (semitonos), <code>FILA 2</code> (CV %), <code>CICLO</code> (<code>1p..10p</code>), <code>RELOJ</code>.</li><li><strong><code>EDIT</code> (Matriz de Alambrado / Pin Matrix):</strong> Conecta libremente cualquiera de las <strong>27 salidas</strong> a cualquiera de las <strong>22 entradas</strong> del rack modular. - <code>K1</code> (o <code>SELECT</code>): elige <code>DESTINO</code> (entrada). - <code>K2</code> (o <code>ALGORITHM</code>): elige <code>ORIGEN</code> (salida). - Presiona <strong><code>REC</code></strong> (o gira <code>K3</code>) para <strong>conectar o desconectar</strong> el cable virtual.</li><li><strong><code>GLO</code> (Reloj, MIDI Sync &amp; Sistema):</strong> Configura sincronia libre o divisiones ritmicas (<code>1/4</code> a <code>1/32</code> con reloj interno o MIDI Clock externo <code>24 PPQN</code>) y volumen maestro.</li></ul>
+<h3 id="s2">2. Controles Globales y Guardado</h3>
+<ul><li><strong>Perilla <code>PRESETS</code>:</strong> Explora el catalogo de <strong>25 parches historicos y experimentales</strong> (iniciando siempre en <strong><code>01 Fig. IV.38</code></strong>).</li><li><strong>Boton <code>PLAY</code>:</strong> Inicia o pausa el <code>Pulsador</code> y reinicia el <code>Secuenciador</code> al paso 1.</li><li><strong>Botones <code>OCT-</code> / <code>OCT+</code>:</strong> Desplazan el teclado capacitivo de 27 teclas (<code>-2</code> a <code>+2</code> octavas; presiona ambos para <code>0</code>).</li><li><strong>Boton <code>SAVE</code>:</strong> Un toque guarda tu parche actual en la memoria Flash del FM-1. <strong>Mantener presionado <code>SAVE</code> por 1.2 segundos</strong> restaura el parche actual a su receta de fabrica.</li></ul>
+<h3 id="s3">3. Instalacion Segura y Restauracion al Firmware Original M-VAVE</h3>
+<ol><li>Conecta tu <strong>M-VAVE FM-1</strong> encendido por USB-C a tu computadora y abre el <strong><a href="../install/">Instalador Web</a></strong> en <strong>Google Chrome</strong> o <strong>Microsoft Edge</strong>.</li><li>Haz clic en <strong>Install Omnifon</strong> y autoriza el acceso Web MIDI. La pantalla del FM-1 mostrara la barra de progreso y reiniciara directamente en <code>01 Fig. IV.38</code>.</li><li><strong>Como volver al firmware de fabrica M-VAVE (V15):</strong> El instalador conserva el cargador seguro <code>felucca-bsp</code>. En cualquier momento puedes abrir el mismo <strong><a href="../install/">Instalador Web</a></strong> y elegir la opcion de restaurar el firmware original de M-VAVE, o encender el FM-1 manteniendo presionado <code>OCT-</code> para entrar en modo rescate (<code>Rescue</code>).</li></ol>
+<hr>
+<h2 id="english-hardware-quick-reference">English — Hardware Quick Reference</h2>
+<p><strong>Omnifon FM-1</strong> runs all <strong>14 analog-modeled modules</strong> of Raul Pavon's pioneering Mexican modular synthesizer natively on the M-VAVE FM-1 (<code>44.1 kHz</code> / <code>24-bit</code> stereo DAC + USB-C digital audio &amp; MIDI):</p>
+<ul><li><strong>Top Row Buttons select Pages:</strong> <code>HOME</code> (CRT Scope &amp; <em>Icofon</em> 1976 X-Y Lissajous), <code>SEL</code> (Oscilador 1/2), <code>ENV</code> (Integrador Envelope), <code>LFO</code> (Filtro-V &amp; Ruidor), <code>ARP</code> (10-Band Filtro-O), <code>FX</code> (Ring Modulator &amp; Reverberal), <code>SEQ</code> (3x10 Polymetric Sequencer), <code>EDIT</code> (27x22 Modular Pin Matrix), <code>GLO</code> (Clock / MIDI Sync).</li><li><strong><code>PRESETS</code> Encoder:</strong> Browses all <strong>25 factory patches</strong> (<code>01 Fig. IV.38</code> through <code>25 Caos FM</code>).</li><li><strong><code>KNOB 1–4</code>:</strong> Control the 4 parameters displayed along the bottom vintage bakelite dial strip.</li><li><strong><code>PLAY</code>:</strong> Starts/pauses the master <code>Pulsador</code> clock. <strong><code>SAVE</code>:</strong> Tap to save state to Flash; hold 1.2 s to reload factory patch defaults.</li><li><strong>MIDI CC Map:</strong> <code>CC 1</code> Mod Wheel, <code>CC 5</code> Portamento, <code>CC 7</code> Master Volume, <code>CC 71</code> Filter Q (<code>Ancho</code>), <code>CC 72</code> Decay, <code>CC 73</code> Attack, <code>CC 74</code> Filter Cutoff (<code>Centro</code>), <code>CC 91</code> Spring Reverb Mix, <code>Program Change 0–24</code>, plus 24 PPQN MIDI Clock.</li></ul>
+</main>
+</div>
+</body>
+</html>

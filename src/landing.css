@@ -744,12 +744,12 @@ button {
   color: #8f8a7d;
 }
 
-/* ── 4-Screenshot Filmstrip */
+/* ── 5-Screenshot Filmstrip */
 .screenshot-strip {
   margin-top: 20px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .shot-thumb {
@@ -1418,8 +1418,8 @@ button {
 /* ── SECTION 5: Modern Plugin Download Matrix */
 .dl-matrix {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .os-card {

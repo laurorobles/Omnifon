@@ -1,22 +1,23 @@
-# Omnifón · El Primer Sintetizador Mexicano (Web · VST3/AU · VCV Rack 2 · Cardinal)
+# Omnifón · El Primer Sintetizador Mexicano (Web · VST3/AU · VCV Rack 2 · Cardinal · M-VAVE FM-1)
 
 [![Sitio Oficial & Sintetizador Web](https://img.shields.io/badge/Sitio_Oficial_&_Sintetizador_Web-Tocar_Ahora-2f5d3a?style=for-the-badge)](https://laurorobles.github.io/Omnifon/)
 [![Descargar VST3 / AU / VCV Rack](https://img.shields.io/badge/Descargar_VST3_·_AU_·_VCV_Rack-Mac_·_Win_·_Linux-7a3e1d?style=for-the-badge)](https://github.com/laurorobles/Omnifon/releases/latest)
+[![Firmware M-VAVE FM-1](https://img.shields.io/badge/Hardware_M--VAVE_FM--1-Emulador_&_Instalador_USB-b85c24?style=for-the-badge)](https://laurorobles.github.io/Omnifon/fm1/emu/)
 [![License: MIT](https://img.shields.io/badge/Licencia-MIT-4a4740?style=for-the-badge)](./LICENSE)
 [![Version](https://img.shields.io/badge/Versión-2.1.0-6a5842?style=for-the-badge)](./CHANGELOG.md)
 [![Idiomas](https://img.shields.io/badge/Idiomas-ES_%7C_EN-3b2a1d?style=for-the-badge)](https://laurorobles.github.io/Omnifon/)
 [![Built with Antigravity](https://img.shields.io/badge/Desarrollado_con-Antigravity_%2B_Gemini_Neon_%26_Carbon-1f3a52?style=for-the-badge)](https://github.com/laurorobles/Omnifon)
 
-> **Ecosistema abierto de reconstrucción modular en DSP (`Web Audio`, `VST3 / AU / Standalone` en C++20/JUCE 8, y colección Eurorack de `12 módulos` para `VCV Rack 2` y `DISTRHO Cardinal`) del primer sintetizador analógico diseñado y construido en México por el Ing. Raúl Pavón Sarrelangue (c. 1960–1964 / CENIDIM 1981).**  
+> **Ecosistema abierto de reconstrucción modular en DSP (`Web Audio`, `VST3 / AU / Standalone` en C++20/JUCE 8, colección Eurorack de `12 módulos` para `VCV Rack 2` y `DISTRHO Cardinal`, y firmware nativo en coma flotante para el sintetizador físico `M-VAVE FM-1`) del primer sintetizador analógico diseñado y construido en México por el Ing. Raúl Pavón Sarrelangue (c. 1960–1964 / CENIDIM 1981).**  
 > Desarrollado por **Lauro Robles** ([@laurorobles](https://www.instagram.com/laurorobles/)) · **Extasis Records** ([@extasisrecords](https://extasisrecords.bandcamp.com)), utilizando **Google Antigravity + Gemini Neon y Carbon**.
 
 <p align="center">
-  <strong>🌐 <a href="https://laurorobles.github.io/Omnifon/">Sitio Oficial</a> · 🎹 <a href="https://laurorobles.github.io/Omnifon/app.html">Tocar Versión Virtual (Web App)</a> · ⬇️ <a href="https://github.com/laurorobles/Omnifon/releases/latest">Descargas v2.1.0 (VST3 / AU / VCV Rack)</a> · 📖 <a href="https://laurorobles.github.io/Omnifon/investigacion.html">Investigación Documental</a></strong>
+  <strong>🌐 <a href="https://laurorobles.github.io/Omnifon/">Sitio Oficial</a> · 🎹 <a href="https://laurorobles.github.io/Omnifon/app.html">Tocar Versión Virtual (Web App)</a> · ⚡ <a href="https://laurorobles.github.io/Omnifon/fm1/emu/">Emulador &amp; Firmware M-VAVE FM-1</a> · ⬇️ <a href="https://github.com/laurorobles/Omnifon/releases/latest">Descargas v2.1.0 (VST3 / AU / VCV / FM-1)</a> · 📖 <a href="https://laurorobles.github.io/Omnifon/investigacion.html">Investigación Documental</a></strong>
 </p>
 
 ---
 
-## Galería de las 4 Ediciones Oficiales (`v2.1.0`)
+## Galería de las 5 Ediciones Oficiales (`v2.1.0`)
 
 <table>
   <tr>
@@ -51,6 +52,15 @@
       <p align="center"><sub>Paneles SVG 100% vectoriales en curvas <code>&lt;path&gt;</code> para NanoVG (temas claro y oscuro), C++11 estricto sin dependencias externas y licencia libre <code>MIT</code> lista para Cardinal.</sub></p>
     </td>
   </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3 align="center">5 · Edición Hardware Portátil M-VAVE FM-1 (Firmware Nativo AC791N 24-bit &amp; Emulador WebAssembly)</h3>
+      <a href="https://laurorobles.github.io/Omnifon/fm1/emu/">
+        <img src="./docs/images/omnifon-fm1-screenshot.png" alt="Omnifón corriendo en el sintetizador hardware portátil M-VAVE FM-1 con pantalla CRT 240x240 y 27 teclas" width="100%" />
+      </a>
+      <p align="center"><sub>Los 14 módulos completos en C99 <code>32-bit float</code> con acelerador FPU/<code>copex</code> a <code>44.1 kHz / 24-bit</code> + Audio USB-C, 9 pantallas (CRT / Lissajous <em>Icofón</em> 1976, <code>Filtro-O</code> de 10 octavas, <code>Secuenciador 3×10</code> y Matriz de Alambrado), 25 parches y <strong><a href="https://laurorobles.github.io/Omnifon/fm1/install/">flasheo USB Web MIDI en 1 clic</a></strong>.</sub></p>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -79,6 +89,7 @@ Este proyecto ofrece tres ediciones sincronizadas de código abierto que preserv
 1. **Edición Web Interactiva (`Web Audio API` + `AudioWorklet` + `Web MIDI`):** Funciona al instante en cualquier navegador moderno en español e inglés (`ES / EN`), sin instalar nada.
 2. **Edición Nativa de Estudio (`C++20` + `JUCE 8`, 100% libre de WebView):** Plugin de 64 bits de alto rendimiento y cero asignaciones en el hilo de audio (`VST3`, `AU` y aplicación `Standalone`) verificado para **macOS Universal (`arm64` + `x86_64`)**, **Windows (`x64`)** y **Linux (`x64`)**, registrado bajo el fabricante **`Extasis Records`**.
 3. **Colección Modular Eurorack para VCV Rack 2 y Cardinal (`vcv/`, 12 módulos):** Paquete oficial **`ExtasisRecords-Omnifon`** (`.vcvplugin` para **macOS ARM64/x64**, **Windows x64** y **Linux x64**) con los 11 módulos del sistema de 1981 (polifonía de 16 voces, temas de panel claro y oscuro, presets de formantes vocales `.vcvm` y selección `.vcvs` de la *Figura IV.38*) más el módulo compacto **`Omnifón 60`** (voz completa semi-modular del prototipo de 1960–64).
+4. **Edición Hardware Portátil para M-VAVE FM-1 (`fm1/`, SoC JieLi AC791N):** Firmware completo en C99 `float` (`Omnifon-FM1-v2.1.0.fwsc`, construido sobre `fm1-base` / `felucca-bsp`) con audio digital estéreo de 24 bits + Audio/MIDI USB-C, 9 páginas táctiles en la pantalla `240 × 240` (monitor CRT / Lissajous X-Y *Icofón* 1976, matriz de alambrado interactiva `27 × 22`, `Filtro-O` de 10 bandas y `Secuenciador 3×10`), **emulador WebAssembly en vivo** ([`/fm1/emu/`](https://laurorobles.github.io/Omnifon/fm1/emu/)) e **instalador USB Web MIDI de 1 clic** ([`/fm1/install/`](https://laurorobles.github.io/Omnifon/fm1/install/)) con restauración segura al firmware original de M-VAVE.
 
 ---
 

@@ -50,6 +50,7 @@ function getEditions(l: Lang): EditionItem[] {
     web: `${BASE}screenshots/omnifon-web-screenshot.png`,
     vcv: `${BASE}screenshots/omnifon-vcv-screenshot.png`,
     card: `${BASE}screenshots/omnifon-cardinal-screenshot.png`,
+    fm1: `${BASE}screenshots/omnifon-fm1-screenshot.png`,
   };
   if (l === 'en') {
     return [
@@ -124,6 +125,24 @@ function getEditions(l: Lang): EditionItem[] {
         primaryHref: 'https://github.com/laurorobles/Omnifon/tree/main/vcv',
         secondaryText: '⬇ Download Packages',
         secondaryHref: '#descargas',
+      },
+      {
+        tab: 'M-VAVE FM-1 (Hardware)',
+        shortName: 'M-VAVE FM-1 · Hardware',
+        badge: 'POCKET SYNTH FIRMWARE · AC791N FPU · 24-BIT',
+        title: 'M-VAVE FM-1 Pocket Hardware Edition',
+        desc: 'Flash Raúl Pavón’s complete 14-module synthesizer onto the pocket M-VAVE FM-1 hardware synth (or play the exact firmware right in your browser). Engineered in native 32-bit float with green-phosphor CRT & Icofón (1976) Lissajous monitor, interactive Pin Matrix patchbay, and 1-click Chrome USB-MIDI installer.',
+        img: imgs.fm1,
+        bullets: [
+          'All 14 modules & 25 factory patches (starting on 01 Fig. IV.38) in 44.1 kHz / 24-bit stereo + USB-C Audio',
+          '9 hardware screens on the 240×240 TFT: CRT/Icofón X-Y, Dual VCOs, Filtro-O 10-band bank, 3×10 Sequencer & Pin Matrix',
+          '27 velocity-sensitive keys, TRS & USB MIDI In/Out, MIDI Clock sync, and NOR Flash patch saving',
+          '1-click Chrome / Edge Web MIDI USB flasher with automatic backup & safe rollback to M-VAVE stock firmware',
+        ],
+        primaryText: '▶ Try FM-1 Emulator',
+        primaryHref: './fm1/emu/',
+        secondaryText: '⚡ 1-Click USB Flasher',
+        secondaryHref: './fm1/install/',
       },
     ];
   }
@@ -200,6 +219,24 @@ function getEditions(l: Lang): EditionItem[] {
       primaryHref: 'https://github.com/laurorobles/Omnifon/tree/main/vcv',
       secondaryText: '⬇ Ver Descargas',
       secondaryHref: '#descargas',
+    },
+    {
+      tab: 'M-VAVE FM-1 (Hardware)',
+      shortName: 'M-VAVE FM-1 · Hardware',
+      badge: 'FIRMWARE PORTÁTIL · AC791N FPU · 24-BIT',
+      title: 'Edición Hardware Portátil para M-VAVE FM-1',
+      desc: 'Instala los 14 módulos completos del Omnifón de Raúl Pavón en el sintetizador portátil M-VAVE FM-1 (o prueba el firmware exacto aquí mismo en el emulador WebAssembly). Programado en coma flotante nativa con monitor CRT / Lissajous X-Y (Icofón, 1976), matriz de alambrado interactiva e instalador USB-MIDI de 1 clic.',
+      img: imgs.fm1,
+      bullets: [
+        'Los 14 módulos y 25 parches de fábrica (iniciando en 01 Fig. IV.38) a 44.1 kHz / 24-bit estéreo + Audio USB-C',
+        '9 pantallas de hardware en 240×240 px: CRT/Icofón X-Y, Osciladores, Filtro-O de 10 octavas, Secuenciador 3×10 y Matriz',
+        'Teclado capacitivo de 27 teclas con velocidad, TRS/USB MIDI, MIDI Clock y guardado en memoria Flash',
+        'Instalador Web USB-MIDI en 1 clic desde Chrome/Edge con respaldo y retorno seguro al firmware original M-VAVE',
+      ],
+      primaryText: '▶ Probar Emulador FM-1',
+      primaryHref: './fm1/emu/',
+      secondaryText: '⚡ Instalador USB (1 Clic)',
+      secondaryHref: './fm1/install/',
     },
   ];
 }
@@ -636,6 +673,10 @@ function renderLanding(): void {
             <span>⬇</span>
             <span>${isEn ? 'VCV Rack 2 & Cardinal (12 Modules)' : 'VCV Rack 2 y Cardinal (12 Módulos)'}</span>
           </a>
+          <a href="./fm1/emu/" class="btn btn-glass">
+            <span>🎹</span>
+            <span>${isEn ? 'M-VAVE FM-1 Hardware & Emulator' : 'Hardware M-VAVE FM-1 y Emulador'}</span>
+          </a>
         </div>
 
         <div class="hero-quick-formats" aria-label="Direct platform links">
@@ -645,6 +686,7 @@ function renderLanding(): void {
           <a href="${REL}/Omnifon-v2.1.0-Windows-x64-VST3-Standalone.zip">🪟 Windows VST3 · Exe</a>
           <a href="${REL}/Omnifon-v2.1.0-Linux-x64-VST3-Standalone.zip">🐧 Linux VST3 · App</a>
           <a href="#descargas">🎛 VCV Rack 2 &amp; Cardinal</a>
+          <a href="./fm1/install/">⚡ ${isEn ? 'M-VAVE FM-1 USB Flasher' : 'Firmware M-VAVE FM-1'}</a>
           <a href="#investigacion">📚 ${isEn ? 'Research & History' : 'Investigación Completa'}</a>
         </div>
 
@@ -663,6 +705,7 @@ function renderLanding(): void {
               <span class="format-chip">Standalone</span>
               <span class="format-chip">VCV Rack 2</span>
               <span class="format-chip">Cardinal</span>
+              <span class="format-chip">M-VAVE FM-1</span>
               <span class="format-chip">Web Audio</span>
             </div>
           </div>
@@ -675,11 +718,11 @@ function renderLanding(): void {
       <div class="lp-container">
         <div class="sec-header">
           <p class="sec-kicker">${isEn ? 'Screenshots & Editions · Unified DSP Core' : 'Capturas y Ediciones · Motor DSP Unificado'}</p>
-          <h2 class="sec-title">${isEn ? 'Four Editions. Every Studio Environment.' : 'Cuatro Ediciones. Todos los Entornos de Estudio.'}</h2>
+          <h2 class="sec-title">${isEn ? 'Five Editions. From Browser & DAW to Pocket Hardware.' : 'Cinco Ediciones. Del Navegador y el DAW al Hardware Portátil.'}</h2>
           <p class="sec-desc">
             ${isEn
-              ? 'Explore official screenshots and specifications across the native DAW plugin, the zero-install Web Audio instrument, and the 12-module Eurorack suites for VCV Rack 2 and Cardinal.'
-              : 'Explora las capturas oficiales y especificaciones del plugin nativo para DAW, la versión virtual en navegador y la colección de 12 módulos Eurorack para VCV Rack 2 y Cardinal.'}
+              ? 'Explore official screenshots and specifications across the native DAW plugin, the zero-install Web Audio instrument, the 12-module Eurorack suites for VCV Rack 2 & Cardinal, and the custom hardware firmware for the M-VAVE FM-1.'
+              : 'Explora las capturas oficiales y especificaciones del plugin nativo para DAW, la versión virtual en navegador, la colección de 12 módulos Eurorack para VCV Rack 2 y Cardinal, y el firmware para el sintetizador físico M-VAVE FM-1.'}
           </p>
         </div>
 
@@ -980,6 +1023,26 @@ function renderLanding(): void {
               <a href="${REL}/ExtasisRecords-Omnifon-2.1.0-lin-x64.vcvplugin" class="os-dl-btn">
                 <span>⬇ VCV Rack (x64)</span>
                 <small>.vcvplugin</small>
+              </a>
+            </div>
+          </div>
+
+          <div class="os-card featured">
+            <span class="os-kicker">Pocket Synth · AC791N 24-bit</span>
+            <h3>🎹 M-VAVE FM-1</h3>
+            <p class="os-meta">${isEn ? 'Custom hardware firmware with 14 modules, CRT/Icofón X-Y scope, Pin Matrix & 1-click USB Web MIDI flasher.' : 'Firmware nativo con los 14 módulos, monitor CRT/Icofón X-Y, matriz de alambrado e instalador USB Web MIDI.'}</p>
+            <div class="os-links">
+              <a href="./fm1/install/" class="os-dl-btn primary">
+                <span>⚡ ${isEn ? '1-Click USB Installer' : 'Instalador USB Web'}</span>
+                <small>CHROME / EDGE</small>
+              </a>
+              <a href="./fm1/emu/" class="os-dl-btn">
+                <span>▶ ${isEn ? 'FM-1 Emulator' : 'Emulador Web'}</span>
+                <small>WASM</small>
+              </a>
+              <a href="${REL}/Omnifon-FM1-v2.1.0.fwsc" class="os-dl-btn">
+                <span>⬇ Firmware v2.1.0</span>
+                <small>.fwsc</small>
               </a>
             </div>
           </div>
