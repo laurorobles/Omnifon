@@ -8,6 +8,7 @@
 #include "plat.h"
 
 #define APP_NAME "OMNIFON"
+#define APP_SPLASH
 #define APP_SPLASH_RGB RGB(224, 150, 72)
 #define APP_BLOCK 128u                   /* 2.9 ms blocks at 44.1 kHz: snappy MIDI & UI */
 #define APP_CANVAS_PX (240u * 150u)      /* 150-row main canvas in .pool SRAM */
@@ -18,6 +19,7 @@ enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_BLE, OBJ_NOBJ };
 #define APP_STORE_MAP {0xFC000u, 0xDC000u, 0xDE000u}
 
 /* Platform callbacks */
+void app_splash(void);
 void app_init(void);
 void app_render(int32_t *lr, uint32_t n, uint32_t master_q12);
 void app_panic(void);

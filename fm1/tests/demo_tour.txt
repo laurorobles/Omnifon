@@ -1,5 +1,6 @@
 # Automated Host Simulation & Visual Verification Script for Omnifón FM-1
 master 3400
+splashshot 00_splash_extasis.png
 wav omnifon_fig38.wav
 wait 2800
 

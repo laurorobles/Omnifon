@@ -7,6 +7,7 @@
  */
 #include "fastmath.h"
 #include "dsp/omnifon_dsp.h"
+#include "extasis_logo.h"
 
 /* ── CENIDIM 1981 Hardware Color Palette (RGB565) */
 #define C_WALNUT      RGB(38, 25, 16)
@@ -1281,6 +1282,24 @@ static void draw_knob_strip(uint32_t now) {
         text_center(cx, 48, &FONT_XS, val, C_PLATE);
     }
     cv_blit(0, KNB_Y);
+}
+
+/* ── Boot Splash Screen with Extasis Records Logo (240x240) */
+void app_splash(void) {
+    const uint16_t bg = RGB(26, 17, 11);
+    int32_t lx = (240 - EXTASIS_LOGO_W) / 2;
+    int32_t ly = 16;
+
+    lcd_fill(0, 0, 240, 240, bg);
+    lcd_blit(lx, ly, EXTASIS_LOGO_W, EXTASIS_LOGO_H, EXTASIS_LOGO_PX);
+
+    /* Bottom title & credits strip on dark walnut */
+    cv_begin(240, 88, bg);
+    cv_rect(28, 4, 184, 1, C_WALNUT_HI);
+    text_center(120, 12, &FONT_M, "OMNIFON FM-1", C_AMBER_HI);
+    text_center(120, 41, &FONT_XS, "RAUL PAVON (1960-1981)", C_PLATE);
+    text_center(120, 60, &FONT_T, "EXTASIS RECORDS / @LAUROROBLES", C_INK_SOFT);
+    cv_blit(0, 152);
 }
 
 /* ── fm1-base Lifecycle Entry Points */
