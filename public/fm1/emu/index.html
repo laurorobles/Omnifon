@@ -1,21 +1,37 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: MPL-2.0
      Copyright (C) 2026 Charles Vestal -->
-<html lang="en">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OMNIFON in the browser</title>
-<meta name="description" content="OMNIFON for the M-VAVE FM-1, in the browser: the same code the FM-1 runs.">
+<title>Omnifón FM-1 · Emulador Interactivo de Hardware & Manual en Vivo</title>
+<meta name="description" content="Omnifón FM-1 en el navegador: emulador WebAssembly del mismo firmware que corre en el sintetizador portátil M-VAVE FM-1.">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
-/* light: --muted, --accent and --teal darkened just enough for 4.5:1 on the cream */
-:root { --ground: #faf4e8; --ink: #48392f; --muted: #6e5c4b; --rule: #e6dccb; --accent: #b84a1e; --teal: #1b776e; --card: #fffaf1;
+/* Omnifón Studio Dark Palette by default */
+:root { --ground: #111013; --ink: #f4efe3; --muted: #b3aa98; --rule: #2f2a24; --accent: #ea9f50; --teal: #4ade80; --card: #1a181d;
+        --bad: #ff8a73; --focus: #f3ac60; color-scheme: dark;
+        --panel-lit: #ea9f50; --panel-lit-ink: #1b1106; --panel-lit-white: #f6c992; --panel-lit-black: #4ade80; --panel-dim: #5e3d20; }
+:root[data-theme="light"] { --ground: #faf4e8; --ink: #48392f; --muted: #6e5c4b; --rule: #e6dccb; --accent: #b84a1e; --teal: #1b776e; --card: #fffaf1;
         --bad: #a3271b; --focus: #1f6fd1; color-scheme: light; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --ground: #1c1814; --ink: #f2e8d8; --muted: #b3a28e; --rule: #3a322a; --accent: #f28a5a; --teal: #4cc3b6; --card: #26201b; --bad: #ff8a73; --focus: #79adff; color-scheme: dark; }
-}
-:root[data-theme="dark"] { --ground: #1c1814; --ink: #f2e8d8; --muted: #b3a28e; --rule: #3a322a; --accent: #f28a5a; --teal: #4cc3b6; --card: #26201b; --bad: #ff8a73; --focus: #79adff; color-scheme: dark; }
+body.embed { background: transparent; padding: 6px 8px 10px; }
+body.embed > header, body.embed #speak, body.embed .turn { display: none !important; }
+body.embed .bar { margin-top: .55rem; font-size: .84rem; justify-content: center; }
+.top-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.nav-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .78rem; border-radius: 8px; text-decoration: none;
+            font-size: .86rem; font-weight: 600; background: var(--card); color: var(--ink); border: 1px solid var(--rule); }
+.nav-pill:hover { border-color: var(--accent); }
+.nav-pill.amber { background: linear-gradient(180deg, #ea9f50 0%, #c87428 100%); color: #140c04; border-color: rgba(255,220,175,.45); }
+.lang-toggle { display: inline-flex; border-radius: 7px; overflow: hidden; border: 1px solid var(--rule); background: var(--card); }
+.lang-toggle button { border: 0; background: transparent; color: var(--muted); font: 600 .8rem "Barlow", sans-serif; padding: .32rem .6rem; cursor: pointer; }
+.lang-toggle button.active { background: var(--accent); color: #160d04; }
+.guide-strip { max-width: 1040px; margin: 1.3rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: .7rem; }
+body.embed .guide-strip { display: none; }
+.guide-card { background: var(--card); border: 1px solid var(--rule); border-radius: 11px; padding: .75rem .9rem; cursor: pointer; text-align: left; color: var(--ink); font: inherit; transition: border-color .15s, transform .15s; }
+.guide-card:hover, .guide-card.active { border-color: var(--accent); transform: translateY(-1px); }
+.guide-card strong { display: block; color: var(--accent); font: 700 .95rem "Barlow Semi Condensed", sans-serif; letter-spacing: .04em; margin-bottom: .18rem; }
+.guide-card span { display: block; font-size: .82rem; color: var(--muted); line-height: 1.42; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 body { background: var(--ground); color: var(--ink); margin: 0; padding-inline: 16px; padding-block: 28px 48px;
@@ -82,7 +98,18 @@ kbd { font: 600 .85em ui-monospace, Menlo, monospace; background: var(--card); b
 </head>
 <body>
 <header>
-  <h1>OMNIFON</h1>
+  <h1>OMNIFÓN FM-1</h1>
+  <p id="hdr-sub">Raúl Pavón Sarrelangue (1960–1981) · Emulador Hardware en Vivo</p>
+  <nav class="top-nav" aria-label="Omnifón FM-1 navigation">
+    <a class="nav-pill" href="../../" id="nav-home">← Sitio Principal</a>
+    <a class="nav-pill amber" href="../install/" id="nav-install">⚡ Instalar por USB al FM-1</a>
+    <a class="nav-pill" href="../manual/" id="nav-manual">📖 Manual FM-1</a>
+    <a class="nav-pill" href="../firmware/omnifon-2.1.0.fwsc" id="nav-fwsc">⬇ .fwsc</a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" data-emu-lang="es" class="active">ES</button>
+      <button type="button" data-emu-lang="en">EN</button>
+    </div>
+  </nav>
 </header>
 <main>
 <h2 class="sr">The FM-1</h2>
@@ -128,6 +155,7 @@ kbd { font: 600 .85em ui-monospace, Menlo, monospace; background: var(--card); b
 <!-- what the screen says, for the computer's screen reader -->
 <div id="live-p" class="sr" aria-live="polite" aria-atomic="true"></div>
 <div id="live-a" class="sr" aria-live="assertive" aria-atomic="true"></div>
+<section class="guide-strip" id="guide-strip" aria-label="Interactive Hardware Manual"></section>
 </main>
 
 
@@ -797,8 +825,104 @@ $("reset").addEventListener("click", () => {
     location.reload();
   } else {
     $("reset").dataset.armed = "1";
-    $("reset").textContent = "Press again to forget everything";
+    $("reset").textContent = emuLang === "es" ? "Pulsa otra vez para reiniciar" : "Press again to forget everything";
   }
+});
+
+// ---------------------------------------------------------------- Omnifón Bilingual Guide + Embed postMessage Bridge
+const qs = new URLSearchParams(location.search);
+if (qs.get("embed") === "1") document.body.classList.add("embed");
+let emuLang = (qs.get("lang") === "en" || (qs.get("lang") !== "es" && localStorage.getItem("omnifon:lang") === "en")) ? "en" : "es";
+
+const GUIDE_ITEMS = {
+  es: [
+    { btn: "HOME", title: "HOME · Monitor CRT & Icofón X-Y", desc: "Osciloscopio de fósforo verde + 10 LEDs. Pulsa HOME otra vez para modo vectorial Lissajous X-Y (1976)." },
+    { btn: "SEL",  title: "SEL · Oscilador 1 & 2 (5Hz–20kHz)", desc: "4 ondas simultáneas (SEN, TRI, RMP, PUL). Pulsa SEL para alternar OSC 1/2 y REC para FM Rectificada." },
+    { btn: "ENV",  title: "ENV · Integrador Envolvente", desc: "Curva trapezoidal Ataque-Duración-Decaimiento (5ms–5s) y VCA Envolvedor. REC activa auto-ciclo LFO." },
+    { btn: "LFO",  title: "LFO · Filtro-V & Ruidor", desc: "Filtro resonante multimodo (BAJ/BAN/ALT, 5Hz–15kHz) y generador de ruido blanco/rosa." },
+    { btn: "ARP",  title: "ARP · Filtro-O (10 Octavas)", desc: "Banco espectral fijo de 25 Hz a 13 kHz. Gira SELECT para elegir par de bandas; K3=Corte, K4=Suma." },
+    { btn: "FX",   title: "FX · Mod. Anular & Reverberal", desc: "Multiplicador de 4 cuadrantes y tanque de resortes CENIDIM 1981 + Portamento." },
+    { btn: "SEQ",  title: "SEQ · Secuenciador 3×10", desc: "10 pasos polimétricos (K3 elige ciclo 1..10p). Las 10 primeras teclas blancas muestran los pasos activos." },
+    { btn: "EDIT", title: "EDIT · Matriz de Alambrado", desc: "Conecta cualquiera de las 27 salidas (K2) a las 22 entradas (K1) y pulsa REC para tender/quitar cable." },
+    { btn: "GLO",  title: "GLO · Reloj & MIDI Sync", desc: "Sincronía libre o divisiones rítmicas (1/4–1/32), BPM maestro y volumen de salida." },
+  ],
+  en: [
+    { btn: "HOME", title: "HOME · CRT Scope & Icofón X-Y", desc: "Green phosphor waveform + 10-step LEDs. Tap HOME again for 1976 Icofón Lissajous X-Y vector mode." },
+    { btn: "SEL",  title: "SEL · Oscillator 1 & 2 (5Hz–20kHz)", desc: "4 simultaneous waves (SEN, TRI, RMP, PUL). Tap SEL to toggle OSC 1/2; REC for Rectified FM." },
+    { btn: "ENV",  title: "ENV · Envelope Integrator", desc: "Exponential Attack-Duration-Decay trapezoid (5ms–5s) & VCA depth. REC toggles LFO self-cycling." },
+    { btn: "LFO",  title: "LFO · Filtro-V & Noise", desc: "Multi-mode ZDF resonant filter (LP/BP/HP, 5Hz–15kHz) plus calibrated white/pink noise." },
+    { btn: "ARP",  title: "ARP · Filtro-O (10 Octaves)", desc: "Fixed 10-band octave bank (25 Hz–13 kHz). Spin SELECT to pick band pair; K3=Tilt, K4=Sum." },
+    { btn: "FX",   title: "FX · Ring Mod & Reverberal", desc: "Four-quadrant ring modulator, CENIDIM 1981 spring tank, and keyboard Portamento." },
+    { btn: "SEQ",  title: "SEQ · 3×10 Polymetric Sequencer", desc: "10 steps with 2 CV rows + K3 cycle length (1..10p). First 10 white keys light active steps." },
+    { btn: "EDIT", title: "EDIT · Modular Pin Matrix", desc: "Patch any of 27 outputs (K2) into 22 inputs (K1) and tap REC to connect or unpatch cables." },
+    { btn: "GLO",  title: "GLO · Clock & MIDI Sync", desc: "Free-running clock or rhythmic divisions (1/4–1/32), master BPM, and output level." },
+  ],
+};
+
+async function ensurePowered() {
+  if (!node && !$("go").disabled) await switchOn();
+}
+
+async function triggerPanelAction(cmd) {
+  await ensurePowered();
+  if (!node) return;
+  if (cmd.btn && buttons[cmd.btn]) {
+    const bit = buttons[cmd.btn].bit;
+    holdDown("ext-" + cmd.btn, "btn", bit);
+    setTimeout(() => letGo("ext-" + cmd.btn), 95);
+  }
+  if (cmd.enc && knobs[cmd.enc] && cmd.delta) {
+    turn(knobs[cmd.enc], cmd.delta);
+  }
+  if (typeof cmd.key === "number" && keys[cmd.key]) {
+    holdDown("ext-k" + cmd.key, "key", cmd.key);
+    setTimeout(() => letGo("ext-k" + cmd.key), cmd.ms || 260);
+  }
+}
+
+function applyEmuLang(l) {
+  emuLang = l === "en" ? "en" : "es";
+  document.documentElement.lang = emuLang;
+  try { localStorage.setItem("omnifon:lang", emuLang); } catch {}
+  document.querySelectorAll("[data-emu-lang]").forEach((b) => b.classList.toggle("active", b.dataset.emuLang === emuLang));
+  const es = emuLang === "es";
+  if ($("hdr-sub")) $("hdr-sub").textContent = es ? "Raúl Pavón Sarrelangue (1960–1981) · Emulador Hardware & Manual en Vivo" : "Raúl Pavón Sarrelangue (1960–1981) · Live Hardware Emulator & Interactive Guide";
+  if ($("nav-home")) $("nav-home").textContent = es ? "← Sitio Principal" : "← Main Website";
+  if ($("nav-install")) $("nav-install").textContent = es ? "⚡ Instalar por USB al FM-1" : "⚡ Flash to FM-1 via USB";
+  if ($("nav-manual")) $("nav-manual").textContent = es ? "📖 Manual Completo" : "📖 Full Manual";
+  if (!node && !$("go").disabled) {
+    $("go").textContent = es ? "▶ Encender Omnifón FM-1" : "▶ Switch on Omnifón FM-1";
+    status.textContent = es ? "Apagado. Pulsa Encender o cualquier tarjeta del manual interactivo." : "Off. Press Switch on or any interactive guide card.";
+  } else if (node) {
+    status.textContent = es ? "Encendido · Audio 44.1 kHz en vivo." : "On · Live 44.1 kHz audio.";
+  }
+  $("mute").textContent = es ? "Silenciar" : "Mute";
+  $("session").textContent = es ? "Copiar sesión" : "Copy session";
+  if (!$("reset").dataset.armed) $("reset").textContent = es ? "Reinicio de fábrica" : "Factory reset";
+  const strip = $("guide-strip");
+  if (strip) {
+    strip.innerHTML = GUIDE_ITEMS[emuLang].map((g) =>
+      `<button type="button" class="guide-card" data-guide-btn="${g.btn}"><strong>${g.title}</strong><span>${g.desc}</span></button>`
+    ).join("");
+    strip.querySelectorAll("[data-guide-btn]").forEach((el) => {
+      el.addEventListener("click", () => {
+        strip.querySelectorAll(".guide-card").forEach((c) => c.classList.remove("active"));
+        el.classList.add("active");
+        triggerPanelAction({ btn: el.dataset.guideBtn });
+      });
+    });
+  }
+}
+
+document.querySelectorAll("[data-emu-lang]").forEach((b) => b.addEventListener("click", () => applyEmuLang(b.dataset.emuLang)));
+applyEmuLang(emuLang);
+
+window.addEventListener("message", (e) => {
+  const m = e.data;
+  if (!m || typeof m !== "object" || m.target !== "omnifon-fm1-emu") return;
+  if (m.lang) applyEmuLang(m.lang);
+  if (m.powerOn) ensurePowered();
+  if (m.cmd) triggerPanelAction(m.cmd);
 });
 </script>
 </body>

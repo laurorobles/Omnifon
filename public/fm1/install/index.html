@@ -4,26 +4,43 @@
      Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
      A firmware's installer page: Felucca's (by way of X0X and FoMni-1), English first. tools/make_site.py fills in
      the firmware's name, source and credits ({{...}}) and inlines fm1pkg.js, fm1ota.js and the package's metadata. -->
-<html lang="en">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install · OMNIFON</title>
+<title>Instalar Omnifón FM-1 · Flasheador USB Web MIDI Directo</title>
 <style>
-  /* light: the coral and the dim brown darkened just enough for 4.5:1 on the cream (and white on the coral) */
-  :root { --bg: #faf4e8; --fg: #48392f; --dim: #6e5c4b; --accent: #b84a1e; --on-accent: #fff; --bad: #a3271b; --focus: #1f6fd1; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #1c1814; --fg: #f2e8d8; --dim: #b3a28e; --accent: #f28a5a; --on-accent: #2a140a; --bad: #ff8a73; --focus: #79adff; }
-  }
-  :root[data-theme="dark"] { --bg: #1c1814; --fg: #f2e8d8; --dim: #b3a28e; --accent: #f28a5a; --on-accent: #2a140a; --bad: #ff8a73; --focus: #79adff; }
+  /* Omnifón Studio Dark Palette by default */
+  :root { --bg: #111013; --card: #1a181e; --rule: #2f2a24; --fg: #f4efe3; --dim: #b3aa98; --accent: #ea9f50; --on-accent: #140c04; --bad: #ff8a73; --focus: #f3ac60; }
+  :root[data-theme="light"] { --bg: #faf4e8; --card: #fffaf1; --rule: #e6dccb; --fg: #48392f; --dim: #6e5c4b; --accent: #b84a1e; --on-accent: #fff; --bad: #a3271b; --focus: #1f6fd1; }
   body { margin: 0; background: var(--bg); color: var(--fg);
-         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 520px; margin: 0 auto; padding: 48px 16px 0; }
-  footer { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 24px; font-weight: 600; margin: 0 0 24px; }
-  .lang { float: right; font-size: 13px; color: var(--dim); cursor: pointer; text-decoration: underline; background: none; padding: 4px 0; }
-  p { margin: 0 0 16px; }
-  button { font: inherit; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 8px 22px; cursor: pointer; }
+         font: 15.5px/1.58 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  body.embed { background: transparent; font-size: 14px; }
+  body.embed > footer, body.embed .top-bar { display: none !important; }
+  body.embed main { max-width: 100%; padding: 14px 16px 18px; display: flex; flex-direction: column; }
+  body.embed main > * { order: 10; }
+  body.embed h1 { font-size: 19px; margin: 0 0 8px; order: 1; }
+  body.embed #lang { display: none; }
+  body.embed p[data-t="intro"] { order: 2; margin-bottom: 10px; }
+  body.embed p:has(> #go) { order: 3; margin: 4px 0 8px; }
+  body.embed #go { width: 100%; padding: 12px 24px; font-size: 15.5px; }
+  body.embed progress#bar { order: 4; margin-top: 8px; }
+  body.embed #status { order: 5; margin: 8px 0 4px; font-weight: 600; color: var(--accent); }
+  body.embed #alert { order: 6; margin-bottom: 8px; }
+  body.embed p[data-t="warn"] { order: 7; font-size: 12.8px; color: var(--dim); margin-bottom: 10px; }
+  body.embed .backup { order: 8; padding: 9px 12px; font-size: 12.8px; margin-bottom: 10px; }
+  body.embed h2 { margin-top: 18px; font-size: 15px; }
+  .top-bar { max-width: 640px; margin: 0 auto; padding: 22px 16px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .nav-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 8px; text-decoration: none;
+              font-size: 13px; font-weight: 600; background: var(--card); color: var(--fg); border: 1px solid var(--rule); }
+  .nav-pill:hover { border-color: var(--accent); }
+  main { max-width: 640px; margin: 0 auto; padding: 22px 16px 0; }
+  footer { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 25px; font-weight: 700; margin: 0 0 18px; color: #fffdf8; }
+  .lang { float: right; font-size: 12.5px; font-weight: 700; color: var(--fg); cursor: pointer; text-decoration: none; background: var(--card); border: 1px solid var(--rule); border-radius: 7px; padding: 4px 11px; }
+  .lang:hover { border-color: var(--accent); }
+  p { margin: 0 0 14px; }
+  button { font: inherit; font-weight: 700; background: linear-gradient(180deg, #ea9f50 0%, #c87428 100%); color: var(--on-accent); border: 1px solid rgba(255,215,165,.4); border-radius: 999px; padding: 9px 24px; cursor: pointer; }
   button:disabled { opacity: .45; cursor: default; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   a { color: inherit; }
@@ -59,9 +76,15 @@
 </style>
 </head>
 <body>
+<div class="top-bar">
+  <a class="nav-pill" href="../../" id="top-back">← Sitio Principal</a>
+  <a class="nav-pill" href="../emu/" id="top-emu">▶ Probar Emulador FM-1</a>
+  <a class="nav-pill" href="../manual/" id="top-man">📖 Manual FM-1</a>
+  <a class="nav-pill" href="../firmware/omnifon-2.1.0.fwsc">⬇ omnifon-2.1.0.fwsc</a>
+</div>
 <main>
-  <button type="button" class="lang" id="lang" lang="ja">日本語</button>
-  <h1>Install OMNIFON</h1>
+  <button type="button" class="lang" id="lang" lang="en">English</button>
+  <h1 id="inst-title">Instalar OMNIFÓN FM-1</h1>
   <p data-t="intro">Connect the FM-1 by USB, then press Install. It works in Chrome or Edge; the browser asks once to allow MIDI: allow it.</p>
   <p data-t="warn">Do not unplug the USB cable while writing.</p>
   <p class="small" data-t="direct"></p>
@@ -1081,9 +1104,79 @@ const TEXT = {
     resnoreturn: "the FM-1 did not answer after the update.", reslost: "the USB connection was lost.",
     resother: "error code ",
   },
+  es: {
+    intro: "Conecta tu M-VAVE FM-1 encendido por USB-C a tu computadora y pulsa Instalar. Funciona directamente en Google Chrome o Microsoft Edge; cuando el navegador pida permiso para usar MIDI (SysEx), acéptalo.",
+    newtab: " (abre en nueva pestaña)", progress: "Progreso", pct: ", {n}%",
+    warn: "No desconectes el cable USB ni apagues el FM-1 durante la escritura.",
+    install: "⚡ Instalar Omnifón FM-1", other: "English",
+    manual: "Volver al portal de OMNIFÓN",
+    direct: "Conecta el cable USB-C de datos directamente a tu computadora (no requiere programadores externos).",
+    brick: "Si en algún momento el FM-1 no arrancara, desde una Mac se puede restaurar por USB:",
+    bricklink: "guía de recuperación de felucca-bsp",
+    back: "Para regresar cuando quieras al firmware oficial de fábrica de M-VAVE, usa la sección «Volver al firmware original M-VAVE» más abajo o la herramienta M-UPGRADE de M-VAVE.",
+    stockh: "Volver al firmware original M-VAVE",
+    stockwhy: "Restaura el firmware de fábrica de M-VAVE sobre el mismo cable USB-C desde OMNIFÓN (o modo seguro). Los ajustes guardados en OMNIFÓN pueden borrarse.",
+    stock1: "1. Descarga el firmware oficial de M-VAVE:",
+    stock2: "2. Selecciona el archivo descargado (FM-1.fwsc):",
+    stock3: "3. Conecta el FM-1 por USB-C y pulsa el botón inferior.",
+    stockinstall: "Restaurar firmware original M-VAVE",
+    stockok: "Archivo oficial M-VAVE FM-1 verificado (checksum correcto). Pulsa el botón para restaurarlo.",
+    stockbad: "Ese archivo no corresponde al firmware del M-VAVE FM-1. Usa el enlace oficial de arriba.",
+    stockdone: "Listo. El FM-1 se reinició con su firmware original de fábrica.",
+    nomidi: "Este navegador no soporta Web MIDI SysEx. Abre este instalador en Google Chrome o Microsoft Edge.", loadfail: "No se pudo cargar el paquete: ",
+    start: "Iniciando conexión USB-MIDI", verify: "Verificando paquete", loader: "Entrando a modo actualización", write: "Escribiendo firmware en Flash",
+    reboot: "Reiniciando Omnifón FM-1", done: "¡Instalación completada! Tu FM-1 ya corre Omnifón v2.1.0 (01 Fig. IV.38).", stopped: "Proceso detenido. Reconecta el cable USB y pulsa Instalar de nuevo.",
+    error: "Error: ",
+    denied: "No se autorizó el acceso MIDI (SysEx). Activa el permiso MIDI en el icono de la barra de direcciones y vuelve a pulsar Instalar.",
+    notfound: "No se detectó el FM-1. Verifica que esté encendido con un cable USB-C de datos (no sólo de carga), cierra otras pestañas o DAWs que usen MIDI y vuelve a pulsar Instalar.",
+    model: "El dispositivo conectado no es un M-VAVE FM-1.",
+    lost: "Se perdió la conexión USB. Reconecta el cable y vuelve a intentar.",
+    noloader: "No se encontró el FM-1 en modo actualización. Reconecta el cable USB y pulsa Instalar de nuevo.",
+    noreturn: "El FM-1 no respondió tras reiniciar. Apágalo y vuélvelo a encender.",
+    mismatch: "Escritura terminada, pero el FM-1 reporta otra identidad: ",
+    badpkg: "El paquete de firmware está incompleto. Recarga la página.",
+    foreign: "El FM-1 está esperando en el modo de actualización propietario de M-VAVE; por seguridad no se escribió nada. Completa esa actualización o restaura primero el firmware oficial. Reporta: ",
+    leave: "Escribiendo firmware. No cierres esta pestaña.",
+    license: "Licencia MIT, código abierto:",
+    reporth: "Diagnóstico por USB",
+    reportwhy: "Si necesitas leer el registro interno de diagnóstico del FM-1 sin apagarlo, conéctalo por USB y pulsa el botón inferior.",
+    reportread: "Leer registro del FM-1", reportcopy: "Copiar", reportlabel: "Registro",
+    reportwait: "Leyendo…", reportnone: "Sin respuesta. Verifica que el FM-1 esté encendido corriendo OMNIFÓN.",
+    reportok: "Registro leído.", reportcopied: "Copiado.",
+    mboot: "Instalar también m-bootloader (opcional): mantén PLAY al encender para menú de recuperación o REC para modo actualización.",
+    mbootwhy: "Bootloader abierto de Julius Vitkauskas (MIT). «Volver al firmware original M-VAVE» restaura también el bootloader de fábrica.",
+    confirmh: "Antes de instalar Omnifón FM-1",
+    confirm1: "Durante la escritura, la pantalla del FM-1 mostrará UPDATING con una barra de progreso (o permanecerá oscura unos instantes). No desconectes el cable USB ni apagues el FM-1 hasta que aquí aparezca «Instalación completada».",
+    confirmboot: "m-bootloader se escribirá después del firmware (el FM-1 se reiniciará una vez adicional).",
+    bakh: "Aviso de memoria Flash.", confirmbak: "Instalar reemplazará el firmware actual del FM-1 (puedes volver al original M-VAVE cuando quieras).",
+    bakok: "Entendido, mi FM-1 está conectado con buen cable USB-C.",
+    backuplink: "Respaldar ajustes", confirmgo: "Comenzar instalación", confirmcancel: "Cancelar",
+    bootstart: "Instalando m-bootloader", bootwrite: "Escribiendo m-bootloader (reinicio automático)",
+    bootdone: "¡Listo! Omnifón FM-1 + m-bootloader instalados.",
+    bootrefused: "Omnifón quedó instalado correctamente, pero m-bootloader fue omitido.",
+    stockdamaged: "El archivo descargado está dañado. Descárgalo de nuevo.",
+    stockunknown: "Firmware M-VAVE detectado (versión sin checksum registrado en esta página; el FM-1 lo verificará antes de escribir). Pulsa el botón para instalarlo.",
+    stockmodified: "El checksum del archivo no coincide con la versión oficial de M-VAVE. Descárgalo nuevamente del enlace superior.",
+    pickh: "¿Tu FM-1 aparece con otro nombre MIDI?",
+    pickwhy: "macOS y Windows a veces conservan el nombre USB anterior del puerto. Si ves tu FM-1 en la lista inferior, pulsa Probar.",
+    tryport: "Probar", pickwait: "Consultando…", pickempty: "No hay otros puertos MIDI conectados.",
+    picknone: "Ningún FM-1 respondió en {port}.",
+    pickok: "FM-1 detectado ({id}) en {port}. Pulsa Instalar nuevamente.",
+    res: "Escribiendo recursos de OMNIFÓN", resdone: "¡Instalación completada!",
+    resfail: "OMNIFÓN quedó instalado, pero faltaron datos adicionales: ",
+    res2: "la transferencia se detuvo.", res7: "no se pudo borrar el sector.", res8: "no se pudo escribir el sector.",
+    res10: "el FM-1 está reproduciendo; detenlo e intenta de nuevo.", res20: "datos de otra compilación.",
+    res21: "memoria ocupada; reinicia el FM-1.", res22: "falló la verificación CRC.", resload: "recarga la página.",
+    resnoreturn: "el FM-1 no respondió tras reiniciar.", reslost: "se desconectó el USB.",
+    resother: "código ",
+  },
 };
-let lang = "en";                                 /* English first; 日本語 is a click away */
-const t = (k) => TEXT[lang][k];
+const _qs = new URLSearchParams(location.search);
+if (_qs.get("embed") === "1") document.body.classList.add("embed");
+let lang = (_qs.get("lang") === "en" || (_qs.get("lang") !== "es" && localStorage.getItem("omnifon:lang") === "en")) ? "en" : "es";
+TEXT.en.other = "Español";
+TEXT.en.install = "⚡ Install Omnifón FM-1";
+const t = (k) => (TEXT[lang] && TEXT[lang][k]) ?? TEXT.en[k] ?? "";
 /* what happens goes to two regions: #status (polite) the steps and the progress, #alert a failure */
 const FAILS = new Set(["nomidi", "loadfail", "stopped", "error", "denied", "notfound", "model", "lost", "noloader",
                        "noreturn", "mismatch", "badpkg", "stockbad", "stockmodified", "bootrefused", "resfail", "foreign"]);
@@ -1100,10 +1193,24 @@ function applyLang() {
   document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
   document.querySelectorAll("[data-t-label]").forEach((e) => { e.setAttribute("aria-label", t(e.dataset.tLabel)); });
   $("lang").textContent = t("other");
-  $("lang").lang = lang === "ja" ? "en" : "ja";            /* the button names the other language, in it */
+  $("lang").lang = lang === "es" ? "en" : "es";
+  if ($("inst-title")) $("inst-title").textContent = lang === "es" ? "Instalar OMNIFÓN en M-VAVE FM-1" : "Install OMNIFÓN on M-VAVE FM-1";
+  if ($("top-back")) $("top-back").textContent = lang === "es" ? "← Sitio Principal" : "← Main Website";
+  if ($("top-emu")) $("top-emu").textContent = lang === "es" ? "▶ Emulador FM-1" : "▶ FM-1 Emulator";
+  if ($("top-man")) $("top-man").textContent = lang === "es" ? "📖 Manual FM-1" : "📖 FM-1 Manual";
   show();
 }
-$("lang").addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; applyLang(); });
+$("lang").addEventListener("click", () => {
+  lang = lang === "es" ? "en" : "es";
+  try { localStorage.setItem("omnifon:lang", lang); } catch (_) {}
+  applyLang();
+});
+window.addEventListener("message", (e) => {
+  if (e.data && e.data.target === "omnifon-fm1-install" && (e.data.lang === "es" || e.data.lang === "en")) {
+    lang = e.data.lang;
+    applyLang();
+  }
+});
 applyLang();
 const sayK = (k, arg = "") => { lastKey = k; lastArg = arg; lastPct = null; show(); };
 /* a step with its share done: said when the step changes, then every 10 percent or 2 seconds at most */

@@ -382,6 +382,11 @@ button {
 .lp-section {
   padding: 84px 0;
   border-top: 1px solid var(--border);
+  scroll-margin-top: 66px;
+}
+
+#fm1-installer-box {
+  scroll-margin-top: 82px;
 }
 
 .sec-header {
@@ -1587,11 +1592,263 @@ button {
   border-radius: 8px;
 }
 
+/* ── SECTION 3B: M-VAVE FM-1 Interactive Emulator, Hardware Manual & Direct USB Flasher */
+.fm1-workbench {
+  display: grid;
+  grid-template-columns: 1.38fr 0.85fr;
+  gap: 22px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.fm1-emu-col {
+  background: linear-gradient(160deg, rgba(24, 23, 29, 0.96), rgba(13, 13, 16, 0.98));
+  border: 1px solid rgba(255, 248, 232, 0.14);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.fm1-frame-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border);
+}
+
+.fm1-frame-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #f3ede0;
+}
+
+.fm1-frame-title small {
+  color: var(--text-muted);
+  font-size: 10.5px;
+}
+
+.fm1-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fm1-mini-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 248, 232, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4efe3;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.14s ease;
+}
+
+.fm1-mini-btn:hover {
+  border-color: var(--amber);
+  background: rgba(230, 154, 76, 0.16);
+}
+
+.fm1-emu-iframe {
+  width: 100%;
+  min-height: 555px;
+  flex: 1;
+  border: 0;
+  background: #111013;
+  display: block;
+}
+
+.fm1-manual-col {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fm1-manual-head h3 {
+  margin: 4px 0 6px;
+  font-size: 20px;
+  color: #fffdf8;
+}
+
+.fm1-manual-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.fm1-guide-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.fm1-guide-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.035);
+  color: #dbd5c6;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 11px;
+  transition: all 0.15s ease;
+}
+
+.fm1-guide-pill:hover {
+  border-color: rgba(230, 154, 76, 0.5);
+  color: #ffffff;
+}
+
+.fm1-guide-pill.active {
+  background: linear-gradient(180deg, rgba(230, 154, 76, 0.25), rgba(230, 154, 76, 0.1));
+  border-color: var(--amber);
+  color: #fff9ef;
+  box-shadow: 0 4px 16px rgba(230, 154, 76, 0.16);
+}
+
+.fm1-guide-pill .pill-code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(230, 154, 76, 0.18);
+  color: var(--amber-bright);
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.fm1-guide-detail {
+  background: rgba(12, 12, 15, 0.72);
+  border: 1px solid rgba(230, 154, 76, 0.28);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+
+.fm1-guide-detail h4 {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  color: #fffcf4;
+}
+
+.fm1-knobs-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #86efac;
+  background: rgba(74, 222, 128, 0.09);
+  border: 1px solid rgba(74, 222, 128, 0.24);
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-bottom: 8px;
+}
+
+.fm1-guide-detail p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.54;
+  color: #d2cdc0;
+}
+
+.fm1-global-cheatsheet {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #bfb9ab;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+}
+
+.fm1-global-cheatsheet strong {
+  color: var(--amber-bright);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.fm1-manual-links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fm1-flasher-dock {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: stretch;
+  background: linear-gradient(145deg, rgba(28, 25, 22, 0.88), rgba(15, 14, 18, 0.96));
+  border: 1px solid rgba(230, 154, 76, 0.34);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+}
+
+.fm1-flasher-copy h3 {
+  margin: 6px 0 10px;
+  font-size: 24px;
+  color: #fffdf8;
+}
+
+.fm1-flasher-copy p {
+  margin: 0 0 14px;
+  font-size: 14.2px;
+  color: #cbc5b6;
+  line-height: 1.6;
+}
+
+.fm1-flash-steps {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.4px;
+  color: #e6e0d2;
+  line-height: 1.54;
+}
+
+.fm1-flasher-embed {
+  background: #111013;
+  border: 1px solid rgba(255, 248, 232, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+}
+
+.fm1-install-iframe {
+  width: 100%;
+  min-height: 460px;
+  border: 0;
+  background: #111013;
+  display: block;
+}
+
 @media (max-width: 1024px) {
   .edition-viewer,
   .screenshot-strip,
   .audio-cards-grid,
   .bento-grid,
+  .fm1-workbench,
+  .fm1-flasher-dock,
   .pavon-banner,
   .archive-gallery-grid,
   .exec-pillars-grid,

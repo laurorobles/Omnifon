@@ -2,9 +2,15 @@
 
 Todos los cambios notables de este proyecto se documentan en este archivo.
 
-## [2.1.0] — 2026-12-05
+## [2.1.0] — 2026-12-29
 
-### Lanzamiento Multiplataforma Verificado (macOS, Windows y Linux) + Banco Completo de 25 Parches en Web y VST
+### Ecosistema Completo de 5 Ediciones: Web, VST3/AU/Standalone, VCV Rack 2, Cardinal y Hardware M-VAVE FM-1
+- **Nueva Edición Hardware Portátil para M-VAVE FM-1 (`fm1/`, SoC JieLi AC791N):**
+  - Port completo de los **14 módulos** del Omnifón y sus **25 parches de fábrica** (iniciando en `01 Fig. IV.38`) en C99 `32-bit float` nativo sobre `fm1-base` / `felucca-bsp` (`44,118 Hz` / `24-bit` estéreo + Audio Digital USB-C, entrada TRS MIDI, USB-MIDI, MIDI Clock `24 PPQN` y guardado en memoria NOR Flash).
+  - **9 pantallas de hardware (`240 × 240` RGB565)** inspiradas en el aluminio cepillado y nogal de CENIDIM 1981: osciloscopio CRT de fósforo verde + modo vectorial Lissajous X-Y (*Icofón*, 1976), doble `Oscilador` con 4 ondas simultáneas, `Integrador Envolvente`, `Filtro-V & Ruidor`, banco `Filtro-O` de 10 octavas, `Modulador Anular & Reverberal`, `Secuenciador 3×10` polimétrico y **Matriz de Alambrado Interactiva (`27 × 22`)**.
+  - **Emulador WebAssembly en vivo + Manual Interactivo** integrado en el portal principal y en [`/fm1/emu/`](https://laurorobles.github.io/Omnifon/fm1/emu/), más **Instalador USB Web MIDI directo del navegador al FM-1** en [`/fm1/install/`](https://laurorobles.github.io/Omnifon/fm1/install/) (con retorno seguro en 1 clic al firmware original de M-VAVE) y paquete verificado en el emulador de CPU `fm1-emu` (`Omnifon-FM1-v2.1.0.fwsc`).
+- **Colección Modular Eurorack de 12 Módulos para VCV Rack 2 y DISTRHO Cardinal (`vcv/`):**
+  - Paquetes `.vcvplugin` compilados para **macOS (`arm64` + `x64`)**, **Windows (`x64`)** y **Linux (`x64`)** con los 11 módulos de 1981 + voz completa `Omnifón 60`, polifonía de 16 voces, paneles vectoriales claros y oscuros, presets vocales `.vcvm` y selección completa `Fig. IV.38` (`.vcvs`).
 - **Compilaciones nativas verificadas para PC, Mac y Linux (`vst/`, GitHub Actions CI/CD):**
   - **macOS Universal (`arm64` + `x86_64`, macOS 11+):** `Omnifon.vst3`, `Omnifon.component` (Audio Unit) y `Omnifon.app` (Standalone).
   - **Windows (`x64`):** `Omnifon.vst3` y `Omnifon.exe` (Standalone) 100% nativos sin dependencia de WebView2.

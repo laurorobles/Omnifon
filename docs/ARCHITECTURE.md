@@ -105,9 +105,11 @@ A diferencia de los sintetizadores web basados en un único procesador monolíti
 
 ---
 
-## 5. Ruta de migración a plugin nativo VST3 / AU / CLAP
+## 5. Ecosistema Nativo Multiplataforma (`vst/`, `vcv/`, `fm1/`)
 
-El motor fue escrito pensando desde el día uno en su futura compilación nativa en **C++20 (JUCE)** o **Rust (`nih-plug`)**:
+El motor modular se distribuye hoy en 5 plataformas sincronizadas a partir de la misma especificación DSP e histórica:
 
-1. `src/engine/modules.ts` mapea 1:1 a un `juce::AudioProcessorValueTreeState` (mismos IDs, rangos, valores por defecto y curvas logarítmicas).
-2. Todas las clases DSP en `src/engine/processors.ts` (`Oscilador`, `FiltroV`, `FiltroO`, `Svf`, `Rng`, `Comb`, `Allpass`, etc.) utilizan aritmética escalar pura sobre arreglos contiguos sin llamadas a APIs del navegador ni asignaciones dinámicas en `process()`, por lo que pueden trasladarse directamente a clases C++ dentro de un `juce::AudioProcessorGraph`.
+1. **Web Audio (`src/`):** 14 procesadores `AudioWorkletProcessor` independientes con interfaz vectorial y cables catenarios en tiempo real.
+2. **Plugin Nativo de Estudio (`vst/`, C++20 + JUCE 8):** `VST3`, `AU` y `Standalone` de 64 bits con GUI fotorrealista 100% nativa (`JUCE_WEB_BROWSER=0`) y `DAW SYNC` para macOS Universal, Windows x64 y Linux x64.
+3. **Colección Eurorack para VCV Rack 2 y DISTRHO Cardinal (`vcv/`, C++11 + NanoVG):** 12 módulos independientes con polifonía de 16 voces y paneles vectoriales claros/oscuros.
+4. **Firmware de Hardware para M-VAVE FM-1 (`fm1/`, C99 `32-bit float` sobre `fm1-base` / `felucca-bsp`):** Los 14 módulos completos corriendo en el SoC JieLi AC791N (`pi32v2` FPU + acelerador `copex`) a `44,118 Hz` / `24-bit` estéreo + Audio/MIDI USB-C, memoria `.pool` SRAM para el tanque `Reverberal`, interfaz `240 × 240` RGB565 de 9 pantallas, emulador WebAssembly (`Zig` WASM) e instalador directo Web MIDI OTA (`.fwsc`).

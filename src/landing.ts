@@ -20,7 +20,152 @@ let lang: Lang =
       : 'es';
 let activeEdition = 0;
 let activeResearchTab = 0;
+let activeFm1Guide = 0;
 let playingId: string | null = null;
+
+interface Fm1GuideStep {
+  btn: string;
+  code: string;
+  name: string;
+  knobs: string;
+  tip: string;
+}
+
+function getFm1GuideSteps(l: Lang): Fm1GuideStep[] {
+  if (l === 'en') {
+    return [
+      {
+        btn: 'HOME',
+        code: 'CRT',
+        name: 'HOME · CRT Scope & Icofón X-Y',
+        knobs: 'K1: Centro · K2: Mod.CV · K3: Clock/BPM · K4: Reverb',
+        tip: 'Displays the live green-phosphor waveform and 10-step red LED rail. Tap HOME a second time (or REC) to enter the 1976 Icofón X-Y Lissajous vector monitor.',
+      },
+      {
+        btn: 'SEL',
+        code: 'OSC',
+        name: 'SEL · Dual VCOs (5 Hz – 20 kHz)',
+        knobs: 'K1: Freq · K2: Fine · K3: Pulse Width · K4: FM Depth',
+        tip: 'Monitors all 4 simultaneous outputs (SEN, TRI, RMP, PUL). Tap SEL again to switch between Oscilador 1 and Oscilador 2; tap REC to toggle Direct vs. Half-Wave Rectified FM.',
+      },
+      {
+        btn: 'ENV',
+        code: 'ENV',
+        name: 'ENV · Envelope Integrator & VCA',
+        knobs: 'K1: Attack · K2: Duration · K3: Decay · K4: Env VCA',
+        tip: 'Pavón’s exponential Attack–Duration–Decay trapezoid generator (5 ms – 5 s) coupled to the Envolvedor VCA. Tap ENV again or REC for internal LFO self-cycling.',
+      },
+      {
+        btn: 'LFO',
+        code: 'F-V',
+        name: 'LFO · Filtro-V & Noise Generator',
+        knobs: 'K1: Centro · K2: Width Q · K3: Mod.CV · K4: Base VCA',
+        tip: 'Zero-delay feedback multi-mode resonant filter (simultaneous LP / BP / HP taps, 5 Hz – 15 kHz) paired with calibrated White and Pink (−3 dB/oct) noise.',
+      },
+      {
+        btn: 'ARP',
+        code: 'F-O',
+        name: 'ARP · Filtro-O (10 Octave Bands)',
+        knobs: 'K1: Band A · K2: Band B · K3: Corte Tilt · K4: Suma',
+        tip: 'Signature 10-band fixed octave filter bank (25 Hz to 13 kHz). Turn SELECT to choose the active band pair for vocal formants and spectral sculpting.',
+      },
+      {
+        btn: 'FX',
+        code: 'MOD',
+        name: 'FX · Ring Modulator & Reverberal',
+        knobs: 'K1: Ring Mix · K2: Rev Int. · K3: Rev Time · K4: Glide',
+        tip: 'Four-quadrant analog ring multiplier (with 220 Hz internal carrier fallback), CENIDIM 1981 spring tank reverberator, and keyboard Portamento.',
+      },
+      {
+        btn: 'SEQ',
+        code: 'SEQ',
+        name: 'SEQ · 3×10 Polymetric Sequencer',
+        knobs: 'K1: Row 1 (st) · K2: Row 2 (%) · K3: Cycle (1–10p) · K4: Clock',
+        tip: '10 analog steps with dual CV rows and polymetric reset jumper (1–10 steps). Spin SELECT to pick a step, ALGORITHM to toggle gate, and watch the first 10 white keys light up live.',
+      },
+      {
+        btn: 'EDIT',
+        code: 'MAT',
+        name: 'EDIT · 27×22 Modular Pin Matrix',
+        knobs: 'K1: Dest (In) · K2: Source (Out) · K3/REC: Patch · K4: Cables',
+        tip: 'Re-patch the entire 14-module synthesizer on hardware: choose any of 22 inputs with K1, any of 27 outputs with K2, and press REC to connect or disconnect the virtual cable.',
+      },
+      {
+        btn: 'GLO',
+        code: 'GLO',
+        name: 'GLO · Clock, MIDI Sync & Flash Save',
+        knobs: 'K1: Sync Mode · K2: BPM · K3: Pulse Width · K4: Volume',
+        tip: 'Switch between free analog Pulsador rate and rhythmic divisions (1/4–1/32, internal or 24 PPQN MIDI Clock). Tap SAVE to store in NOR Flash; hold SAVE 1.2 s to restore factory patch.',
+      },
+    ];
+  }
+
+  return [
+    {
+      btn: 'HOME',
+      code: 'CRT',
+      name: 'HOME · Monitor CRT e Icofón X-Y',
+      knobs: 'K1: Centro · K2: Mod.CV · K3: Reloj/BPM · K4: Reverb',
+      tip: 'Muestra la onda en fósforo verde y el riel de 10 LEDs rojos. Pulsa HOME una segunda vez (o REC) para conmutar al modo vectorial Lissajous X-Y en homenaje al Icofón (1976).',
+    },
+    {
+      btn: 'SEL',
+      code: 'OSC',
+      name: 'SEL · Doble Oscilador (5 Hz – 20 kHz)',
+      knobs: 'K1: Frecuen. · K2: Aj.Fino · K3: Ancho · K4: Mod.FM',
+      tip: 'Visualiza en vivo las 4 salidas simultáneas (SEN, TRI, RMP, PUL). Pulsa SEL de nuevo para alternar entre Oscilador 1 y 2; pulsa REC para FM Directa vs. Rectificada.',
+    },
+    {
+      btn: 'ENV',
+      code: 'ENV',
+      name: 'ENV · Integrador Envolvente y VCA',
+      knobs: 'K1: Ataque · K2: Duración · K3: Decaim. · K4: Env.VCA',
+      tip: 'Generador trapezoidal exponencial Ataque–Duración–Decaimiento (5 ms – 5 s) acoplado al Envolvedor. Pulsa ENV otra vez o REC para activar el auto-ciclo LFO.',
+    },
+    {
+      btn: 'LFO',
+      code: 'F-V',
+      name: 'LFO · Filtro-V y Ruidor',
+      knobs: 'K1: Centro · K2: Ancho Q · K3: Mod.CV · K4: Niv.Base',
+      tip: 'Filtro multimodo resonante ZDF (salidas simultáneas BAJ / BAN / ALT, 5 Hz – 15 kHz) junto con el generador calibrado de ruido Blanco y Rosa (−3 dB/oct).',
+    },
+    {
+      btn: 'ARP',
+      code: 'F-O',
+      name: 'ARP · Filtro-O (10 Bandas de Octava)',
+      knobs: 'K1: Banda A · K2: Banda B · K3: Corte · K4: Suma',
+      tip: 'El emblemático banco espectral fijo de 10 octavas (25 Hz a 13 kHz). Gira SELECT para elegir el par de bandas activas y esculpir formantes vocales.',
+    },
+    {
+      btn: 'FX',
+      code: 'MOD',
+      name: 'FX · Mod. Anular y Reverberal',
+      knobs: 'K1: Anular · K2: Rev.Int · K3: Rev.Tmp · K4: Portam.',
+      tip: 'Multiplicador en anillo de cuatro cuadrantes (con portadora interna de 220 Hz), tanque de resortes Reverberal CENIDIM 1981 y Portamento del teclado.',
+    },
+    {
+      btn: 'SEQ',
+      code: 'SEQ',
+      name: 'SEQ · Secuenciador 3×10 Polimétrico',
+      knobs: 'K1: Fila 1 (st) · K2: Fila 2 (%) · K3: Ciclo (1–10p) · K4: Reloj',
+      tip: '10 pasos analógicos con 2 filas CV y puente de reinicio polimétrico (1–10 pasos). Gira SELECT para elegir paso, ALGORITHM para su compuerta y observa las 10 teclas blancas iluminarse.',
+    },
+    {
+      btn: 'EDIT',
+      code: 'MAT',
+      name: 'EDIT · Matriz de Alambrado (27×22)',
+      knobs: 'K1: Destino · K2: Origen · K3/REC: Conectar · K4: Cables',
+      tip: 'Recablea libremente los 14 módulos desde el hardware: elige cualquiera de las 22 entradas con K1, cualquiera de las 27 salidas con K2 y pulsa REC para tender o quitar el cable.',
+    },
+    {
+      btn: 'GLO',
+      code: 'GLO',
+      name: 'GLO · Reloj, MIDI Sync y Guardado',
+      knobs: 'K1: Modo Sync · K2: BPM · K3: Ancho Pulso · K4: Salida',
+      tip: 'Alterna entre reloj libre del Pulsador y divisiones rítmicas (1/4–1/32 o MIDI Clock externo 24 PPQN). Un toque en SAVE guarda en Flash; mantener SAVE 1.2 s restaura el parche.',
+    },
+  ];
+}
 
 interface EditionItem {
   tab: string;
@@ -139,10 +284,10 @@ function getEditions(l: Lang): EditionItem[] {
           '27 velocity-sensitive keys, TRS & USB MIDI In/Out, MIDI Clock sync, and NOR Flash patch saving',
           '1-click Chrome / Edge Web MIDI USB flasher with automatic backup & safe rollback to M-VAVE stock firmware',
         ],
-        primaryText: '▶ Try FM-1 Emulator',
-        primaryHref: './fm1/emu/',
-        secondaryText: '⚡ 1-Click USB Flasher',
-        secondaryHref: './fm1/install/',
+        primaryText: '▶ Live Emulator & Guide',
+        primaryHref: '#fm1-hardware',
+        secondaryText: '⚡ Direct USB Flasher',
+        secondaryHref: '#fm1-installer-box',
       },
     ];
   }
@@ -233,10 +378,10 @@ function getEditions(l: Lang): EditionItem[] {
         'Teclado capacitivo de 27 teclas con velocidad, TRS/USB MIDI, MIDI Clock y guardado en memoria Flash',
         'Instalador Web USB-MIDI en 1 clic desde Chrome/Edge con respaldo y retorno seguro al firmware original M-VAVE',
       ],
-      primaryText: '▶ Probar Emulador FM-1',
-      primaryHref: './fm1/emu/',
-      secondaryText: '⚡ Instalador USB (1 Clic)',
-      secondaryHref: './fm1/install/',
+      primaryText: '▶ Emulador y Manual en Vivo',
+      primaryHref: '#fm1-hardware',
+      secondaryText: '⚡ Flashear por USB',
+      secondaryHref: '#fm1-installer-box',
     },
   ];
 }
@@ -601,6 +746,8 @@ function renderLanding(): void {
   const archivePhotos = getArchivePhotos(lang, BASE);
   const resSummary = getResearchSummary(lang);
   const resTabs = getResearchConsultationTabs(lang, BASE);
+  const fm1Guide = getFm1GuideSteps(lang);
+  const curFm1Step = fm1Guide[activeFm1Guide] ?? fm1Guide[0];
   const author = getAuthorBio(lang, BASE);
   const vstHeroImg = `${BASE}screenshots/omnifon-vst-screenshot.png`;
   const appUrl = `./app.html?lang=${lang}`;
@@ -623,10 +770,11 @@ function renderLanding(): void {
         <div class="lp-links">
           <a href="#ediciones">${isEn ? 'Screenshots' : 'Ediciones'}</a>
           <a href="#sonido">${isEn ? 'Sound' : 'Sonido'}</a>
+          <a href="#fm1-hardware">FM-1 Hardware</a>
           <a href="#archivo">${isEn ? 'Archive' : 'Archivo'}</a>
           <a href="#investigacion">${isEn ? 'Research' : 'Investigación'}</a>
           <a href="#descargas">${isEn ? 'Downloads' : 'Descargas'}</a>
-          <a href="#creditos">${isEn ? 'About & Contact' : 'Créditos y Contacto'}</a>
+          <a href="#creditos">${isEn ? 'About & Contact' : 'Créditos'}</a>
         </div>
 
         <div class="lp-actions">
@@ -673,9 +821,9 @@ function renderLanding(): void {
             <span>⬇</span>
             <span>${isEn ? 'VCV Rack 2 & Cardinal (12 Modules)' : 'VCV Rack 2 y Cardinal (12 Módulos)'}</span>
           </a>
-          <a href="./fm1/emu/" class="btn btn-glass">
+          <a href="#fm1-hardware" class="btn btn-glass">
             <span>🎹</span>
-            <span>${isEn ? 'M-VAVE FM-1 Hardware & Emulator' : 'Hardware M-VAVE FM-1 y Emulador'}</span>
+            <span>${isEn ? 'M-VAVE FM-1 Emulator & USB Flasher' : 'Hardware M-VAVE FM-1 · Emulador y USB'}</span>
           </a>
         </div>
 
@@ -686,7 +834,7 @@ function renderLanding(): void {
           <a href="${REL}/Omnifon-v2.1.0-Windows-x64-VST3-Standalone.zip">🪟 Windows VST3 · Exe</a>
           <a href="${REL}/Omnifon-v2.1.0-Linux-x64-VST3-Standalone.zip">🐧 Linux VST3 · App</a>
           <a href="#descargas">🎛 VCV Rack 2 &amp; Cardinal</a>
-          <a href="./fm1/install/">⚡ ${isEn ? 'M-VAVE FM-1 USB Flasher' : 'Firmware M-VAVE FM-1'}</a>
+          <a href="#fm1-hardware">⚡ ${isEn ? 'M-VAVE FM-1 Emulator & Flasher' : 'M-VAVE FM-1 Emulador + USB'}</a>
           <a href="#investigacion">📚 ${isEn ? 'Research & History' : 'Investigación Completa'}</a>
         </div>
 
@@ -831,6 +979,119 @@ function renderLanding(): void {
                 ? 'Nearly 11 continuous octaves with simultaneous Sine, Triangle, Ramp & PWM Pulse outputs, Direct/Rectified FM, and a 3×10 analog sequencer whose per-step pulse jacks patch back to reinicio for N-step loops.'
                 : 'Casi 11 octavas continuas con 4 ondas simultáneas, FM Directa o Rectificada (dir./rec.) y matriz analógica 3×10 cuyos pulsos individuales por etapa permiten puentear a reinicio para ciclos de N pasos.'}
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. M-VAVE FM-1 INTERACTIVE EMULATOR, LIVE HARDWARE MANUAL & DIRECT WEB USB FLASHER -->
+    <section id="fm1-hardware" class="lp-section">
+      <div class="lp-container">
+        <div class="sec-header">
+          <p class="sec-kicker">${isEn ? 'M-VAVE FM-1 Hardware Edition · Live WASM Emulator & Web MIDI Flasher' : 'Edición Hardware M-VAVE FM-1 · Emulador Interactivo y Flasheador USB'}</p>
+          <h2 class="sec-title">${isEn ? 'Pocket Omnifón: Interactive Manual & Direct Browser Installer' : 'Omnifón de Bolsillo: Manual Interactivo e Instalador Directo'}</h2>
+          <p class="sec-desc">
+            ${isEn
+              ? 'Play the exact JieLi AC791N firmware live right below—click any of the 9 hardware module cards to jump directly to that screen on the FM-1 and learn its controls, or plug your M-VAVE FM-1 via USB-C and flash it right from this page.'
+              : 'Prueba aquí mismo el firmware exacto del M-VAVE FM-1: haz clic en cualquiera de las 9 pantallas del manual interactivo para activarla en vivo sobre el instrumento, o conecta tu FM-1 por USB-C e instálalo directamente desde el navegador.'}
+          </p>
+        </div>
+
+        <!-- Part A: Embedded Live FM-1 Emulator + Interactive 9-Screen Hardware Manual -->
+        <div class="fm1-workbench">
+          <div class="fm1-emu-col">
+            <div class="fm1-frame-bar">
+              <div class="fm1-frame-title">
+                <span class="pulse-dot green"></span>
+                <strong>OMNIFÓN FM-1 · WASM 44.1 kHz</strong>
+                <small>${isEn ? '27 Keys · 8 Encoders · 240×240 CRT' : '27 Teclas · 8 Perillas · CRT 240×240'}</small>
+              </div>
+              <div class="fm1-quick-bar">
+                <button type="button" class="fm1-mini-btn" data-fm1-preset="-1" title="${isEn ? 'Previous Patch' : 'Parche anterior'}">◀ ${isEn ? 'Patch' : 'Parche'}</button>
+                <button type="button" class="fm1-mini-btn" data-fm1-preset="1" title="${isEn ? 'Next Patch' : 'Siguiente parche'}">${isEn ? 'Patch' : 'Parche'} ▶</button>
+                <button type="button" class="fm1-mini-btn" data-fm1-btn="PLAY" title="PLAY / STOP">⏯ PLAY</button>
+                <a href="./fm1/emu/?lang=${lang}" target="_blank" rel="noopener noreferrer" class="fm1-mini-btn link">↗ ${isEn ? 'Full Screen' : 'Pantalla Completa'}</a>
+              </div>
+            </div>
+            <iframe
+              id="lp-fm1-emu-frame"
+              class="fm1-emu-iframe"
+              src="./fm1/emu/?embed=1&lang=${lang}"
+              title="${isEn ? 'Omnifón M-VAVE FM-1 Live Hardware Emulator' : 'Emulador Interactivo Hardware Omnifón M-VAVE FM-1'}"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <aside class="fm1-manual-col" aria-label="${isEn ? 'Interactive FM-1 Hardware Guide' : 'Manual Interactivo de Hardware FM-1'}">
+            <div class="fm1-manual-head">
+              <span class="edition-badge">${isEn ? 'INTERACTIVE HARDWARE GUIDE · 9 PAGES' : 'MANUAL INTERACTIVO EN VIVO · 9 PANTALLAS'}</span>
+              <h3>${isEn ? 'Click a Module Button to Inspect It Live' : 'Explora Cada Módulo en Tiempo Real'}</h3>
+              <p>${isEn
+                ? 'Selecting any module below powers on the emulator and switches the FM-1’s 240×240 screen and 4 bottom bakelite knobs automatically.'
+                : 'Al elegir cualquier botón abajo, el emulador se enciende y cambia automáticamente la pantalla 240×240 del FM-1 y sus 4 perillas inferiores.'}</p>
+            </div>
+
+            <div class="fm1-guide-pills" role="tablist">
+              ${fm1Guide
+                .map(
+                  (g, idx) => `
+                <button type="button" role="tab" aria-selected="${idx === activeFm1Guide}" class="fm1-guide-pill ${idx === activeFm1Guide ? 'active' : ''}" data-fm1-guide="${idx}" data-fm1-target-btn="${g.btn}">
+                  <span class="pill-code">${g.code}</span>
+                  <span class="pill-btn">${g.btn}</span>
+                </button>`,
+                )
+                .join('')}
+            </div>
+
+            <div class="fm1-guide-detail" id="fm1-guide-detail">
+              <h4>${curFm1Step.name}</h4>
+              <div class="fm1-knobs-tag">${curFm1Step.knobs}</div>
+              <p>${curFm1Step.tip}</p>
+            </div>
+
+            <div class="fm1-global-cheatsheet">
+              <div><strong>PRESETS:</strong> ${isEn ? '25 Factory Patches (01 Fig. IV.38 → 25 Caos FM)' : '25 Parches de fábrica (01 Fig. IV.38 → 25 Caos FM)'}</div>
+              <div><strong>REC:</strong> ${isEn ? 'Icofón X-Y / Rectified FM / LFO Cycle / Connect Pin' : 'Icofón X-Y / FM Rectificada / Auto-ciclo / Conectar Pin'}</div>
+              <div><strong>SAVE:</strong> ${isEn ? 'Tap = Save to Flash · Hold 1.2s = Reset Patch' : 'Toque = Guardar en Flash · 1.2 s = Reiniciar Parche'}</div>
+            </div>
+
+            <div class="fm1-manual-links">
+              <a href="./fm1/manual/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">📖 ${isEn ? 'Full Hardware Manual' : 'Manual Completo FM-1'}</a>
+              <a href="${REL}/Omnifon-FM1-v2.1.0.fwsc" class="btn btn-sm btn-glass">⬇ Omnifon-FM1-v2.1.0.fwsc</a>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Part B: Direct Browser-to-FM-1 USB Web MIDI Installer -->
+        <div id="fm1-installer-box" class="fm1-flasher-dock">
+          <div class="fm1-flasher-copy">
+            <span class="edition-badge">${isEn ? 'DIRECT WEB MIDI USB-C FLASHER · CHROME & EDGE' : 'INSTALADOR DIRECTO USB-C WEB MIDI · CHROME Y EDGE'}</span>
+            <h3>${isEn ? 'Flash Directly from Your Browser to the M-VAVE FM-1' : 'Instálalo Directo del Navegador a tu M-VAVE FM-1'}</h3>
+            <p>
+              ${isEn
+                ? 'No command-line tools, drivers, or external programmers needed. Built on the verified felucca-bsp OTA loader with integrity checks and 1-click restoration back to M-VAVE’s stock firmware whenever you wish.'
+                : 'Sin consola, drivers adicionales ni programadores externos. Construido sobre el cargador verificado felucca-bsp con validación CRC y retorno seguro en 1 clic al firmware original de fábrica de M-VAVE cuando quieras.'}
+            </p>
+            <ol class="fm1-flash-steps">
+              <li>${isEn ? 'Switch on your <strong>M-VAVE FM-1</strong> and connect it directly via a USB-C data cable.' : 'Enciende tu <strong>M-VAVE FM-1</strong> y conéctalo por USB-C (cable de datos) a tu computadora.'}</li>
+              <li>${isEn ? 'In the installer panel on the right (in <strong>Chrome</strong> or <strong>Edge</strong>), click <strong>Install Omnifón FM-1</strong> and allow MIDI (SysEx).' : 'En el panel derecho (usando <strong>Chrome</strong> o <strong>Edge</strong>), pulsa <strong>Instalar Omnifón FM-1</strong> y acepta el permiso MIDI (SysEx).'}</li>
+              <li>${isEn ? 'Wait ~60 seconds until the progress bar reaches 100%—your FM-1 reboots directly into <strong>01 Fig. IV.38</strong> as <em>Extasis Records · Omnifon FM-1</em> (24-bit USB Audio + USB/TRS MIDI).' : 'Espera ~60 s a que llegue al 100%: tu FM-1 reiniciará directamente en <strong>01 Fig. IV.38</strong> como <em>Extasis Records · Omnifon FM-1</em> (Audio USB 24-bit + MIDI).'}</li>
+            </ol>
+            <div class="edition-actions">
+              <a href="./fm1/install/?lang=${lang}" target="_blank" rel="noopener noreferrer" class="btn btn-amber">⚡ ${isEn ? 'Open Standalone USB Installer' : 'Abrir Instalador USB en Pestaña Propia'}</a>
+              <a href="${REL}/Omnifon-FM1-v2.1.0.fwsc" class="btn btn-glass">⬇ ${isEn ? 'Download .fwsc Package' : 'Descargar Paquete .fwsc'}</a>
+            </div>
+          </div>
+
+          <div class="fm1-flasher-embed">
+            <iframe
+              id="lp-fm1-install-frame"
+              class="fm1-install-iframe"
+              src="./fm1/install/?embed=1&lang=${lang}"
+              allow="midi *"
+              title="${isEn ? 'Direct Web MIDI USB Installer for M-VAVE FM-1' : 'Instalador Directo USB Web MIDI para M-VAVE FM-1'}"
+              loading="lazy"
+            ></iframe>
           </div>
         </div>
       </div>
@@ -1116,8 +1377,8 @@ function renderLanding(): void {
               <button type="button" class="btn btn-sm btn-glass" data-copy-cite>${isEn ? 'Copy Citation' : 'Copiar Cita'}</button>
             </div>
             <pre id="lp-cite-text">${isEn
-              ? 'Robles, L. (2026). Omnifón: Historically informed modular DSP reconstruction of Raúl Pavón Sarrelangue’s Mexican synthesizer across Web Audio, VST3/AU, VCV Rack 2 & Cardinal (v2.1.0) [Software]. Extasis Records. https://laurorobles.github.io/Omnifon/'
-              : 'Robles, L. (2026). Omnifón: Reconstrucción modular históricamente informada en DSP del sintetizador mexicano de Raúl Pavón Sarrelangue en Web Audio, VST3/AU, VCV Rack 2 y Cardinal (v2.1.0) [Software]. Extasis Records. https://laurorobles.github.io/Omnifon/'}</pre>
+              ? 'Robles, L. (2026). Omnifón: Historically informed modular DSP reconstruction of Raúl Pavón Sarrelangue’s Mexican synthesizer across Web Audio, VST3/AU, VCV Rack 2, Cardinal & M-VAVE FM-1 Hardware (v2.1.0) [Software]. Extasis Records. https://laurorobles.github.io/Omnifon/'
+              : 'Robles, L. (2026). Omnifón: Reconstrucción modular históricamente informada en DSP del sintetizador mexicano de Raúl Pavón Sarrelangue en Web Audio, VST3/AU, VCV Rack 2, Cardinal y Hardware M-VAVE FM-1 (v2.1.0) [Software]. Extasis Records. https://laurorobles.github.io/Omnifon/'}</pre>
           </div>
         </div>
       </div>
@@ -1128,6 +1389,8 @@ function renderLanding(): void {
         <span>OMNIFÓN v2.1 · EXTASIS RECORDS · CIUDAD DE MÉXICO</span>
         <div class="footer-mini-links">
           <a href="${appUrl}">${isEn ? 'Virtual Synth' : 'Versión Virtual'}</a>
+          <a href="./fm1/emu/?lang=${lang}">FM-1 Emulator</a>
+          <a href="./fm1/install/?lang=${lang}">FM-1 USB Installer</a>
           <a href="${annexUrl}">${isEn ? 'Full Monograph' : 'Monografía'}</a>
           <a href="https://laurorobles.github.io/" target="_blank" rel="noopener noreferrer">Lauro Robles</a>
           <a href="mailto:laurorobles@gmail.com">laurorobles@gmail.com</a>
@@ -1193,6 +1456,49 @@ function renderLanding(): void {
     btn.addEventListener('click', () => {
       const item = demos.find((d) => d.id === btn.dataset.playDemo);
       if (item) playDemo(item);
+    });
+  });
+
+  // Embedded M-VAVE FM-1 Interactive Hardware Guide & Remote Panel Bridge
+  const postToFm1Emu = (payload: Record<string, unknown>) => {
+    const frame = document.getElementById('lp-fm1-emu-frame') as HTMLIFrameElement | null;
+    frame?.contentWindow?.postMessage({ target: 'omnifon-fm1-emu', ...payload }, '*');
+  };
+
+  root.querySelectorAll<HTMLButtonElement>('[data-fm1-guide]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stopDemo();
+      activeFm1Guide = Number(btn.dataset.fm1Guide);
+      const step = fm1Guide[activeFm1Guide] ?? fm1Guide[0];
+      root.querySelectorAll<HTMLButtonElement>('[data-fm1-guide]').forEach((b, i) => {
+        const sel = i === activeFm1Guide;
+        b.classList.toggle('active', sel);
+        b.setAttribute('aria-selected', String(sel));
+      });
+      const detail = document.getElementById('fm1-guide-detail');
+      if (detail) {
+        detail.innerHTML = `
+          <h4>${step.name}</h4>
+          <div class="fm1-knobs-tag">${step.knobs}</div>
+          <p>${step.tip}</p>
+        `;
+      }
+      postToFm1Emu({ cmd: { btn: step.btn } });
+    });
+  });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-fm1-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stopDemo();
+      const delta = Number(btn.dataset.fm1Preset);
+      postToFm1Emu({ cmd: { enc: 'PRESETS', delta } });
+    });
+  });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-fm1-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stopDemo();
+      postToFm1Emu({ cmd: { btn: btn.dataset.fm1Btn } });
     });
   });
 

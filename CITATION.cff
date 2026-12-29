@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Omnifón Virtual & Native VST/AU: Reconstrucción modular interactiva del primer sintetizador mexicano de Raúl Pavón Sarrelangue"
+title: "Omnifón: Reconstrucción modular en DSP del primer sintetizador mexicano de Raúl Pavón Sarrelangue (Web Audio, VST3/AU, VCV Rack 2, Cardinal & M-VAVE FM-1)"
 message: "Si utilizas este instrumento o su documentación en investigación, docencia o creación artística, por favor cítalo como se indica abajo."
 type: software
 authors:
@@ -7,10 +7,10 @@ authors:
     family-names: Robles
     alias: "@laurorobles"
     affiliation: "Extasis Records"
-    website: "https://www.instagram.com/laurorobles/"
-abstract: "Reconstrucción modular interactiva en Web Audio y plugin nativo C++20 / JUCE 8 (VST3, AU, Standalone) del primer sintetizador analógico diseñado y construido en México por Raúl Pavón Sarrelangue (c. 1960–64 / 1981). Desarrollado por Lauro Robles (@laurorobles / Extasis Records) utilizando Antigravity + Gemini Neon y Carbon."
+    website: "https://laurorobles.github.io/"
+abstract: "Reconstrucción modular históricamente informada en Web Audio, plugin nativo C++20 / JUCE 8 (VST3, AU, Standalone), colección Eurorack de 12 módulos para VCV Rack 2 y DISTRHO Cardinal, y firmware nativo en coma flotante para el sintetizador portátil M-VAVE FM-1 del primer sintetizador analógico diseñado y construido en México por Raúl Pavón Sarrelangue (c. 1960–64 / 1981). Desarrollado por Lauro Robles (@laurorobles / Extasis Records) utilizando Antigravity + Gemini Neon y Carbon."
 version: "2.1.0"
-date-released: "2026-12-05"
+date-released: "2026-12-29"
 license: MIT
 url: "https://laurorobles.github.io/Omnifon/"
 repository-code: "https://github.com/laurorobles/Omnifon"

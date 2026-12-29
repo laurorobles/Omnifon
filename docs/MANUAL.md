@@ -1,6 +1,6 @@
-# Manual de Usuario y Guía de Parcheo · Omnifón Virtual & Plugin Nativo (v2.1.0)
+# Manual de Usuario y Guía de Parcheo · Omnifón (Web · VST3/AU · VCV Rack 2 · Cardinal · M-VAVE FM-1)
 
-Bienvenido al **Omnifón Virtual y Plugin Nativo**, reconstrucción interactiva en navegador y plugin C++20 / JUCE 8 (`VST3`, `AU`, `Standalone` para **macOS**, **Windows** y **Linux**) del sintetizador modular mexicano diseñado por el maestro e ingeniero **Raúl Pavón Sarrelangue** (c. 1960–1964 / 1981).
+Bienvenido al ecosistema **Omnifón** (`v2.1.0`), reconstrucción interactiva en navegador, plugin nativo C++20 / JUCE 8 (`VST3`, `AU`, `Standalone` para **macOS**, **Windows** y **Linux**), colección de 12 módulos para **VCV Rack 2** y **DISTRHO Cardinal**, y firmware de hardware para el sintetizador portátil **M-VAVE FM-1** del sintetizador modular mexicano diseñado por el maestro e ingeniero **Raúl Pavón Sarrelangue** (c. 1960–1964 / 1981).
 
 ![Gabinete original del sintetizador Omnifón de Raúl Pavón](./images/omnifon-hardware.jpg)
 *Figura 1: Vista frontal del gabinete modular analógico del Omnifón original (CENIDIM, México), cuya disposición exacta de 14 módulos, tipografía y controles reproduce este instrumento.*
@@ -16,6 +16,7 @@ Bienvenido al **Omnifón Virtual y Plugin Nativo**, reconstrucción interactiva 
 5. [Catálogo oficial de 25 parches categorizados](#5-catálogo-oficial-de-25-parches-categorizados)
 6. [Soporte MIDI, MIDI CC y sincronización DAW SYNC](#6-soporte-midi-midi-cc-y-sincronización-daw-sync)
 7. [Instalación del Plugin Nativo en macOS, Windows y Linux](#7-instalación-del-plugin-nativo-en-macos-windows-y-linux)
+8. [Edición Hardware Portátil para M-VAVE FM-1 (Emulador, Controles e Instalación USB)](#8-edición-hardware-portátil-para-m-vave-fm-1-emulador-controles-e-instalación-usb)
 
 ---
 
@@ -227,3 +228,24 @@ Descarga el archivo `.zip` correspondiente a tu sistema operativo desde **[GitHu
 - **Linux x64 (`Omnifon-v2.1.0-Linux-x64-VST3-Standalone.zip`):** Copia `Omnifon.vst3` a `~/.vst3/` (o `/usr/lib/vst3/`) y ejecuta el binario `Omnifon` con ALSA o JACK.
 
 En tu DAW busca el instrumento bajo el fabricante **`Extasis Records → Omnifon`**. Architecture details: 👉 [**docs/ROADMAP_VST.md**](./ROADMAP_VST.md)
+
+---
+
+## 8. Edición Hardware Portátil para M-VAVE FM-1 (Emulador, Controles e Instalación USB)
+
+![Omnifón M-VAVE FM-1 Hardware Edition](./images/omnifon-fm1-screenshot.png)
+
+El directorio [`fm1/`](../fm1/) contiene el firmware completo del Omnifón compilado nativamente en C99 `float` para el procesador **JieLi AC791N** del sintetizador físico **M-VAVE FM-1** (`Omnifon-FM1-v2.1.0.fwsc`):
+
+- **Probar en el Emulador WebAssembly & Manual Interactivo:** [`https://laurorobles.github.io/Omnifon/#fm1-hardware`](https://laurorobles.github.io/Omnifon/#fm1-hardware) (o a pantalla completa en [`https://laurorobles.github.io/Omnifon/fm1/emu/`](https://laurorobles.github.io/Omnifon/fm1/emu/)).
+- **Flashear por USB-C directo desde Chrome o Edge:** [`https://laurorobles.github.io/Omnifon/fm1/install/`](https://laurorobles.github.io/Omnifon/fm1/install/) (incluye opción integrada para volver al firmware original de fábrica de M-VAVE en cualquier momento).
+- **Mapa rápido de las 9 páginas físicas en el FM-1:**
+  - `HOME`: Monitor CRT de fósforo verde + 10 LEDs del secuenciador (segundo toque o `REC`: modo vectorial Lissajous X-Y *Icofón* 1976).
+  - `SEL`: `Oscilador 1 & 2` (`5 Hz – 20 kHz`, 4 ondas simultáneas; `REC`: FM Directa vs. Rectificada).
+  - `ENV`: `Integrador Envolvente` exponencial Ataque–Duración–Decaimiento (`REC`: auto-ciclo LFO) + `Envolvedor`.
+  - `LFO`: `Filtro-V` resonante ZDF + `Ruidor` blanco/rosa.
+  - `ARP`: `Filtro-O` de 10 bandas por octava (`25 Hz – 13 kHz`; `SELECT` elige el par de bandas activas).
+  - `FX`: `Modulador Anular` + `Reverberal` de resortes + `Portamento`.
+  - `SEQ`: `Secuenciador 3×10` polimétrico (`K3` ajusta la longitud del ciclo `1..10p`; las 10 primeras teclas blancas se iluminan con los pasos activos).
+  - `EDIT`: **Matriz de Alambrado (`27 salidas × 22 entradas`)** (`K1` destino, `K2` origen, `REC` conectar/desconectar cable).
+  - `GLO`: Reloj libre / divisiones MIDI Clock (`24 PPQN`) y volumen maestro. `PRESETS` recorre los 25 parches; `SAVE` guarda en Flash (mantener `1.2 s` reinicia el parche).
