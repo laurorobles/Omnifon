@@ -101,7 +101,7 @@ static void str_cat(char *d, const char *s) {
     *d = 0;
 }
 
-static void fmt_int(int32_t v, char *b) {
+static void fmt_i32(int32_t v, char *b) {
     char t[12];
     int n = 0;
     uint32_t u = (uint32_t)(v < 0 ? -v : v);
@@ -116,46 +116,46 @@ static void fmt_int(int32_t v, char *b) {
 
 static void fmt_pct(float v01, char *b) {
     int32_t p = (int32_t)(fm_clampf(v01, 0.0f, 1.0f) * 100.0f + 0.5f);
-    fmt_int(p, b);
+    fmt_i32(p, b);
     str_cat(b, "%");
 }
 
 static void fmt_hz(float hz, char *b) {
     if (hz >= 1000.0f) {
         int32_t k10 = (int32_t)(hz * 0.01f + 0.5f); /* e.g. 12.4k -> 124 */
-        fmt_int(k10 / 10, b);
+        fmt_i32(k10 / 10, b);
         str_cat(b, ".");
         {
             char d[4];
-            fmt_int(k10 % 10, d);
+            fmt_i32(k10 % 10, d);
             str_cat(b, d);
         }
         str_cat(b, "k");
     } else if (hz < 20.0f) {
         int32_t h10 = (int32_t)(hz * 10.0f + 0.5f);
-        fmt_int(h10 / 10, b);
+        fmt_i32(h10 / 10, b);
         str_cat(b, ".");
         {
             char d[4];
-            fmt_int(h10 % 10, d);
+            fmt_i32(h10 % 10, d);
             str_cat(b, d);
         }
     } else {
-        fmt_int((int32_t)(hz + 0.5f), b);
+        fmt_i32((int32_t)(hz + 0.5f), b);
     }
 }
 
 static void fmt_sec(float s, char *b) {
     if (s < 0.1f) {
-        fmt_int((int32_t)(s * 1000.0f + 0.5f), b);
+        fmt_i32((int32_t)(s * 1000.0f + 0.5f), b);
         str_cat(b, "ms");
     } else {
         int32_t s10 = (int32_t)(s * 10.0f + 0.5f);
-        fmt_int(s10 / 10, b);
+        fmt_i32(s10 / 10, b);
         str_cat(b, ".");
         {
             char d[4];
-            fmt_int(s10 % 10, d);
+            fmt_i32(s10 % 10, d);
             str_cat(b, d);
         }
         str_cat(b, "s");
@@ -171,7 +171,7 @@ static void fmt_note(int32_t note, char *b) {
     }
     b[0] = 0;
     str_cat(b, N[note % 12]);
-    fmt_int((note / 12) - 1, o);
+    fmt_i32((note / 12) - 1, o);
     str_cat(b, o);
 }
 
@@ -323,12 +323,12 @@ static void get_knob_meta(int slot, char *lbl, char *val, float *norm) {
             *norm = log_to_norm(g_omn.fiv_centro, 5.0f, 15000.0f);
         } else if (slot == 1) {
             str_copy(lbl, "MOD.CV", 12);
-            fmt_int((int32_t)(g_omn.fiv_mod * 25.0f), val);
+            fmt_i32((int32_t)(g_omn.fiv_mod * 25.0f), val);
             *norm = (g_omn.fiv_mod + 4.0f) * 0.125f;
         } else if (slot == 2) {
             if (g_omn.sync_mode > 0) {
                 str_copy(lbl, "TEMPO", 12);
-                fmt_int(g_omn.bpm, val);
+                fmt_i32(g_omn.bpm, val);
                 *norm = (float)(g_omn.bpm - 40) * (1.0f / 200.0f);
             } else {
                 str_copy(lbl, "RELOJ", 12);
@@ -354,7 +354,7 @@ static void get_knob_meta(int slot, char *lbl, char *val, float *norm) {
             *norm = log_to_norm(freq, 5.0f, 20000.0f);
         } else if (slot == 1) {
             str_copy(lbl, "AJ.FINO", 12);
-            fmt_int((int32_t)(fino * 10.0f), val);
+            fmt_i32((int32_t)(fino * 10.0f), val);
             *norm = (fino + 7.0f) * (1.0f / 14.0f);
         } else if (slot == 2) {
             str_copy(lbl, "ANCHO", 12);
@@ -399,7 +399,7 @@ static void get_knob_meta(int slot, char *lbl, char *val, float *norm) {
             *norm = g_omn.fiv_ancho;
         } else if (slot == 2) {
             str_copy(lbl, "MOD.CV", 12);
-            fmt_int((int32_t)(g_omn.fiv_mod * 25.0f), val);
+            fmt_i32((int32_t)(g_omn.fiv_mod * 25.0f), val);
             *norm = (g_omn.fiv_mod + 4.0f) * 0.125f;
         } else {
             str_copy(lbl, "NIV.BASE", 12);
@@ -459,17 +459,17 @@ static void get_knob_meta(int slot, char *lbl, char *val, float *norm) {
         if (slot == 0) {
             str_copy(lbl, "FILA 1", 12);
             str_copy(val, "+", 4);
-            fmt_int(g_omn.seq_a[s], val + 1);
+            fmt_i32(g_omn.seq_a[s], val + 1);
             str_cat(val, "st");
             *norm = (float)g_omn.seq_a[s] * (1.0f / 24.0f);
         } else if (slot == 1) {
             str_copy(lbl, "FILA 2", 12);
-            fmt_int(g_omn.seq_b[s], val);
+            fmt_i32(g_omn.seq_b[s], val);
             str_cat(val, "%");
             *norm = (float)g_omn.seq_b[s] * 0.01f;
         } else if (slot == 2) {
             str_copy(lbl, "CICLO", 12);
-            fmt_int(cyc, val);
+            fmt_i32(cyc, val);
             str_cat(val, "p");
             *norm = (float)(cyc - 1) * (1.0f / 9.0f);
         } else {
@@ -496,7 +496,7 @@ static void get_knob_meta(int slot, char *lbl, char *val, float *norm) {
             *norm = (cur_src == ui.mat_out && cur_src != OUT_NONE) ? 1.0f : 0.0f;
         } else {
             str_copy(lbl, "CABLES", 12);
-            fmt_int(g_tel.cable_count, val);
+            fmt_i32(g_tel.cable_count, val);
             *norm = fm_clampf((float)g_tel.cable_count * (1.0f / 20.0f), 0.0f, 1.0f);
         }
         break;
@@ -509,7 +509,7 @@ static void get_knob_meta(int slot, char *lbl, char *val, float *norm) {
             *norm = (float)g_omn.sync_mode * (1.0f / 6.0f);
         } else if (slot == 1) {
             str_copy(lbl, "BPM", 12);
-            fmt_int(g_omn.bpm, val);
+            fmt_i32(g_omn.bpm, val);
             *norm = (float)(g_omn.bpm - 40) * (1.0f / 200.0f);
         } else if (slot == 2) {
             str_copy(lbl, "ANCHO P.", 12);
@@ -915,7 +915,7 @@ static void draw_page_crt(void) {
 
     cv_text(18, 5, &FONT_XS, g_omn.scope_xy ? "ICOFON 1976 / X-Y" : "OMNIFON / MONITOR CRT", C_INK);
     info[0] = 0;
-    fmt_int(g_tel.cable_count, info);
+    fmt_i32(g_tel.cable_count, info);
     str_cat(info, " CBL");
     cv_text(222 - text_w(&FONT_XS, info), 5, &FONT_XS, info, C_INK_SOFT);
 
@@ -1162,11 +1162,11 @@ static void draw_page_seq(void) {
 
     sub[0] = 0;
     str_cat(sub, "PASO ");
-    fmt_int((int32_t)ui.seq_cursor + 1, sub + 5);
+    fmt_i32((int32_t)ui.seq_cursor + 1, sub + 5);
     str_cat(sub, " / ");
     {
         char cb[6];
-        fmt_int(cyc, cb);
+        fmt_i32(cyc, cb);
         str_cat(sub, cb);
         str_cat(sub, "P");
     }
@@ -1245,7 +1245,7 @@ static void draw_page_sync(void) {
 
     cv_text(22, 56, &FONT_XS, "TEMPO / RELOJ:", C_INK_SOFT);
     if (g_omn.sync_mode > 0) {
-        fmt_int(g_omn.bpm, b);
+        fmt_i32(g_omn.bpm, b);
         str_cat(b, " BPM");
     } else {
         fmt_hz(g_omn.pul_reloj, b);
