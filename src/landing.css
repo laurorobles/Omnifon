@@ -808,14 +808,44 @@ button {
 /* ── SECTION 4: Historical Visual Archive (Raúl Pavón & Original Hardware) */
 .pavon-banner {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 28px;
+  grid-template-columns: 196px 1.25fr 0.85fr;
+  gap: 24px;
   align-items: center;
   background: linear-gradient(145deg, rgba(36, 27, 20, 0.72), rgba(18, 17, 20, 0.92));
   border: 1px solid rgba(230, 154, 76, 0.28);
   border-radius: 18px;
-  padding: 26px 28px;
+  padding: 24px 26px;
   margin-bottom: 26px;
+}
+
+.pavon-portrait-box {
+  margin: 0;
+  background: #0c0b0d;
+  border: 1px solid rgba(230, 154, 76, 0.35);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.pavon-portrait-box img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  filter: contrast(1.04);
+}
+
+.pavon-portrait-box figcaption {
+  padding: 7px 9px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.35;
+  color: #cbbda6;
+  text-align: center;
+  background: rgba(16, 14, 12, 0.95);
+  border-top: 1px solid rgba(230, 154, 76, 0.18);
 }
 
 .pavon-dates {
@@ -1242,22 +1272,23 @@ button {
 /* ── SECTION 7: Author Biography / Semblanza, Credits & Contact */
 .author-bio-card {
   display: grid;
-  grid-template-columns: 290px minmax(0, 1fr);
-  gap: 32px;
-  align-items: center;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
   background: linear-gradient(145deg, rgba(26, 25, 31, 0.92), rgba(14, 14, 18, 0.96));
   border: 1px solid rgba(255, 248, 232, 0.14);
   border-radius: 20px;
-  padding: 28px;
+  padding: 24px 28px;
   margin-bottom: 26px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
 .author-portrait-col img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  max-width: 168px;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 20%;
   border-radius: 14px;
   border: 1px solid rgba(230, 154, 76, 0.32);
   display: block;

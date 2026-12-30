@@ -1110,8 +1110,12 @@ function renderLanding(): void {
           </p>
         </div>
 
-        <!-- Pioneer Profile Banner -->
+        <!-- Pioneer Profile Banner with Authentic Archival Portrait -->
         <div class="pavon-banner">
+          <figure class="pavon-portrait-box" data-zoom="${BASE}archive/raul-pavon.jpg" data-zoom-title="${isEn ? 'Ing. Raúl Pavón Sarrelangue at the modular synthesizer (c. 1984 · CIIMM LP liner notes)' : 'Ing. Raúl Pavón Sarrelangue frente al sintetizador modular (c. 1984 · LP Música Electroacústica Mexicana, CIIMM)'}">
+            <img src="${BASE}archive/raul-pavon.jpg" alt="Ing. Raúl Pavón Sarrelangue" loading="lazy" />
+            <figcaption>${isEn ? 'Raúl Pavón Sarrelangue · Studio (CIIMM, 1984)' : 'Raúl Pavón Sarrelangue · Estudio (CIIMM, 1984)'}</figcaption>
+          </figure>
           <div class="pavon-banner-main">
             <span class="pavon-dates">ING. RAÚL PAVÓN SARRELANGUE · 1927–2008 · MÉXICO</span>
             <h3>${isEn ? 'Electrical Engineer, Computing Pioneer & Electroacoustic Composer' : 'Ingeniero Electricista, Pionero del Cómputo y Compositor Electroacústico'}</h3>
