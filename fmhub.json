@@ -1,21 +1,10 @@
 {
-  "schema": 1,
-  "id": "omnifon",
-  "name": "Omnifon",
+  "what": "First Mexican analog modular synthesizer (Raul Pavon, 1960-1981): 14 modules, 10-band Filtro-O, 3x10 sequencer, Pin Matrix, CRT/Icofon X-Y scope & 25 patches.",
   "author": "Lauro Robles",
-  "license": "MIT",
-  "tagline": "First Mexican analog synthesizer (Raul Pavon, 1960-1981) for the M-VAVE FM-1",
-  "description": "Historically informed 14-module modular DSP reconstruction of Raul Pavon Sarrelangue's pioneering Mexican analog synthesizer (c. 1960-1981). Includes dual PolyBLEP VCOs (5 Hz-20 kHz), ZDF Filtro-V, 10-band Filtro-O octave filter bank, 3x10 polymetric step sequencer, ring modulator, Aleator, Reverberal, interactive Pin Matrix patching, CRT/Icofon Lissajous scope, and all 25 factory patches.",
-  "tags": ["synth", "sequencer", "experimental", "generative"],
-  "install": "https://laurorobles.github.io/Omnifon/fm1/install/",
-  "site": "https://laurorobles.github.io/Omnifon/",
-  "source": "https://github.com/laurorobles/Omnifon",
-  "screenshot": "fm1/docs/img/omnifon-fm1-screen.png",
-  "verify": "hub-c342876f",
-  "hardware": {
-    "models": ["FM-1"],
-    "flash": ["856014", "B36014"],
-    "features": ["usb-audio-in", "velocity", "pressure", "screen-reader"]
-  },
-  "credits": "Original synthesizer by Raul Pavon Sarrelangue (CENIDIM, 1981). DSP & UI by Lauro Robles (Extasis Records). Built on fm1-base and felucca-bsp."
+  "kinds": ["synth"],
+  "image": "fm1/docs/img/omnifon-fm1-screen.png",
+  "play": "https://laurorobles.github.io/Omnifon/fm1/emu/",
+  "cheat": "https://laurorobles.github.io/Omnifon/fm1/manual/",
+  "color": "#EA9F50",
+  "verify": "hub-c342876f"
 }
